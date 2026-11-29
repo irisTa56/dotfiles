@@ -57,6 +57,7 @@ Acquire this context before reviewing.
 - If the repo carries a reviewer-context note, read it (e.g. an `AGENTS.md` section, or an `.agents/`- or `.claude/`-scoped note on owned subsystems, in-flight migrations, or previously rejected patterns).
 - Consult your **agent memory** for the reviewer's own cross-repo context — prior review decisions, standing preferences, and project constraints not derivable from the code — using whatever memory mechanism this environment provides, without assuming a fixed path or tool.
   - This complements the repo note above: memory is the reviewer's personal, cross-repo context, while the note is team-shared and repo-scoped.
+- If `pr-review-lenses` is in your skill list, load it and read only the files whose "consult when" in its `index.md` matches the change; its angles are candidates for Step 2, held to `finding-bar` like any other.
 
 ### 2. Review — where it is worth the author's time
 

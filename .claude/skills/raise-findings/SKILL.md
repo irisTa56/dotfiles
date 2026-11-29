@@ -43,6 +43,8 @@ Raise only what clears the bar the `finding-bar` skill states.
 Without it a careful reviewer generates findings without end.
 A round where nothing clears it returns nothing, which is a correct result rather than a review that failed to do its job.
 
+Where `pr-review-lenses` is in your skill list, load it and read only the files whose "consult when" in its `index.md` matches the change: the angles they give are candidates, held to that bar like your own.
+
 Propose a removal where you see one in what is under review, under the removal bar `finding-bar` states in place of that one, since a rule that has outlived its reason is easier to see for someone who did not write it.
 Hold what the change itself removed or replaced to that bar as well.
 
