@@ -1,6 +1,8 @@
-lockfile_version: '1'
-generated_at: '2026-11-23T10:52:58.068674+00:00'
-apm_version: 0.35.0
+lockfile_version: '4'
+generated_at: '2026-11-30T05:55:23.774854+00:00'
+apm_version: 0.38.0
+manifest_targets:
+- claude
 dependencies:
 - repo_url: anthropics/skills
   name: skill-creator
@@ -49,7 +51,7 @@ dependencies:
     .claude/skills/skill-creator/scripts/run_eval.py: sha256:43e3b8f80dbf69c343967ba77e268fae991d9fa3ed68b32a0ff02532cd48657f
     .claude/skills/skill-creator/scripts/run_loop.py: sha256:7bd6f674203168520517eec94c55f493c0d154339b061b4d7c0f0dad187d0f21
     .claude/skills/skill-creator/scripts/utils.py: sha256:3af8ae62c40c73ab712207436a0d9a981e845f25c5a7040229eb189cc8e45bb1
-  content_hash: sha256:b2bfe91d69ca99994c0566baede889e7d2b9bb8791c6b6106c5d387392f717f6
+  content_hash: sha256:412558e2d4103a965f8bd319273797a4787f1d4635c2b16f1df0d77d7e0680f4
 - repo_url: basicmachines-co/basic-memory
   name: memory-curate
   host: github.com
@@ -63,7 +65,7 @@ dependencies:
   - .claude/skills/memory-curate/SKILL.md
   deployed_file_hashes:
     .claude/skills/memory-curate/SKILL.md: sha256:9983b502ab0dccbe583ec4c0eb4a8506dc613e7cdd24001ae051ec6901ff1da0
-  content_hash: sha256:8ad7439d4fd378d85aeb0a08219e4b3c528d53722e071b0099037e5c52821a2f
+  content_hash: sha256:0225c06fceed91d57faffdc9cd9c2a06affc92d93d3ebec176d1036bf5c7438f
 - repo_url: basicmachines-co/basic-memory
   name: memory-defrag
   host: github.com
@@ -77,7 +79,7 @@ dependencies:
   - .claude/skills/memory-defrag/SKILL.md
   deployed_file_hashes:
     .claude/skills/memory-defrag/SKILL.md: sha256:ce5b06350c6ad187f58a278530cf98b1217f37d233acf00f3328d93e151fbc9c
-  content_hash: sha256:70dc9f6f16b036ae06fdf3f3e921bcc272e7cc0a7474f813cbdcbd6243337e5c
+  content_hash: sha256:816cb995bd264ca322e75b2e2301dd03366d76b5371500060d3a594448d336cf
 - repo_url: basicmachines-co/basic-memory
   name: memory-ingest
   host: github.com
@@ -91,7 +93,7 @@ dependencies:
   - .claude/skills/memory-ingest/SKILL.md
   deployed_file_hashes:
     .claude/skills/memory-ingest/SKILL.md: sha256:e82c150d7dafe2988603d0a43e5ab2a4d63f5be7b0c86b339b84caf8b1be5d58
-  content_hash: sha256:fa061db2eef16f6e49d3e085e0c93c897fd91360fcb6ab47e1a944f3fb66cba3
+  content_hash: sha256:315475ffd5aaefce0942026285709b1e0dd33f36558b64c839af79c891635beb
 - repo_url: basicmachines-co/basic-memory
   name: memory-notes
   host: github.com
@@ -105,7 +107,7 @@ dependencies:
   - .claude/skills/memory-notes/SKILL.md
   deployed_file_hashes:
     .claude/skills/memory-notes/SKILL.md: sha256:7470f21b7fa11ea76195fad5a3ce58e5fd1270f1a13cfab9a70ec3ac6fa79683
-  content_hash: sha256:dae9b1ace14a7433dc47bd790603c1e416175ec46070cfdc37d7b65659eeafba
+  content_hash: sha256:08aa2213fb771723f9ff733795e1a16b5b57aef5cae687f45c02e3a6c8db5fe0
 - repo_url: github/awesome-copilot
   name: draw-io-diagram-generator
   host: github.com
@@ -143,7 +145,7 @@ dependencies:
     .claude/skills/draw-io-diagram-generator/scripts/README.md: sha256:790781b7c18fffdce93a43469485b6e94eabc3443ff97866d3c7b87c8c34fd47
     .claude/skills/draw-io-diagram-generator/scripts/add-shape.py: sha256:7b841276a0801fa3016e2058c1fb03cd57126f7675fc617f6b931de34b9bd8b0
     .claude/skills/draw-io-diagram-generator/scripts/validate-drawio.py: sha256:797cffe7564935a15889b278f8cab7e1a242a8af68cb029c65599260962804e9
-  content_hash: sha256:1da717c88f800bb96d895290a71741110a039285604329e67d544cb6685ef2a8
+  content_hash: sha256:e8308035799f8198e2a7245ff987c6911d8e042828ecbe63f93f21a5719179b1
 - repo_url: github/awesome-copilot
   name: drawio
   host: github.com
@@ -161,7 +163,7 @@ dependencies:
     .claude/skills/drawio/SKILL.md: sha256:b7ea3e77d64adb6ae4ab5f08c0f7dbe9b238f7033486523e8cc324f80e649256
     .claude/skills/drawio/scripts/drawio-to-png.mjs: sha256:ddf888061284c38fe7c4f6838c62dd342f16d26beb3f666c54287f5a2f362461
     .claude/skills/drawio/scripts/package.json: sha256:4f0671a98161a586df441fbe4de3bdb6c52797b71a9810752c27699f18991525
-  content_hash: sha256:4c77e3941e561b9740f20150bee250a2236ab9da207f1e46f4501a5492ba6013
+  content_hash: sha256:61a8ef4f0805f44a5fd06b809dd7342da7c6f579eca52583cc8f549a7aa8dd71
 - repo_url: irisTa56/4f4492cc558997fae5692cb3b5137f6a
   alias: japanese-tech-writing
   name: japanese-tech-writing
@@ -174,7 +176,7 @@ dependencies:
   - .claude/skills/japanese-tech-writing/SKILL.md
   deployed_file_hashes:
     .claude/skills/japanese-tech-writing/SKILL.md: sha256:570a6f5d5957e8dc371f6f8f87f70afb30b956716eca189aafbdd298bdf035ba
-  content_hash: sha256:ac77abf5571aec8385fc2de05eb7485480cada8caeab57bba6b10dff5656d5d4
+  content_hash: sha256:5d363b47447a14e65aefa0e1f60f9b4a2adb4fd938577235f61033c47c0111a1
 - repo_url: mattpocock/skills
   name: handoff
   host: github.com
@@ -190,7 +192,7 @@ dependencies:
   deployed_file_hashes:
     .claude/skills/handoff/SKILL.md: sha256:4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3
     .claude/skills/handoff/agents/openai.yaml: sha256:5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28
-  content_hash: sha256:16e5b77eadb689d69c816bfe52cae6b5f425180340b77235ab8a3f402cf4b6f3
+  content_hash: sha256:9f7eab21188d0c5d95a1a123d8b4dc8337774cf880166ade009622d766102f16
 - repo_url: morganlinton/beautifulrust
   materialization_repo_url: morganlinton/BeautifulRust
   name: rust-best-practices
@@ -327,7 +329,7 @@ dependencies:
     .claude/skills/rust-best-practices/references/microsoft-rust-guidelines.md: sha256:648cfee06cea304e3d9c525e6de9047c296ce353e156a8117111094418ccc4b8
     .claude/skills/rust-best-practices/references/rust-api-guidelines.md: sha256:392a94ed5151a7eeaf6f0d0f0cbd29904fa41ae4c4ae5ae98d79e7da3ba2a8af
     .claude/skills/rust-best-practices/references/rust-design-patterns.md: sha256:3102f45153ac7c75179ee43b12d143b33e4aaba9b2209c454dd4f0542cae7ae7
-  content_hash: sha256:ad5e01c2874af048e67d66ce8a32e8e6da675577be0066f72ac766af01af7e4e
+  content_hash: sha256:8994fe35a43e71b8b211e88f9f277dcd0ae9ba03e772d9375ea332de8c5172b3
 deployments:
 - kind: project-relative
   target: claude
