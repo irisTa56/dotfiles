@@ -38,6 +38,7 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 - Size the run so that the uncertainty of the difference between conditions is small next to the threshold, taking the run-to-run spread from earlier runs or a pilot.
 - Write the count into the design as one number. "10 runs, or 20 if the first runs scatter widely" is not yet a count, since whoever runs it then picks the count from results. Where no spread is known, the guess is the count: tell whoever approves the design that it is a guess, and keep that caveat off the executor's page.
 - Give every compared condition the same repeat count: the largest any of them needs, rounded up to a round number, so the reader sees it was set in advance rather than where the runs stopped.
+- Where more than one comparison in the design runs a condition's settings, fix whether that condition's number pools all of those runs or only the ones listed for it.
 - State what a time estimate assumes, such as the time per run.
 
 ### What the results will decide
@@ -58,3 +59,4 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 - Attribute a difference to a factor only where the runs compared differ in that factor alone and come from the same sequence. Otherwise say what they cannot show, and name the run that would show it.
 - Give a quantity as the measured number or range with the number of runs behind it, and a difference with its interval, rather than an adjective such as "faster".
 - Treat results gathered with no outcomes fixed beforehand, such as numbers someone pastes, a pilot, or a run you just made, as exploration: they may suggest the next design, but only its own runs count as evidence for it.
+  - A run with a condition's settings that the design did not pool into that condition's number, such as one made for another comparison, is exploration for that number too: list such runs from the run record by the condition's settings, not by the names a runsheet gave them, and report what they show apart from the pooled number.
