@@ -45,6 +45,7 @@ These rules assume nothing beyond a conversation with the user.
   - A security or policy check is not exempted this way.
   - Name an exemption you take to the user, with what the check cannot judge there.
 - Leave out of a comment, and of the documentation beside the code, what stops telling its reader anything once time passes — a version floor every install will soon be past, a state that held only while the change was landing. Keep the reason that holds for as long as the code does.
+- Before a docstring or comment states what the code prints, counts or leaves out, or why it does something, read the code path it describes or run it; having just written that code is not the check. Where a change alters what an existing comment describes, check that comment in the same edit.
 - An explanation of a change says what is different now, and why: what the thing as a whole now does, or asserts, that it did not. Which lines moved is not that, and neither is a list of the wording fixes.
 
 ## Agentic work
