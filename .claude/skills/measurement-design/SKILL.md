@@ -38,6 +38,7 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 - Size the run so that the uncertainty of the difference between conditions is small next to the threshold, taking the run-to-run spread from earlier runs or a pilot.
 - Write the count into the design as one number. "10 runs, or 20 if the first runs scatter widely" is not yet a count, since whoever runs it then picks the count from results. Where no spread is known, the guess is the count: tell whoever approves the design that it is a guess, and keep that caveat off the executor's page.
 - Give every compared condition the same repeat count: the largest any of them needs, rounded up to a round number, so the reader sees it was set in advance rather than where the runs stopped.
+- Where more than one comparison in the design runs a condition's settings, fix whether that condition's number pools all of those runs or only the ones listed for it.
 - State what a time estimate assumes, such as the time per run.
 
 ### What the results will decide
@@ -53,10 +54,9 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 ## Reading
 
 - Before reporting a number derived from raw data, check what the derivation assumes about that data, such as what each row or series stands for, which run it comes from and what period it covers, against the data itself.
-  - Where a number pools the runs of a condition, list those runs from the run record by the settings that define the condition, not by the names a runsheet gave them.
-    - Pool a run made for another comparison only where it comes from the same sequence as the others and every compared condition has its counterpart; otherwise leave it out and say which runs were left out and why.
   - Where the number contradicts an earlier check, suspect the derivation before the system: re-check it before offering a cause for the contradiction.
 - Say which outcome fixed before the run the result fell in. A result that fits none sends you back to the design.
 - Attribute a difference to a factor only where the runs compared differ in that factor alone and come from the same sequence. Otherwise say what they cannot show, and name the run that would show it.
 - Give a quantity as the measured number or range with the number of runs behind it, and a difference with its interval, rather than an adjective such as "faster".
 - Treat results gathered with no outcomes fixed beforehand, such as numbers someone pastes, a pilot, or a run you just made, as exploration: they may suggest the next design, but only its own runs count as evidence for it.
+  - A run with a condition's settings that the design did not pool into that condition's number, such as one made for another comparison, is exploration for that number too: list such runs from the run record by the condition's settings, not by the names a runsheet gave them, and report what they show apart from the pooled number.
