@@ -53,6 +53,8 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 ## Reading
 
 - Before reporting a number derived from raw data, check what the derivation assumes about that data, such as what each row or series stands for, which run it comes from and what period it covers, against the data itself.
+  - Where a number pools the runs of a condition, list those runs from the run record by the settings that define the condition, not by the names a runsheet gave them.
+    - Pool a run made for another comparison only where it comes from the same sequence as the others and every compared condition has its counterpart; otherwise leave it out and say which runs were left out and why.
   - Where the number contradicts an earlier check, suspect the derivation before the system: re-check it before offering a cause for the contradiction.
 - Say which outcome fixed before the run the result fell in. A result that fits none sends you back to the design.
 - Attribute a difference to a factor only where the runs compared differ in that factor alone and come from the same sequence. Otherwise say what they cannot show, and name the run that would show it.
