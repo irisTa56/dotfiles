@@ -56,6 +56,7 @@ For any other target, all of it applies.
 
 Before checking anything else, list for yourself the claims the target makes, one statement each, and check every one.
 
+- For code, include what each part must do for whoever calls or runs it, not only what its comments and names state; a defect that contradicts no comment still fails that claim.
 - Include the judgments, not only the facts, such as a recommendation, where a fix belongs, a call that something is out of scope or not worth its cost, that work should continue or stop, and that something exists nowhere else. These are the claims most often stated without being weighed.
 - Where a claim rests on an external URL, that the page says what the claim takes from it is a claim of its own.
 - Judge every claim on its own, even where another claim's failure seems to make it moot.
