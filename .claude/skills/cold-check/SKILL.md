@@ -25,10 +25,10 @@ A lens is the kind of defect the user wants looked for, such as concurrency, or 
 
 ## Choose the checker
 
-Spawn one subagent, passing `effort: high`.
+Spawn one subagent, passing `effort: high` and no model, so it runs on the subagent default.
+Pass a model only where the user named one for this check.
 
-- Where what matters about the target is whether a choice is right, as in a conclusion, a design, a recommendation, a decision record, or a plan, pass `model: "opus"`.
-- Otherwise, as for a change or a passage that states facts, pass no model.
+A stronger model is kept for where the first pass shows it is needed: [Relay the result](#relay-the-result) retries on Opus the claims the checker could not conclude on although it could read what settles them.
 
 ## Brief the checker
 
@@ -95,7 +95,7 @@ Lead with the findings that carry either addition, and leave the call on them to
 - Keep the tone on the target. A finding is about a statement, not about the person who made it, and it needs neither praise nor reassurance around it.
 - Where a finding is against a conclusion you gave earlier, say what the conclusion becomes if the finding stands.
 - Where a claim was out of the checker's reach, hold it: tell the user what would settle it.
-- Where the checker could read what settles a claim but could not conclude, and was not given `model: "opus"`, spawn one more checker with it, briefed as above on those claims alone; hold any it still cannot settle.
+- Where the checker could read what settles a claim but could not conclude, and did not already run on Opus, spawn one more checker with `model: "opus"`, briefed as above on those claims alone; hold any it still cannot settle.
 
 Edit nothing on the strength of the result; what to change is the user's decision.
 
