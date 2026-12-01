@@ -1,0 +1,5 @@
+{
+  "name": "cold-check",
+  "description": "Links the cold-check skill so its eval suite runs with it loaded",
+  "version": "0.0.0"
+}
