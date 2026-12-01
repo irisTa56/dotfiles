@@ -96,7 +96,7 @@ Lead with the findings that carry either addition, and leave the call on them to
 - Keep the tone on the target. A finding is about a statement, not about the person who made it, and it needs neither praise nor reassurance around it.
 - Where a finding is against a conclusion you gave earlier, say what the conclusion becomes if the finding stands.
 - Where a claim was out of the checker's reach and the conversation does not hold its answer, hold it: tell the user what would settle it.
-- Where the checker could read what settles a claim but could not conclude, and did not already run on Opus, spawn one more checker with `model: "opus"`, briefed as above on those claims alone; hold any it still cannot settle.
+- Where the checker could read what settles a claim but could not conclude, and did not already run on Opus, spawn one more checker with `model: "opus"` and `effort: high`, briefed as above on those claims alone; hold any it still cannot settle.
 
 Edit nothing on the strength of the result; what to change is the user's decision.
 
@@ -105,6 +105,6 @@ Edit nothing on the strength of the result; what to change is the user's decisio
 Once the fixes the user chose are in, say whether another cold check is warranted.
 It is where any of these holds, and otherwise say none is needed:
 
-- part of the target that the checker did not cover remains;
+- part of the target that the checker reported as not covered remains, which a claim held after the relay is not, since another check meets the same hold;
 - a fix changed a conclusion or a design rather than its wording, since nothing has checked the new one;
 - a fix rewrote a large part of the target.
