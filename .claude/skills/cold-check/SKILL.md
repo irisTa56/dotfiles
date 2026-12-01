@@ -51,7 +51,8 @@ Leave out everything else, including:
 
 ### What the checker is told
 
-For a change, `raise-findings` says how to review it, and the rest of this section governs where that skill says nothing.
+For a change, `raise-findings` says how to review it and what to report, and of the rest of this section only these apply: the lens, what you may run, and, for each part you could not settle, which of the two reasons under the report below kept you from it.
+For any other target, all of it applies.
 
 Before checking anything else, list for yourself the claims the target makes, one statement each, and check every one.
 
@@ -88,13 +89,13 @@ Put the findings to the user as the checker returned them, adding no view of you
 What you add is a check on the report, of these two kinds only:
 
 - Re-read the evidence each finding cites, or re-run it where running only reads, and where it does not reproduce, say what you found instead.
-- Where a finding about a judgment turns on something only the conversation holds, such as what the user meant or what was already decided, give that beside it.
+- Where a finding about a judgment, or a claim the checker could not settle, turns on something only the conversation holds, such as what the user meant or what was already decided, give that beside it.
 
 Lead with the findings that carry either addition, and leave the call on them to the user.
 
 - Keep the tone on the target. A finding is about a statement, not about the person who made it, and it needs neither praise nor reassurance around it.
 - Where a finding is against a conclusion you gave earlier, say what the conclusion becomes if the finding stands.
-- Where a claim was out of the checker's reach, hold it: tell the user what would settle it.
+- Where a claim was out of the checker's reach and the conversation does not hold its answer, hold it: tell the user what would settle it.
 - Where the checker could read what settles a claim but could not conclude, and did not already run on Opus, spawn one more checker with `model: "opus"`, briefed as above on those claims alone; hold any it still cannot settle.
 
 Edit nothing on the strength of the result; what to change is the user's decision.
