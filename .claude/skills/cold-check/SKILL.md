@@ -1,6 +1,6 @@
 ---
 name: cold-check
-description: Have a fresh subagent, which saw none of the conversation, look once for what was missed in a change, a file, a draft, the user's own understanding, or a conclusion reached in this conversation, optionally through a lens the user names, and return its findings without fixing them. Use when the user asks for a cold check or a fresh look at something; to review a change and fix it until a round comes back clean, use `review-loop` instead.
+description: Have a fresh subagent, which saw none of the conversation, look once for what was missed in a change, a file, a draft, the user's own understanding, or a conclusion reached in this conversation, optionally through a lens the user names, and return its findings without fixing them. Use when the user asks for a cold check; to review a change and fix it until a round comes back clean, use `review-loop` instead.
 argument-hint: "What to check, and optionally a lens — omit the target for the last conclusion"
 ---
 
@@ -51,8 +51,8 @@ Leave out everything else, including:
 
 ### What the checker is told
 
-For a change, `raise-findings` says how to review it and what to report, and of the rest of this section only these apply: the lens, what you may run, and, for each part you could not settle, which of the two reasons under the report below kept you from it.
-For any other target, all of it applies.
+For a change, run `raise-findings` in place of the claim listing and the settling rules below.
+The rest of this section applies to a change as to any other target, reading its findings for the claims that fail, and the parts of the change it could not settle for the claims it could not settle.
 
 Before checking anything else, list for yourself the claims the target makes, one statement each, and check every one.
 
@@ -97,7 +97,7 @@ Lead with the findings that carry either addition, and leave the call on them to
 - Keep the tone on the target. A finding is about a statement, not about the person who made it, and it needs neither praise nor reassurance around it.
 - Where a finding is against a conclusion you gave earlier, say what the conclusion becomes if the finding stands.
 - Where a claim was out of the checker's reach and the conversation does not hold its answer, hold it: tell the user what would settle it.
-- Where the checker could read what settles a claim but could not conclude, and did not already run on Opus, spawn one more checker with `model: "opus"` and `effort: high`, briefed as above on those claims alone; hold any it still cannot settle.
+- Where the checker could read what settles a claim but could not conclude, and did not already run on Opus, spawn one more checker with `model: "opus"` and `effort: high`, briefed as above on those claims alone, or for a change on those parts of it; hold any it still cannot settle.
 
 Edit nothing on the strength of the result; what to change is the user's decision.
 
