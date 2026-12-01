@@ -21,6 +21,7 @@ A lens is the kind of defect the user wants looked for, such as concurrency, or 
 
 - Take it in the user's words, and add none of your own.
 - It directs where the checker looks hardest, not what it checks: the target stays whole.
+- Before spawning, ask whether it suits the target, and put a doubt to the user only where the lens does not apply to the target, or the target carries an evident risk the lens leaves out; a lens you have no doubt about goes to the checker without a question.
 
 ## Choose the checker
 
@@ -75,7 +76,7 @@ Report:
 - each claim you could not settle, with what would settle it, and which of these kept you from it:
   - it is out of your reach, since settling it needs a write, a system you cannot reach, or something only the author knows;
   - you could read what settles it but could not reach a conclusion;
-- what you did not cover.
+- what you did not cover, including any kind of defect you looked at less closely because a lens drew your attention elsewhere.
 
 Leave out the claims that hold.
 Where the target as a whole rests on a framing that a simpler or different approach would make unnecessary, say so once at the end, naming the approach concretely, and do not raise one without a concrete approach.
@@ -83,7 +84,13 @@ Do not qualify a finding to make it weigh more or less, and do not comment on wo
 
 ## Relay the result
 
-Put the findings to the user as the checker returned them, with no verdict of your own beside them, since yours would be the same context judging itself again.
+Put the findings to the user as the checker returned them, adding no view of your own on whether the target holds, since that would be the same context judging itself again.
+What you add is a check on the report, of these two kinds only:
+
+- Re-read the evidence each finding cites, or re-run it where running only reads, and where it does not reproduce, say what you found instead.
+- Where a finding about a judgment turns on something only the conversation holds, such as what the user meant or what was already decided, give that beside it.
+
+Lead with the findings that carry either addition, and leave the call on them to the user.
 
 - Keep the tone on the target. A finding is about a statement, not about the person who made it, and it needs neither praise nor reassurance around it.
 - Where a finding is against a conclusion you gave earlier, say what the conclusion becomes if the finding stands.
@@ -100,5 +107,3 @@ It is where any of these holds, and otherwise say none is needed:
 - part of the target that the checker did not cover remains;
 - a fix changed a conclusion or a design rather than its wording, since nothing has checked the new one;
 - a fix rewrote a large part of the target.
-
-Where the target is a change and cold checks of it keep coming back with fixes to make, suggest `review-loop`.
