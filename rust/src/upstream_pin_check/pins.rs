@@ -83,7 +83,7 @@ impl Differing<'_> {
     pub(super) fn move_pins(
         &self,
         scratch: &Scratch,
-        proposal: Proposal,
+        proposal: Proposal<'_>,
     ) -> Result<Status, Failure> {
         if env::var("GITHUB_ACTIONS").is_ok_and(|v| v == "true") {
             scratch.move_on_origin(self, proposal)

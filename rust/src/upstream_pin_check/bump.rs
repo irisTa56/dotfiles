@@ -30,8 +30,8 @@ impl Scratch {
     /// branch instead, over whatever a person added there.
     pub(super) fn move_on_origin(
         &self,
-        differing: &Differing,
-        proposal: Proposal,
+        differing: &Differing<'_>,
+        proposal: Proposal<'_>,
     ) -> Result<Status, Failure> {
         if self.bump_branch_exists(proposal.branch)? {
             self.move_on_bump_branch(differing, proposal.branch)
@@ -62,7 +62,11 @@ impl Scratch {
     /// new, and opens its pull request, as a draft where the proposal says so. What opening
     /// one needs is checked before the push, so that a run lacking it leaves no branch
     /// behind.
-    fn propose_move(&self, differing: &Differing, proposal: Proposal) -> Result<Status, Failure> {
+    fn propose_move(
+        &self,
+        differing: &Differing<'_>,
+        proposal: Proposal<'_>,
+    ) -> Result<Status, Failure> {
         let branch = proposal.branch;
         let github = GitHub::from_env()?;
         let default_branch = self.default_branch()?;
@@ -83,7 +87,11 @@ impl Scratch {
     /// Moves the pins as `branch` spells them, in a commit over its tip, which its open
     /// pull request then shows; a branch whose pins are at the tips already is left as it
     /// is.
-    fn move_on_bump_branch(&self, differing: &Differing, branch: &str) -> Result<Status, Failure> {
+    fn move_on_bump_branch(
+        &self,
+        differing: &Differing<'_>,
+        branch: &str,
+    ) -> Result<Status, Failure> {
         let base = self.fetch_from_origin(&format!("refs/heads/{branch}"))?;
         let (tree, moved) = self.stage_moves(&base, branch, differing)?;
         if moved.0.is_empty() {
@@ -149,9 +157,9 @@ impl Scratch {
         &self,
         base: &str,
         place: &str,
-        differing: &Differing,
+        differing: &Differing<'_>,
     ) -> Result<(String, Moves), Failure> {
-        let tips: Tips = differing
+        let tips: Tips<'_> = differing
             .0
             .iter()
             .map(|Move { pin, tip }| ((pin.url.as_str(), pin.path.as_str()), tip.as_str()))
@@ -176,7 +184,7 @@ impl Scratch {
         base: &str,
         place: &str,
         file: &str,
-        tips: &Tips,
+        tips: &Tips<'_>,
     ) -> Result<Moves, Failure> {
         let git = &self.git;
         let listed = git.run(&["ls-tree", base, "--", file]);
@@ -220,7 +228,7 @@ impl Scratch {
     /// The tip a pin the default branch spells moves to. The default branch may pin
     /// another commit than the checkout, or lack a pin the checkout has, so a pin there
     /// moves only where its own path differs from the tip's.
-    fn base_tip(&self, tips: &Tips, found: &Marker) -> Option<String> {
+    fn base_tip(&self, tips: &Tips<'_>, found: &Marker<'_>) -> Option<String> {
         let tip = *tips.get(&(found.url, found.path))?;
         if tip == found.commit {
             return None;
@@ -280,7 +288,7 @@ impl Scratch {
         github: &GitHub,
         base: &str,
         message: &Message,
-        proposal: Proposal,
+        proposal: Proposal<'_>,
     ) -> Result<(), Failure> {
         let body = message.list();
         let pull = PullRequest {

@@ -140,7 +140,11 @@ impl Fixture {
             .expect("the temporary directory is read")
             .map(|entry| entry.expect("an entry is read").path())
             .collect();
-        assert_eq!(left, Vec::<PathBuf>::new());
+        assert_eq!(
+            left,
+            Vec::<PathBuf>::new(),
+            "nothing is left in the temporary directory"
+        );
     }
 
     /// The arguments of each ccusage call, joined by spaces.
@@ -704,7 +708,8 @@ impl Fixture {
                 Some(1),
                 format!("ccusage warns\n{message}\n").as_str(),
                 None
-            )
+            ),
+            "the run fails with exit 1 and that line, before reaching Quick Look"
         );
     }
 }

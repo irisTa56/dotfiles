@@ -21,19 +21,46 @@ workspace = true
 [workspace]
 members = ["crates/local", "crates/shared"]
 
+# The lints of BeautifulRust's `lints/lints.toml`, by the rule for a crate's lints in
+# .claude/rules/rust.md: less those it marks as fitting a library, which
+# crates/shared/src/lib.rs turns on for the one library here, each at the stricter of
+# its level there and the level it has without that line, and no line that leaves a
+# lint at that level. `print_stdout` and `print_stderr` are among the library lints, and
+# stay on here for a reason of this workspace's own; `unsafe_code` and
+# `unused_dependencies` are this workspace's own too. `upstream:pin-check` says when the
+# upstream file changes at this pin, and the change is taken in by hand by the same rule.
+# upstream: git::https://github.com/morganlinton/BeautifulRust.git//lints/lints.toml?ref=b9718436d77ee7bcf17cdcb6aa27628feb95d97a
 [workspace.lints.rust]
 unsafe_code = "forbid"
+missing_debug_implementations = "warn"
 unreachable_pub = "warn"
+rust_2018_idioms = { level = "warn", priority = -1 }
 
 [workspace.lints.clippy]
 pedantic = { level = "warn", priority = -1 }
 # A print macro panics on a pipe whose reader has gone; src/stream.rs writes instead.
 print_stdout = "warn"
 print_stderr = "warn"
+unwrap_used = "warn"
+panic_in_result_fn = "warn"
+missing_assert_message = "warn"
+allow_attributes = "warn"
+allow_attributes_without_reason = "warn"
+undocumented_unsafe_blocks = "warn"
+multiple_unsafe_ops_per_block = "warn"
+clone_on_ref_ptr = "warn"
+redundant_clone = "warn"
+rc_buffer = "warn"
+string_add = "warn"
+dbg_macro = "warn"
+todo = "warn"
+as_conversions = "warn"
 
 # A crate in `[dependencies]` that the code never uses. `deny` rather than the
 # default `warn`: this lint is cargo's, not rustc's, so the `-D warnings` that
-# `qa:rust:crates` passes to clippy leaves it a warning that passes. It does not
+# `qa:rust:crates` passes to clippy leaves it a warning that passes. At `deny` it
+# fails every cargo build, not the gate alone, so a crate is added in the commit
+# that first uses it. It does not
 # look at `[dev-dependencies]`, nor at a crate another dependency also depends
 # on, which cargo takes for one named to set its version or features
 # (rust-lang/cargo#16935).

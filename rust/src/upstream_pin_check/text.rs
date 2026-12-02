@@ -59,7 +59,7 @@ impl<'t> Text<'t> {
     /// what moved, each move read from the marker it replaced.
     pub(super) fn rewrite(
         self,
-        mut tip_for: impl FnMut(&Marker) -> Option<String>,
+        mut tip_for: impl FnMut(&Marker<'_>) -> Option<String>,
     ) -> (Vec<u8>, Moves) {
         let text = self.0;
         let mut moved = Moves::default();

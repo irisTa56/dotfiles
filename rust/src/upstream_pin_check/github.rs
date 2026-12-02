@@ -54,7 +54,7 @@ impl GitHub {
     /// Opens `pull`, and returns its page, or what GitHub or curl said where it could not.
     /// The token goes to curl in a header file under `dir`, so that it is on no command
     /// line.
-    pub(super) fn open(&self, dir: &Path, pull: &PullRequest) -> Result<String, String> {
+    pub(super) fn open(&self, dir: &Path, pull: &PullRequest<'_>) -> Result<String, String> {
         let header = dir.join("github-authorization");
         fs::write(&header, format!("Authorization: Bearer {}\n", self.token))
             .map_err(|error| format!("could not write the token's header file: {error}"))?;

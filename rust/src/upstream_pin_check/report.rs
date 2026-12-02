@@ -64,6 +64,10 @@ impl Status {
 
     /// The status the run exits with.
     pub(super) fn code(self) -> u8 {
-        self as u8
+        match self {
+            Status::Ok => 0,
+            Status::Differs => 1,
+            Status::Unknown => 2,
+        }
     }
 }

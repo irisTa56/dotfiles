@@ -85,7 +85,7 @@ impl Fixture {
             .iter()
             .map(|(tool, current, latest)| (*tool, entry(current, Some(latest), None)))
             .collect();
-        self.outdated_json(place, false, &entries);
+        self.outdated_json(&place.outdated(), &entries);
     }
 
     /// Makes `mise outdated --bump` in `place` report `tools`, as (tool, current, latest
@@ -95,20 +95,16 @@ impl Fixture {
             .iter()
             .map(|(tool, current, latest, bump)| (*tool, entry(current, Some(latest), *bump)))
             .collect();
-        self.outdated_json(place, true, &entries);
+        self.outdated_json(&place.outdated_bump(), &entries);
     }
 
-    fn outdated_json(&self, place: Place<'_>, bump: bool, entries: &Vec<(&str, Value)>) {
+    /// Makes mise, called with `args`, report `entries` as JSON.
+    fn outdated_json(&self, args: &str, entries: &Vec<(&str, Value)>) {
         let object: serde_json::Map<String, Value> = entries
             .iter()
             .map(|(tool, entry)| ((*tool).to_owned(), entry.clone()))
             .collect();
-        self.answer(
-            &place.outdated(bump),
-            &Value::Object(object).to_string(),
-            "",
-            0,
-        );
+        self.answer(args, &Value::Object(object).to_string(), "", 0);
     }
 
     fn root(&self) -> &Path {
@@ -262,15 +258,20 @@ enum Place<'a> {
 
 impl Place<'_> {
     /// The arguments mise is called with to list what is outdated here.
-    fn outdated(self, bump: bool) -> String {
-        let base = match self {
+    fn outdated(self) -> String {
+        format!("{} --json", self.listing())
+    }
+
+    /// The arguments mise is called with to list what is outdated here, with the bumps
+    /// past each tool's requested version.
+    fn outdated_bump(self) -> String {
+        format!("{} --bump --json", self.listing())
+    }
+
+    fn listing(self) -> String {
+        match self {
             Place::Global => "-C / outdated --global".to_owned(),
             Place::Dir(dir) => format!("-C {dir} outdated --no-global"),
-        };
-        if bump {
-            format!("{base} --bump --json")
-        } else {
-            format!("{base} --json")
         }
     }
 }
@@ -873,7 +874,7 @@ fn goes_on_past_places_mise_cannot_list_and_names_them_last_in_order() {
         sandbox.outdated_in(Place::Dir(dir), &[("jq", "1.6", "1.7")]);
     }
     for place in [Place::Dir("/work/d"), Place::Global, Place::Dir("/work/b")] {
-        sandbox.answer(&place.outdated(false), "", "mise ERROR not trusted\n", 1);
+        sandbox.answer(&place.outdated(), "", "mise ERROR not trusted\n", 1);
     }
 
     let run = sandbox.run(&[], "y\ny\n");
@@ -902,7 +903,7 @@ fn skips_a_place_whose_bump_listing_fails() {
         sandbox.project(dir);
         sandbox.outdated_in(Place::Dir(dir), &[("jq", "1.6", "1.7")]);
     }
-    sandbox.answer(&Place::Dir("/work/b").outdated(true), "", "", 1);
+    sandbox.answer(&Place::Dir("/work/b").outdated_bump(), "", "", 1);
 
     let run = sandbox.run(&["-n", "--bump"], "");
 
@@ -1106,7 +1107,7 @@ fn stops_at_a_mise_outdated_entry_that_lacks_a_key_mise_always_reports() {
             .expect("an entry is an object")
             .remove(key);
         sandbox.answer(
-            &Place::Dir(dir).outdated(false),
+            &Place::Dir(dir).outdated(),
             &json!({"jq": entry}).to_string(),
             "",
             0,
@@ -1131,7 +1132,7 @@ fn stops_at_a_mise_outdated_bump_entry_that_names_a_bump_but_no_latest_version()
     let sandbox = Fixture::new("broken-bump");
     let dir = sandbox.project("/work/project");
     sandbox.answer(
-        &Place::Dir(dir).outdated(true),
+        &Place::Dir(dir).outdated_bump(),
         r#"{"jq": {"requested": "1", "current": "1.6", "bump": "2"}}"#,
         "",
         0,
@@ -1148,7 +1149,7 @@ fn stops_at_mise_outdated_output_that_is_not_a_json_object() {
     let sandbox = Fixture::new("outdated-not-json");
     let dir = sandbox.project("/work/project");
     for out in ["not json", "[]"] {
-        sandbox.answer(&Place::Dir(dir).outdated(false), out, "", 0);
+        sandbox.answer(&Place::Dir(dir).outdated(), out, "", 0);
 
         let run = sandbox.run(&["--dry-run"], "");
 

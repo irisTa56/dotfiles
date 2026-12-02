@@ -1,0 +1,15 @@
+# The settings of BeautifulRust's `lints/clippy.toml` that act on a lint Cargo.toml
+# turns on, by the rule for a crate's lints in .claude/rules/rust.md, which leaves out
+# `allow-expect-in-tests`, since `expect_used` is off. The lints in Cargo.toml say how
+# a change upstream is watched and taken in.
+# upstream: git::https://github.com/morganlinton/BeautifulRust.git//lints/clippy.toml?ref=b9718436d77ee7bcf17cdcb6aa27628feb95d97a
+
+# Flags a function, or a trait method's declaration, with any `bool` parameter, though
+# not a method implementing a trait: a two-variant enum or two functions read better at
+# the call site.
+max-fn-params-bools = 0
+
+# A test, where a panic is the assertion, may unwrap, and may print, since the test
+# harness captures what it prints.
+allow-unwrap-in-tests = true
+allow-print-in-tests = true

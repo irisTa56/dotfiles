@@ -146,8 +146,9 @@ impl Usage {
 }
 
 #[expect(
+    clippy::as_conversions,
     clippy::cast_precision_loss,
-    reason = "a token count is far below the 2^53 an f64 holds exactly"
+    reason = "no From turns a u64 into an f64, and a token count is far below the 2^53 an f64 holds exactly"
 )]
 fn ratio(part: u64, whole: u64) -> f64 {
     part as f64 / whole as f64
