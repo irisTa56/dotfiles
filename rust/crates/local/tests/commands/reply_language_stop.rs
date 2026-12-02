@@ -150,7 +150,7 @@ fn leaves_short_english_alone() {
 // heading over a list of paths, or a title the user asked for in English, has fewer.
 #[test]
 fn judges_a_reply_from_200_latin_letters() {
-    let letters = |count: usize| "abcd ".repeat(count / 4) + &"z".repeat(count % 4);
+    let letters = |count: usize| format!("{}{}", "abcd ".repeat(count / 4), "z".repeat(count % 4));
     assert_eq!(first_stop("199-letters", &letters(199)), Run::passed());
     assert_eq!(first_stop("200-letters", &letters(200)), Run::blocked());
 }
@@ -158,7 +158,7 @@ fn judges_a_reply_from_200_latin_letters() {
 // Only the letters A to Z count, not digits or letters with a diacritic.
 #[test]
 fn counts_only_ascii_letters() {
-    let short = "abcd ".repeat(49) + "zzz";
+    let short = format!("{}zzz", "abcd ".repeat(49));
     assert_eq!(first_stop("digits", &format!("{short} 1")), Run::passed());
     assert_eq!(first_stop("accented", &format!("{short} é")), Run::passed());
     assert_eq!(first_stop("upper", &format!("{short} Z")), Run::blocked());
@@ -435,12 +435,21 @@ fn starts_a_line_after_every_javascript_line_terminator() {
     }
 }
 
-/// A stop of the session `s` ending in an English reply, `continued` where a Stop hook
-/// blocked the stop before.
-fn english_stop(sandbox: &Fixture, continued: bool) -> Run {
+/// A stop of the session `s` ending in an English reply, where no Stop hook blocked the
+/// stop before.
+fn english_stop(sandbox: &Fixture) -> Run {
     sandbox.stop(
         "s",
-        &json!({ "stop_hook_active": continued, "last_assistant_message": english() }),
+        &json!({ "stop_hook_active": false, "last_assistant_message": english() }),
+    )
+}
+
+/// A stop of the session `s` ending in an English reply, where a Stop hook blocked the
+/// stop before.
+fn continued_english_stop(sandbox: &Fixture) -> Run {
+    sandbox.stop(
+        "s",
+        &json!({ "stop_hook_active": true, "last_assistant_message": english() }),
     )
 }
 
@@ -448,8 +457,8 @@ fn english_stop(sandbox: &Fixture, continued: bool) -> Run {
 #[test]
 fn lets_the_rewrite_through_on_the_stop_after_its_own_block() {
     let sandbox = Fixture::new("rewrite");
-    assert_eq!(english_stop(&sandbox, false), Run::blocked());
-    assert_eq!(english_stop(&sandbox, true), Run::passed());
+    assert_eq!(english_stop(&sandbox), Run::blocked());
+    assert_eq!(continued_english_stop(&sandbox), Run::passed());
 }
 
 // A subagent's replies go to its parent agent, not the user.
@@ -469,10 +478,10 @@ fn leaves_a_subagent_alone() {
 #[test]
 fn keeps_the_main_conversation_s_state_over_a_subagent_s_stop() {
     let sandbox = Fixture::new("subagent-between");
-    assert_eq!(english_stop(&sandbox, false), Run::blocked());
+    assert_eq!(english_stop(&sandbox), Run::blocked());
     let subagent = json!({ "stop_hook_active": false, "agent_id": "sub-1" });
     assert_eq!(sandbox.stop("s", &subagent), Run::passed());
-    assert_eq!(english_stop(&sandbox, true), Run::passed());
+    assert_eq!(continued_english_stop(&sandbox), Run::passed());
 }
 
 // Another Stop hook, such as /goal's, continued the turn instead, so the reply is judged
@@ -480,7 +489,7 @@ fn keeps_the_main_conversation_s_state_over_a_subagent_s_stop() {
 #[test]
 fn sends_back_english_after_another_hook_s_block() {
     let sandbox = Fixture::new("other-hook");
-    assert_eq!(english_stop(&sandbox, true), Run::blocked());
+    assert_eq!(continued_english_stop(&sandbox), Run::blocked());
 }
 
 // A turn's first stop never follows a block, so the flag from an earlier turn is
@@ -488,8 +497,8 @@ fn sends_back_english_after_another_hook_s_block() {
 #[test]
 fn sends_back_english_in_the_next_turn_after_its_own_block() {
     let sandbox = Fixture::new("next-turn");
-    assert_eq!(english_stop(&sandbox, false), Run::blocked());
-    assert_eq!(english_stop(&sandbox, false), Run::blocked());
+    assert_eq!(english_stop(&sandbox), Run::blocked());
+    assert_eq!(english_stop(&sandbox), Run::blocked());
 }
 
 // The rewrite was let through, and a hook beneath, such as /goal's, then continued the
@@ -497,9 +506,9 @@ fn sends_back_english_in_the_next_turn_after_its_own_block() {
 #[test]
 fn sends_back_english_after_its_rewrite_and_another_hook_s_block() {
     let sandbox = Fixture::new("rewrite-then-other-hook");
-    assert_eq!(english_stop(&sandbox, false), Run::blocked());
-    assert_eq!(english_stop(&sandbox, true), Run::passed());
-    assert_eq!(english_stop(&sandbox, true), Run::blocked());
+    assert_eq!(english_stop(&sandbox), Run::blocked());
+    assert_eq!(continued_english_stop(&sandbox), Run::passed());
+    assert_eq!(continued_english_stop(&sandbox), Run::blocked());
 }
 
 // Sessions run side by side, so one session's block does not let another's reply
@@ -582,21 +591,24 @@ fn leaves_japanese_around_english_names_alone() {
 #[test]
 fn keeps_the_state_in_a_file_per_session_under_the_temporary_directory() {
     let sandbox = Fixture::new("state-file");
-    english_stop(&sandbox, false);
+    english_stop(&sandbox);
     assert_eq!(
         fs::read_to_string(sandbox.state_file("s")).ok().as_deref(),
         Some("1")
     );
-    english_stop(&sandbox, true);
+    continued_english_stop(&sandbox);
     assert_eq!(
         fs::read_to_string(sandbox.state_file("s")).ok().as_deref(),
         Some("0")
     );
     fs::write(sandbox.state_file("s"), "1").expect("the state is written");
-    assert_eq!(english_stop(&sandbox, true), Run::passed());
+    assert_eq!(continued_english_stop(&sandbox), Run::passed());
     for text in ["", "true", "1\n"] {
         fs::write(sandbox.state_file("s"), text).expect("the state is written");
-        assert_eq!((text, english_stop(&sandbox, true)), (text, Run::blocked()));
+        assert_eq!(
+            (text, continued_english_stop(&sandbox)),
+            (text, Run::blocked())
+        );
     }
 }
 
@@ -705,7 +717,7 @@ fn fails_with_exit_1_before_the_verdict_where_the_state_cannot_be_written() {
     let sandbox = Fixture::new("unwritable");
     fs::write(sandbox.tmp().join("claude-reply-language"), "")
         .expect("a file blocks the directory");
-    assert_failed(&english_stop(&sandbox, false));
+    assert_failed(&english_stop(&sandbox));
 }
 
 // A verdict that cannot be written fails the hook too.

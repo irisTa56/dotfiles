@@ -63,6 +63,10 @@ impl Status {
     }
 
     /// The status the run exits with.
+    #[expect(
+        clippy::as_conversions,
+        reason = "no From reads a fieldless enum's discriminant, which is the status"
+    )]
     pub(super) fn code(self) -> u8 {
         self as u8
     }

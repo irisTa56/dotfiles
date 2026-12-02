@@ -85,7 +85,14 @@ struct Stop {
 struct Verdict {
     block: bool,
     /// Whether this stop ended in this hook's own request for a rewrite.
-    rewrite_asked: bool,
+    rewrite: Rewrite,
+}
+
+/// Whether a stop ended in this hook's own request for a rewrite.
+#[derive(Debug, Clone, Copy, PartialEq, Eq)]
+enum Rewrite {
+    Asked,
+    NotAsked,
 }
 
 impl Verdict {
@@ -127,17 +134,17 @@ impl Stop {
     /// Judges the stop, given whether the previous stop of the session ended in this
     /// hook's own request for a rewrite. The reply written after that request is let
     /// through, so the rewrite is asked for once.
-    fn judge(&self, rewrite_asked: bool) -> Result<Verdict, Failure> {
+    fn judge(&self, previous: Rewrite) -> Result<Verdict, Failure> {
         if self.of_subagent {
             return Ok(Verdict {
                 block: false,
-                rewrite_asked,
+                rewrite: previous,
             });
         }
-        if rewrite_asked && self.continued {
+        if previous == Rewrite::Asked && self.continued {
             return Ok(Verdict {
                 block: false,
-                rewrite_asked: false,
+                rewrite: Rewrite::NotAsked,
             });
         }
         let block = match &self.last_message {
@@ -152,7 +159,11 @@ impl Stop {
         };
         Ok(Verdict {
             block,
-            rewrite_asked: block,
+            rewrite: if block {
+                Rewrite::Asked
+            } else {
+                Rewrite::NotAsked
+            },
         })
     }
 }
@@ -217,15 +228,23 @@ impl SessionFile {
         }
     }
 
-    fn rewrite_asked(&self) -> bool {
-        fs::read(&self.path).is_ok_and(|text| text == b"1")
+    fn previous(&self) -> Rewrite {
+        if fs::read(&self.path).is_ok_and(|text| text == b"1") {
+            Rewrite::Asked
+        } else {
+            Rewrite::NotAsked
+        }
     }
 
-    fn record(&self, rewrite_asked: bool) -> io::Result<()> {
+    fn record(&self, rewrite: Rewrite) -> io::Result<()> {
         if let Some(dir) = self.path.parent() {
             fs::create_dir_all(dir)?;
         }
-        fs::write(&self.path, if rewrite_asked { "1" } else { "0" })
+        let text = match rewrite {
+            Rewrite::Asked => "1",
+            Rewrite::NotAsked => "0",
+        };
+        fs::write(&self.path, text)
     }
 }
 
@@ -260,8 +279,8 @@ impl Request {
     pub(crate) fn run(self) -> Result<(), Failure> {
         let stop = Stop::read()?;
         let file = SessionFile::of(&stop.session);
-        let verdict = stop.judge(file.rewrite_asked())?;
-        file.record(verdict.rewrite_asked).map_err(|error| {
+        let verdict = stop.judge(file.previous())?;
+        file.record(verdict.rewrite).map_err(|error| {
             Failure::new(
                 format_args!("cannot write {}: {error}", file.path.display()),
                 1,

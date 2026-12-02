@@ -1,5 +1,5 @@
 ---
-description: How to lay out Rust modules, crates, methods, traits and visibility, and when to take a dependency
+description: How to lay out Rust modules, crates, methods, traits and visibility, when to take a dependency, and which lints a crate sets
 paths:
   - "**/*.rs"
   - "**/Cargo.toml"
@@ -21,12 +21,28 @@ Where the code around an edit already follows a convention one of them differs f
 - A field is private, in a struct that only carries data as well.
   - A child module reads its parent's private fields, which Rust lets a descendant module do; any other module builds and reads the value through the type's methods.
 - An item is private unless something outside its module uses it, and `pub` only where something outside the crate does.
-  - The [`unreachable_pub`](https://doc.rust-lang.org/rustc/lints/listing/allowed-by-default.html#unreachable-pub) lint checks the second where it is on, and it is off by default: a crate you create sets it to `warn`. Nothing checks the first, and the lint's own fix is `pub(crate)`.
+  - The [`unreachable_pub`](https://doc.rust-lang.org/rustc/lints/listing/allowed-by-default.html#unreachable-pub) lint checks the second where it is on, and it is off by default: [the lints](#lints) a crate takes turn it on. Nothing checks the first, and the lint's own fix is `pub(crate)`.
 
 ## Crates
 
 - A module split into child modules, with the directory that takes, is no reason by itself to split its crate.
 - A project with a single crate may keep it as one package in a subdirectory of the repository, rather than in a workspace.
+
+## Lints
+
+- A crate takes its lints from BeautifulRust's [`lints/lints.toml`](https://github.com/morganlinton/BeautifulRust/blob/main/lints/lints.toml), in `[lints]`, or in `[workspace.lints]` for a workspace, by these rules:
+  - It leaves out the lints the file marks `[lib]` where the crate is a binary.
+    - `missing_panics_doc` and `missing_errors_doc` are among them but stay on wherever `pedantic` is, since they are members of it.
+    - A library in a workspace whose other members are binaries turns its library lints on with `#![warn(...)]` at its root, since a member takes the workspace's lints whole or not at all.
+  - It sets each other lint at the stricter of its level in the file and the level the lint has without that line: rustc's or clippy's default, or what a group the file sets, such as `pedantic`, gives it.
+    - Upstream's `all = "warn"` is not taken, since it lowers clippy's `correctness` lints from `deny`, and neither is an `allow` of a lint that warns by default or that `pedantic` turns on, such as `module_inception`, `must_use_candidate` and `enum_glob_use` under clippy 1.100.
+  - It writes no line that leaves a lint at the level it has without that line, so that each line it writes changes something.
+- A `clippy.toml` beside that `Cargo.toml` holds only the settings of the upstream [`lints/clippy.toml`](https://github.com/morganlinton/BeautifulRust/blob/main/lints/clippy.toml) that act on a lint the crate turns on.
+  - Its `max-fn-params-bools = 0` flags a function, or a trait method's declaration, with any `bool` parameter, though not a method implementing a trait.
+- Each of the two takes a pin of its upstream file at the commit it was read from, in the form [`upstream:pin-check`](https://github.com/irisTa56/dotfiles/blob/main/tasks/README.md#upstreampin-check) reads, so that the task reports a change there.
+  - A change it reports is taken in by hand by the same rules, judged against the clippy then installed, with the code changed to meet it.
+- A crate also sets cargo's `unused_dependencies` to `deny`, since the `-D warnings` a lint gate passes to clippy reaches rustc's and clippy's lints and leaves one of cargo's a warning that passes.
+  - At `deny` it fails every cargo build, not the gate alone, so a dependency is added in the commit that first uses it.
 
 ## Methods and functions
 

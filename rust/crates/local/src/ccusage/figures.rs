@@ -51,8 +51,9 @@ impl Money {
 impl fmt::Display for Money {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
-            reason = "a cost in cents is far inside an i64"
+            reason = "no From or TryFrom turns an f64 into an i64, and a cost in cents is far inside one"
         )]
         let cents = (self.0 * 100.0).round() as i64;
         let dollars = group_thousands(&(cents / 100).to_string());
@@ -72,8 +73,9 @@ impl Percent {
 impl fmt::Display for Percent {
     fn fmt(&self, f: &mut fmt::Formatter<'_>) -> fmt::Result {
         #[expect(
+            clippy::as_conversions,
             clippy::cast_possible_truncation,
-            reason = "a share in tenths of a percent is at most 1000"
+            reason = "no From or TryFrom turns an f64 into an i64, and a share in tenths of a percent is at most 1000"
         )]
         let permille = (self.0 * 1000.0).round() as i64;
         write!(f, "{}.{}%", permille / 10, permille % 10)

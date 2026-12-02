@@ -86,7 +86,7 @@ fn export_fails_without_kboat_repo() {
             String::from_utf8_lossy(&run.stderr),
             "KBOAT_REPO is not set: it names this machine's k-boat checkout (dotfiles README, Setting up K-Boat).\n"
         );
-        assert_eq!(run.stdout, [] as [u8; 0]);
+        assert_eq!(run.stdout, Vec::<u8>::new());
         assert_eq!(sandbox.mise_args(), None);
     }
 }
@@ -362,7 +362,7 @@ fn export_takes_no_arguments() {
             && other_err.contains("Usage: dotfiles-local find-kboat-repo-export-catalog\n"),
         "{other_err}"
     );
-    assert_eq!(other.stdout, [] as [u8; 0]);
+    assert_eq!(other.stdout, Vec::<u8>::new());
     assert_eq!(sandbox.mise_args(), None);
 }
 
@@ -451,7 +451,7 @@ fn lookup_needs_an_export() {
         )),
         "{unread_err}"
     );
-    assert_eq!(unread.stdout, [] as [u8; 0]);
+    assert_eq!(unread.stdout, Vec::<u8>::new());
 }
 
 // An empty catalogue reads as one with no chunks to judge.
@@ -527,7 +527,7 @@ fn export_fails_without_mise() {
     let run = sandbox.run(&["find-kboat-repo-export-catalog"]);
 
     assert_eq!(run.status.code(), Some(1));
-    assert_eq!(run.stdout, [] as [u8; 0]);
+    assert_eq!(run.stdout, Vec::<u8>::new());
     let stderr = String::from_utf8_lossy(&run.stderr);
     assert!(stderr.starts_with("cannot run mise: "), "{stderr}");
 }
