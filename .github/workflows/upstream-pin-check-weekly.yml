@@ -17,8 +17,9 @@ permissions:
   contents: read
 
 env:
-  # As in ci.yml: the machine-wide mise config stays out of the job, `mise run`
-  # installs nothing the job did not, and no `mise install` runs mise.toml's hooks.
+  # As in ci.yml: the machine-wide mise config stays out of the job, `mise run` installs
+  # none of the tools mise.toml lists, and no `mise install` runs mise.toml's hooks. The
+  # task still installs the dotfiles-tasks release it runs, which is none of those.
   MISE_IGNORED_CONFIG_PATHS: ${{ github.workspace }}/.config/mise/config.toml
   MISE_TASK_RUN_AUTO_INSTALL: "false"
   MISE_NO_HOOKS: "1"
