@@ -4,7 +4,8 @@ name: CI
 # Each step of hk.pkl's `check` hook runs by name in one job, through
 # `hk check --all --step <name>`, so a step added there needs a job here, or a comment
 # there saying why CI leaves it out. A new job also needs a place in the main ruleset's
-# required checks before a merge waits on it.
+# required checks before a merge waits on it; `upstream-pin-check` has none, being a
+# reminder rather than a gate.
 
 on:
   # No path filter: these checks are required status checks on main, so they must
@@ -19,7 +20,8 @@ on:
   schedule:
     - cron: "0 6 * * 1"
 
-# Dependabot PRs run with a read-only token; these jobs need nothing more.
+# Dependabot PRs run with a read-only token; these jobs need nothing more, except
+# `upstream-pin-check`, which asks for its own where a run can be granted it.
 permissions:
   contents: read
 
@@ -183,3 +185,34 @@ jobs:
           # example, which verifies as unknown and would fail every scheduled
           # full-history run; TruffleHog cannot ignore a finding in a commit message.
           extra_args: --results=verified,unknown --fail-on-scan-errors --exclude-detectors=SQLServer
+
+  # Stays red while BeautifulRust's default branch carries other lint files than the
+  # pins in rust/Cargo.toml and rust/clippy.toml name, so it is a reminder rather than
+  # a required check; exit 2 (it could not tell) fails it too. It runs on the schedule
+  # as well, since an upstream change reaches no pull request here by itself. The
+  # permissions and the token are for `--bump`, which pushes a moved pin to
+  # `upstream-pin-bump-lints` and opens its pull request as a draft when the check
+  # fails (tasks/README.md, `upstream:pin-check`): the change is taken in by hand on
+  # that branch, by the rule in .claude/rules/rust.md, before it is marked ready. Only
+  # the pull request a run opens is a draft: a later move pushed onto one already
+  # marked ready wants its change taken in too before the merge. On a pull request
+  # from Dependabot or a fork the token stays read-only whatever the job asks for, so
+  # there a differing pin fails the job at the push, with exit 2, and opens nothing.
+  # It names the two files, with no second run for the other pins as a repository
+  # whose mise.toml pins the shared tasks has: this one's mise.toml includes them by
+  # path, so no other tracked file holds a pin, and a run that finds none exits 2.
+  upstream-pin-check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    permissions:
+      contents: write
+      pull-requests: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
+        with:
+          cache: false # as in `markdown-lint`
+          install: false # the task installs the one release it runs itself
+      - run: mise run upstream:pin-check -- --bump --draft --branch-suffix lints rust/Cargo.toml rust/clippy.toml
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
