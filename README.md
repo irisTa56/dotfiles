@@ -194,7 +194,6 @@ The same `hooks/hooks.json` names one function-hooks module under `modules`, `ho
 - `hooks/block-bash.ts` blocks a Bash call that would not do what it reads as, over any rule that would allow it, and tells Claude what to write instead; where the hook itself fails, it blocks the call naming the cause rather than letting it through unjudged.
   - `hooks/block-piped-git-push.ts` blocks a `git push` chained with `&&` after a piped git merge, rebase, pull or commit, which pushes even when that step failed.
   - `hooks/block-bsd-sed-inplace.ts` and `hooks/block-bsd-stat-format.ts` block BSD's `sed -i ''` and `stat -f <format>` while the tool on `PATH` is GNU's, which reads the empty suffix or the format as a file name, so the call fails.
-- `hooks/compact-reminder.tsx` shows a band above the prompt once the context reaches 300k tokens, so a `/compact` with instructions comes before the automatic one, which has none; `idleCompaction` is off in `.config/claude/settings.json` for the same reason.
 - `hooks/connector-ask.ts` lays a base under the permission rules: even in [auto mode, whose classifier](https://code.claude.com/docs/en/permission-modes#how-the-classifier-evaluates-actions) would otherwise settle the call with no prompt, a connector tool asks the user unless its server declares it a read, since it acts on outside services under the user's account; deny and allow rules sit on top of that base, and a tool added later is covered without anyone listing it.
 - `hooks/reply-language.ts` adds the reply-language context in `context/reply-language.md` to every prompt at `prompt.submit` rather than `classic.UserPromptSubmit`, since [an organization's managed plugin can continue a classic event past the user tier](https://github.com/irisTa56/dotfiles/pull/421), where a module's hook on it never runs.
 - `hooks/review-loop.ts` supports the `review-loop` skill by showing the round of the branch's unclosed record in the status line.
@@ -210,6 +209,8 @@ It keeps what one stop leaves for the next in a file per session under the syste
 
 The Delegation rule in `.claude/CLAUDE.md` has an agent pass a subagent no model unless it wants Haiku or one the user or a skill names, so the cap on the rest is `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` from `.config/claude/settings.json` together with that Explore hook; without the variable, those subagents run on the session's model.
 Plan, a fork, and an agent whose definition names its own model are outside that cap: Plan and a fork run on the session's model, and a definition's model outranks the variable.
+
+`idleCompaction` is off in `.config/claude/settings.json`, since a compaction Claude Code starts on its own carries no instructions, and a good summary depends on saying what comes next.
 
 The function-hooks API is early access and may change with a Claude Code update, so `mise run check` runs the modules' tests with `claude plugin test` and type-checks them with `claude plugin validate`; `mise run ts:types` writes the installed CLI's declarations for an editor to type-check them against; Biome lints and formats them, in CI as well, and `mise run fmt:ts` applies its fixes.
 
