@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.12.1...dotfiles-tasks-v0.13.0) (2026-12-02)
+
+
+### Features
+
+* **rust:** take BeautifulRust's lints where stricter than the defaults, as the rule for a crate's lints ([#565](https://github.com/irisTa56/dotfiles/issues/565)) ([aded20b](https://github.com/irisTa56/dotfiles/commit/aded20b74dc0a9cb4b2d4b545c99b1d8cf6ac630))
+
 ## [0.12.1](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.12.0...dotfiles-tasks-v0.12.1) (2026-11-30)
 
 

@@ -1,6 +1,6 @@
 [package]
 name = "dotfiles-shared"
-version = "0.12.1"
+version = "0.13.0"
 description = "Code meant for both dotfiles-tasks and dotfiles-local"
 edition = "2024"
 repository = "https://github.com/irisTa56/dotfiles"
