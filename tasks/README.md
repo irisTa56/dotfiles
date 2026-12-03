@@ -8,7 +8,7 @@
 - `skills:size-check`
 - `upstream:pin-check`
 
-This repository checks its own skills, staged links and pushes with the subcommands `skills:size-check`, `links:commit-check` and `secrets:push-scan` run, built from the working tree rather than installed from the release the task pins, since a release pull request pins one not yet published.
+This repository checks its own skills, staged links, pushes and pins with the subcommands `skills:size-check`, `links:commit-check`, `secrets:push-scan` and `upstream:pin-check` run, built from the working tree rather than installed from the release the task pins, since a release pull request, and `main` from that release's merge until its publication, pin one not yet published.
 The first half of this file is for a repository taking them, the second for whoever adds the next one.
 
 ## Taking them

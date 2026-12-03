@@ -213,6 +213,12 @@ run = "cargo run --manifest-path rust/Cargo.toml --locked --quiet -- skills-size
 description = "Scan the commits a push is about to send for secrets"
 run = "cargo run --manifest-path rust/Cargo.toml --locked --quiet -- secrets-push-scan"
 
+# The shared task, run by the subcommand built from the working tree for the reason
+# `qa:rust:skills` gives.
+[tasks."upstream:pin-check.sh"]
+description = "Check whether the upstream paths this repository pins have changed on their default branches"
+run = "cargo run --manifest-path rust/Cargo.toml --locked --quiet -- upstream-pin-check"
+
 [tasks."fmt:md"]
 description = "Format markdown files"
 run = "hk fix --all --step rumdl"
