@@ -211,8 +211,10 @@ jobs:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
       - uses: jdx/mise-action@924e7c586e33d7d4bae9c14e26c5d22e2beb6e78 # v5.3.0
         with:
+          # The task here builds the subcommand from the working tree (mise.toml says
+          # why), so it needs rust rather than the release the shared task pins.
+          install_args: rust
           cache: false # as in `markdown-lint`
-          install: false # the task installs the one release it runs itself
       - run: mise run upstream:pin-check -- --bump --draft --branch-suffix lints rust/Cargo.toml rust/clippy.toml
         env:
           GITHUB_TOKEN: ${{ github.token }}
