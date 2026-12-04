@@ -12,6 +12,7 @@
     - **The brief**: what the user has to act on, out of the verdict section and what the background records the change does not cover.
       - **What clears it**: what the rounds left open, that no decision of the loop's or the user's has already placed, and that this change or its use waits on rather than any later one.
 - **Check what it selected.** Settle, by reading or by running what writes nothing in the tree, each item of the selector's answer that this session can settle, since the selector was barred from doing so.
+  - An item asking the user to run something to confirm the change is settled by whether that run could fail on what it confirms: count what its input now holds that reaches the behaviour it confirms, and where nothing does, carry the first run whose input will reach that behaviour instead of the run asked for.
   - Enter what each check read or ran and what it returned in the background, as a fact a round established, and the item's disposal in the last round's verdict group, so no later reviewer, selector or reader of the record takes the item as still open.
   - Carry a settled item only where what the check found still leaves the user something to act on.
     - Name each item it withdraws in one line, with what settled it, so the user can say otherwise: no round reported it, as one did a rejected or floored finding.
