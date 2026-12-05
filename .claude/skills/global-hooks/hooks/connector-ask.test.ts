@@ -61,6 +61,58 @@ describe("a connector tool", () => {
   });
 });
 
+describe("the Desktop terminal's run_in_terminal", () => {
+  const RUN_IN_TERMINAL = "mcp__terminal__run_in_terminal";
+
+  test("becomes this plugin's ask where the engine would ask", async ($, on) => {
+    engine(on, ASK);
+    const verdict = await $.tool.check({ tool: RUN_IN_TERMINAL, input: {} });
+    expect(verdict.decision).toBe("ask");
+    expect(verdict.reason).toContain("terminal");
+    expect(verdict.plugin).toBeDefined();
+  });
+
+  test("becomes this plugin's ask even where the call is flagged read-only", async ($, on) => {
+    engine(on, ASK);
+    const verdict = await $.tool.check({
+      tool: RUN_IN_TERMINAL,
+      input: {},
+      isReadOnly: true,
+    } as never);
+    expect(verdict.decision).toBe("ask");
+    expect(verdict.reason).toContain("terminal");
+    expect(verdict.plugin).toBeDefined();
+  });
+
+  test("stays allowed where an allow rule settled it", async ($, on) => {
+    engine(on, { decision: "allow", rule: "a rule" });
+    const verdict = await $.tool.check({ tool: RUN_IN_TERMINAL, input: {} });
+    expect(verdict.decision).toBe("allow");
+  });
+
+  test("stays denied where the engine denies it", async ($, on) => {
+    engine(on, { decision: "deny", reason: "a deny rule" });
+    const verdict = await $.tool.check({ tool: RUN_IN_TERMINAL, input: {} });
+    expect(verdict.decision).toBe("deny");
+    expect(verdict.reason).toBe("a deny rule");
+  });
+});
+
+describe("another tool of the Desktop app", () => {
+  for (const tool of [
+    "mcp__terminal__read_terminal",
+    "mcp__Claude_Browser__navigate",
+    "mcp__ccd_session_mgmt__delete_session",
+  ]) {
+    test(`keeps the engine's ask for ${tool}`, async ($, on) => {
+      engine(on, ASK);
+      const verdict = await $.tool.check({ tool, input: {} });
+      expect(verdict.reason).toBe("the mode's sentence");
+      expect(verdict.plugin).toBeUndefined();
+    });
+  }
+});
+
 describe("a tool of a server registered by name", () => {
   for (const tool of ["mcp__basic-memory__bm_write", "Edit"]) {
     test(`keeps the engine's ask for ${tool}`, async ($, on) => {
