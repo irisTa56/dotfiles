@@ -71,6 +71,31 @@ describe("the Desktop terminal's run_in_terminal", () => {
     expect(verdict.reason).toContain("terminal");
     expect(verdict.plugin).toBeDefined();
   });
+
+  test("becomes this plugin's ask even where the call is flagged read-only", async ($, on) => {
+    engine(on, ASK);
+    const verdict = await $.tool.check({
+      tool: RUN_IN_TERMINAL,
+      input: {},
+      isReadOnly: true,
+    } as never);
+    expect(verdict.decision).toBe("ask");
+    expect(verdict.reason).toContain("terminal");
+    expect(verdict.plugin).toBeDefined();
+  });
+
+  test("stays allowed where an allow rule settled it", async ($, on) => {
+    engine(on, { decision: "allow", rule: "a rule" });
+    const verdict = await $.tool.check({ tool: RUN_IN_TERMINAL, input: {} });
+    expect(verdict.decision).toBe("allow");
+  });
+
+  test("stays denied where the engine denies it", async ($, on) => {
+    engine(on, { decision: "deny", reason: "a deny rule" });
+    const verdict = await $.tool.check({ tool: RUN_IN_TERMINAL, input: {} });
+    expect(verdict.decision).toBe("deny");
+    expect(verdict.reason).toBe("a deny rule");
+  });
 });
 
 describe("another tool of the Desktop app", () => {

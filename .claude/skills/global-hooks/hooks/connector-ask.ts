@@ -14,20 +14,24 @@ const TERMINAL_RUN = /^mcp__terminal__run_in_terminal$/;
 // where a wrong call cannot be taken back, so where the engine would ask, a person
 // answers rather than auto mode's classifier. The engine asks for any tool no rule
 // names, so a connector tool added later is covered without anyone listing it, and
-// a deny or allow rule sits on top. A read its server declares keeps the mode's own
-// ask, since a prompt on every read would teach the user to approve without looking.
+// a deny or allow rule sits on top.
 export const register: Register = (on) => {
-  const askAPerson = (tool: RegExp, reason: string): void => {
-    on("tool.check", { tool }, async (_, e, next) => {
-      const verdict = await next(e);
-      return verdict.decision === "ask" && !e.isReadOnly
-        ? { decision: "ask", reason }
-        : verdict;
-    });
-  };
-  askAPerson(CONNECTOR_TOOL, "connector tool that may need attention");
-  askAPerson(
-    TERMINAL_RUN,
-    "command typed into your terminal, outside any sandbox",
-  );
+  on("tool.check", { tool: CONNECTOR_TOOL }, async (_, e, next) => {
+    const verdict = await next(e);
+    // A read its server declares keeps the mode's own ask, since a prompt on every
+    // read would teach the user to approve without looking.
+    return verdict.decision === "ask" && !e.isReadOnly
+      ? { decision: "ask", reason: "connector tool that may need attention" }
+      : verdict;
+  });
+  // Any command can be typed, so a read-only flag on the call vouches for nothing.
+  on("tool.check", { tool: TERMINAL_RUN }, async (_, e, next) => {
+    const verdict = await next(e);
+    return verdict.decision === "ask"
+      ? {
+          decision: "ask",
+          reason: "command typed into your terminal, outside any sandbox",
+        }
+      : verdict;
+  });
 };
