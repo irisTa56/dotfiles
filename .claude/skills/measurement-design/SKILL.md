@@ -47,7 +47,7 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 - Fix what makes a run unusable, such as the load generator reaching its own limit or a service restarting mid-run, and have the check that runs after each run decide it, record it with its cause, and exit non-zero, so nobody judges a printed verdict; the next scheduled run goes ahead.
 - A check that compares a run with an earlier value, such as a baseline step time, takes its limit from the run-to-run spread of that condition's earlier runs.
   - A percentage over one earlier run is not that spread, and neither is the spread of the iterations within a run, which leaves out what differs between runs.
-  - Where that spread rests on few earlier runs, the limit is a guess: tell whoever approves the design so, and keep that caveat off the executor's page.
+  - Where the earlier runs are too few to show that spread, the limit is a guess, handled as a guessed run count is under [How many runs](#how-many-runs).
   - Where the check is there to catch a change in the environment rather than in the condition, run it on the condition whose earlier runs spread least relative to their level.
 
 ## Run
