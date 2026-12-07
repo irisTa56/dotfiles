@@ -26,6 +26,7 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 - Prefer a quantity read directly, such as a counter the system keeps or a ceiling measured with the tool that measures the demand, over one inferred from data already at hand.
 - A vendor's published figure is not evidence about this environment.
 - Keep an instrument that the no-difference branch would need, such as a counter showing the changed path was exercised, so "no difference" can be told apart from "the change never took effect".
+- Before listing the runs, write the table the results will fill: a row per condition, a column per quantity the report states for it. Give each row the runs that fill its columns; where a row leaves a column empty, or lacks a run its analogous rows have, such as a profiled run, state why in the design.
 
 ### How the conditions are run
 
