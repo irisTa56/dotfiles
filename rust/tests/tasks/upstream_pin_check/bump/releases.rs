@@ -138,7 +138,7 @@ fn moves_a_pin_whose_tip_spells_a_tool_without_a_version_prefix_unasked() {
     assert!(api.requests().is_empty(), "{:?}", api.requests());
 }
 
-// Holding one pin back is no reason to hold another: the pin whose move brings no
+// Holding one pin back is no reason to hold another: the pin whose path names no
 // release moves in the same run.
 #[test]
 fn moves_another_pin_beside_one_held_for_its_release() {
@@ -167,24 +167,40 @@ fn moves_another_pin_beside_one_held_for_its_release() {
     );
 }
 
-// A line naming a release changes only with its file, so a move that leaves that file
-// as it was brings no release to ask about.
+// Under GitHub Actions the move starts from the pin origin's default branch spells, which
+// may be older than the checkout's, so the release the tip names is asked about whatever
+// the checkout's pin already brought.
 #[test]
-fn asks_nothing_of_a_release_line_the_move_leaves_unchanged() {
-    let line = release_line("1.0.0");
+fn under_github_actions_holds_the_pin_origin_has_where_the_move_brings_an_unpublished_release() {
+    let first = release_line("1.0.0");
+    let second = release_line("1.1.0");
     let up = Upstream::new(&[
         &[
-            ("tasks/run.sh", Some(line.as_str())),
+            ("tasks/run.sh", Some(first.as_str())),
             ("tasks/a", Some("a")),
         ],
+        &[("tasks/run.sh", Some(second.as_str()))],
         &[("tasks/a", Some("b"))],
     ]);
-    let checkout = Checkout::new(&[("mise.toml", &format!("# {}\n", up.marker("tasks", 0)))]);
+    let origin = Origin::with_main(&[("mise.toml", &format!("# {}\n", up.marker("tasks", 0)))]);
+    // The stand-in answers the pull request's request with its 404 too, after which the run
+    // deletes the branch; refusing that keeps what the run pushed to be seen.
+    origin.refuse_deleting(BUMP);
+    let checkout = Checkout::clone_of(&origin);
+    checkout.write("mise.toml", format!("# {}\n", up.marker("tasks", 1)));
+    checkout.git(&["add", "-A"]);
     let api = GitHubApi::answering(404, r#"{"message":"Not Found"}"#);
-    Runner::Local
+    let run = Runner::GitHubActions
         .bump(&checkout)
         .env("GITHUB_API_URL", api.url())
-        .run()
-        .expect(1, &[&format!("moved the pin of {}//tasks", up.url())]);
-    assert!(api.requests().is_empty(), "{:?}", api.requests());
+        .run();
+    let pushed = origin.show(&format!("{BUMP}:mise.toml"));
+    assert_eq!(
+        pushed,
+        None,
+        "pushed to {BUMP}: {:?}",
+        pushed.as_deref().map(String::from_utf8_lossy)
+    );
+    assert_eq!(origin.commit(BUMP), None);
+    run.expect(1, &["which GitHub does not show as published"]);
 }

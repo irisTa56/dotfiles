@@ -108,40 +108,16 @@ impl Scratch {
             .insert((url.to_owned(), commit.to_owned()));
     }
 
-    /// The lines holding `pattern` in the files under `path` that differ between `from`
-    /// and `to`, as `to` has them, both commits this scratch holds. Which files differ
-    /// is read from the trees alone; the blobs were left out of the fetch, so git fetches
-    /// those of the files it then reads from the upstream they came from, each on its own,
-    /// and reading only the changed ones keeps that to what the move brings.
-    pub(super) fn changed_lines_holding(
+    /// The lines holding `pattern` in the files at `path` in `commit`, a commit this
+    /// scratch holds. Its blobs were left out of the fetch, so git fetches those of the
+    /// files it reads from the upstream it came from, each on its own.
+    pub(super) fn lines_holding(
         &self,
-        [from, to]: [&str; 2],
+        commit: &str,
         path: &str,
         pattern: &str,
     ) -> Result<Vec<String>, Run> {
-        let changed = self.git(&[
-            "--literal-pathspecs",
-            "diff-tree",
-            "-r",
-            "-z",
-            "--no-renames",
-            "--diff-filter=d",
-            "--name-only",
-            from,
-            to,
-            "--",
-            path,
-        ]);
-        if !changed.success() {
-            return Err(changed);
-        }
-        let stdout = changed.stdout();
-        let files: Vec<&str> = stdout.split('\0').filter(|f| !f.is_empty()).collect();
-        if files.is_empty() {
-            return Ok(Vec::new());
-        }
-        let mut args = vec![
-            "--literal-pathspecs",
+        let grep = self.git(&[
             "-c",
             "maintenance.auto=false",
             "grep",
@@ -150,11 +126,10 @@ impl Scratch {
             "-F",
             "-e",
             pattern,
-            to,
+            commit,
             "--",
-        ];
-        args.extend(files);
-        let grep = self.git(&args);
+            path,
+        ]);
         if grep.success() {
             Ok(grep.stdout().lines().map(str::to_owned).collect())
         } else if grep.status() == Some(GREP_NO_MATCH) {

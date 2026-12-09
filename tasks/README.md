@@ -158,11 +158,11 @@ Where some pins differ and others it could not tell, it exits 2.
 Give it a CI step of its own and fail the build on anything but 0, so a failure costs a re-run and nothing half-done.
 The task runs a released `dotfiles-tasks` binary, which its script pins, installs with `mise install` from this repository's GitHub Releases and runs from the directory `mise where` prints, so the job needs nothing beyond mise and git, and curl for what `--bump` asks of GitHub.
 
-With `--bump` before any pathspec, where it would exit 1 it first moves each differing pin to its upstream's tip, except one whose path is gone there or whose move brings a release GitHub does not show as published, and prints what the move brings, a GitHub URL comparing the two commits where the upstream is on GitHub, then exits 1 all the same.
+With `--bump` before any pathspec, where it would exit 1 it first moves each differing pin to its upstream's tip, except one whose path is gone there or names there a release GitHub does not show as published, and prints what the move brings, a GitHub URL comparing the two commits where the upstream is on GitHub, then exits 1 all the same.
 Run by hand, it rewrites each pin in the files that spell it, for whoever ran it to commit.
 
-A move brings a release where a file under the path that the move changes has, at the tip, a line marked `x-release-please-version` that spells a mise tool from GitHub's releases with a `version_prefix`, as this library's wrappers spell the `dotfiles-tasks` release they install: `github:<owner>/<name>[version_prefix=<prefix>,…]@<version>`.
-A pin whose move brings one moves only once GitHub's REST API answers for the release tagged `<prefix><version>`; until then the pin stays where it is and the run says so, exiting 1, and a later run moves it.
+A path names a release where a file under it at the tip has a line marked `x-release-please-version` that spells a mise tool from GitHub's releases with a `version_prefix`, as this library's wrappers spell the `dotfiles-tasks` release they install: `github:<owner>/<name>[version_prefix=<prefix>,…]@<version>`.
+A pin whose path names one moves only once GitHub's REST API answers for the release tagged `<prefix><version>`; until then the pin stays where it is and the run says so, exiting 1, and a later run moves it.
 The question goes to the API itself, at `GITHUB_API_URL` where set, on `GITHUB_TOKEN` where the step hands it one, rather than to mise's versions host, which would hold on to the "not found" past the publication, as [Taking them](#taking-them) describes.
 GitHub answers "not found" alike for a release never published and for a repository the token cannot see, so such a pin stays until the line names a release GitHub does show.
 Where the API answers with anything other than the release or "not found", or curl fails, the pin stays as well, and the run exits 2.
