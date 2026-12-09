@@ -2,6 +2,7 @@
 //! under it pushes the move on origin's default branch to a branch of its own.
 
 mod failures;
+mod releases;
 
 use tempfile::TempDir;
 

@@ -1,4 +1,5 @@
-//! Opening a pull request through GitHub's REST API, with curl.
+//! Opening a pull request, and asking whether a release is published, through GitHub's
+//! REST API, with curl.
 
 use std::env;
 use std::fs;
@@ -7,7 +8,7 @@ use std::process::Stdio;
 
 use dotfiles_shared::Failure;
 
-use super::{FailLine, GitHub, PullRequest};
+use super::{FailLine, GitHub, PullRequest, Release, ReleaseLookup};
 use crate::program::Program;
 
 /// Where GitHub Actions leaves `GITHUB_API_URL` unset, which it does not on GitHub.com.
@@ -40,12 +41,8 @@ impl GitHub {
         if !curl.is_ok_and(|status| status.success()) {
             return Err(FailLine("opening the pull request needs curl on PATH").ending());
         }
-        let api = env::var("GITHUB_API_URL")
-            .ok()
-            .filter(|api| !api.is_empty())
-            .unwrap_or_else(|| DEFAULT_API.to_owned());
         Ok(GitHub {
-            api,
+            api: api_from_env(),
             repository,
             token,
         })
@@ -96,6 +93,62 @@ impl GitHub {
             code => Err(refusal(code, &answer)),
         }
     }
+}
+
+impl ReleaseLookup {
+    /// Where the API is, as for opening a pull request, and the step's `GITHUB_TOKEN`
+    /// where it has one: a public repository's releases are read without one.
+    pub(super) fn from_env() -> Self {
+        let token = env::var("GITHUB_TOKEN")
+            .ok()
+            .filter(|token| !token.is_empty());
+        ReleaseLookup {
+            api: api_from_env(),
+            token,
+        }
+    }
+
+    /// Whether GitHub has published `release`, asked of the API itself: a draft is not
+    /// among the releases it answers for, and a CDN in front of another source may keep
+    /// a "not found" past the publication. Where it cannot tell, it returns what GitHub or
+    /// curl said. A token goes to curl in a header file under `dir`.
+    pub(super) fn published(&self, dir: &Path, release: &Release) -> Result<bool, String> {
+        let mut curl = Program::new("curl")
+            .args(["-sS", "-o", "/dev/null"])
+            .args(["--connect-timeout", CONNECT_TIMEOUT, "--max-time", MAX_TIME])
+            .args(["-H", "Accept: application/vnd.github+json"])
+            .args(["-H", "X-GitHub-Api-Version: 2022-11-28"])
+            .args(["--write-out", "%{http_code}"]);
+        if let Some(token) = &self.token {
+            let header = dir.join("github-authorization");
+            fs::write(&header, format!("Authorization: Bearer {token}\n"))
+                .map_err(|error| format!("could not write the token's header file: {error}"))?;
+            curl = curl.arg("-H").arg(format!("@{}", header.display()));
+        }
+        let output = curl
+            .arg(format!(
+                "{}/repos/{}/releases/tags/{}",
+                self.api, release.repository, release.tag
+            ))
+            .output()
+            .map_err(|error| format!("could not run curl: {error}"))?;
+        if !output.status.success() {
+            return Err(String::from_utf8_lossy(&output.stderr).trim().to_owned());
+        }
+        match String::from_utf8_lossy(&output.stdout).trim() {
+            "200" => Ok(true),
+            "404" => Ok(false),
+            code => Err(format!("GitHub answered HTTP {code}")),
+        }
+    }
+}
+
+/// `GITHUB_API_URL`, which GitHub Actions sets, or GitHub.com's API where it is unset.
+fn api_from_env() -> String {
+    env::var("GITHUB_API_URL")
+        .ok()
+        .filter(|api| !api.is_empty())
+        .unwrap_or_else(|| DEFAULT_API.to_owned())
 }
 
 /// What GitHub said in refusing, with `HTTP code`: its message, each validation error's,

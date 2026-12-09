@@ -34,6 +34,11 @@ impl Request {
         if !self.bump || differing.0.is_empty() {
             return Ok(status);
         }
+        let (held, differing) = differing.published(&scratch);
+        let status = status.max(held);
+        if differing.0.is_empty() {
+            return Ok(status);
+        }
         let branch = self.branch();
         let proposal = Proposal {
             branch: &branch,
