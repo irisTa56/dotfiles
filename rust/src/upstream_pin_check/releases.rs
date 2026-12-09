@@ -84,7 +84,7 @@ impl Scratch {
                 Ok(true) => {}
                 Ok(false) => {
                     FailLine(&format!(
-                        "{place} names the release {tag} of {repository}, which GitHub has not published yet; a bump leaves this pin where it is"
+                        "{place} names the release {tag} of {repository}, which GitHub does not show as published; a bump leaves this pin where it is"
                     ))
                     .report();
                     return Status::Differs;

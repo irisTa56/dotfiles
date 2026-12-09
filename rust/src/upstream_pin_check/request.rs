@@ -8,11 +8,7 @@ use dotfiles_shared::Failure;
 use super::{
     BUMP_BRANCH, BranchSuffix, FailLine, Pathspec, Pins, Proposal, Request, Scratch, Status,
 };
-use crate::git::Git;
-
-/// The status `git grep` exits with where nothing matches, which only means no tracked
-/// file spells a pin.
-const GREP_NO_MATCH: i32 = 1;
+use crate::git::{GREP_NO_MATCH, Git};
 
 impl Request {
     /// Runs the check, ending the run on any status but `Ok`.

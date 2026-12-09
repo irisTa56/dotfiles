@@ -108,10 +108,12 @@ impl ReleaseLookup {
         }
     }
 
-    /// Whether GitHub has published `release`, asked of the API itself: a draft is not
-    /// among the releases it answers for, and a CDN in front of another source may keep
-    /// a "not found" past the publication. Where it cannot tell, it returns what GitHub or
-    /// curl said. A token goes to curl in a header file under `dir`.
+    /// Whether GitHub shows `release` as published, asked of the API itself: a draft is
+    /// not among the releases it answers for, and a CDN in front of another source may
+    /// keep a "not found" past the publication. GitHub answers "not found" alike for a
+    /// release never made and for a repository the token cannot see. Where it gives
+    /// neither answer, it returns what GitHub or curl said. A token goes to curl in a
+    /// header file under `dir`.
     pub(super) fn published(&self, dir: &Path, release: &Release) -> Result<bool, String> {
         let mut curl = Program::new("curl")
             .args(["-sS", "-o", "/dev/null"])

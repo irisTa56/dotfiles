@@ -41,7 +41,7 @@ fn leaves_a_pin_whose_tip_names_a_release_not_yet_published() {
         .expect(
             1,
             &[&format!(
-                "[fail] {}//tasks at {} names the release tools-v1.1.0 of o/tools, which GitHub has not published yet; a bump leaves this pin where it is\n",
+                "[fail] {}//tasks at {} names the release tools-v1.1.0 of o/tools, which GitHub does not show as published; a bump leaves this pin where it is\n",
                 up.url(),
                 up.commit(1)
             )],
@@ -83,7 +83,7 @@ fn under_github_actions_pushes_nothing_for_a_pin_whose_release_is_not_yet_publis
         .bump(&checkout)
         .env("GITHUB_API_URL", api.url())
         .run()
-        .expect(1, &["which GitHub has not published yet"]);
+        .expect(1, &["which GitHub does not show as published"]);
     assert_eq!(origin.commit(BUMP), None);
     let requests = api.requests();
     let [request] = &requests[..] else {
@@ -112,4 +112,28 @@ fn fails_as_unable_to_tell_and_leaves_the_pin_where_github_gives_no_answer_on_th
             )],
         );
     assert_eq!(checkout.read("mise.toml"), pinned.as_bytes());
+}
+
+// A tool spelled without a version_prefix gives no tag to ask about, so its line holds
+// nothing back.
+#[test]
+fn moves_a_pin_whose_tip_spells_a_tool_without_a_version_prefix_unasked() {
+    let first = "tool='github:o/tools@1.0.0' # x-release-please-version\n";
+    let second = "tool='github:o/tools@1.1.0' # x-release-please-version\n";
+    let up = Upstream::new(&[
+        &[("tasks/run.sh", Some(first))],
+        &[("tasks/run.sh", Some(second))],
+    ]);
+    let checkout = Checkout::new(&[("mise.toml", &format!("# {}\n", up.marker("tasks", 0)))]);
+    let api = GitHubApi::answering(404, r#"{"message":"Not Found"}"#);
+    Runner::Local
+        .bump(&checkout)
+        .env("GITHUB_API_URL", api.url())
+        .run()
+        .expect(1, &[&format!("moved the pin of {}//tasks", up.url())]);
+    assert_eq!(
+        checkout.read("mise.toml"),
+        format!("# {}\n", up.marker("tasks", 1)).as_bytes()
+    );
+    assert!(api.requests().is_empty(), "{:?}", api.requests());
 }

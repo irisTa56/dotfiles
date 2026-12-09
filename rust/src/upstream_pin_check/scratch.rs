@@ -6,14 +6,12 @@ use std::path::Path;
 use dotfiles_shared::Failure;
 
 use super::{Checked, Compared, FailLine, Pin, Scratch, Status};
-use crate::git::{Git, Run};
+use crate::git::{GREP_NO_MATCH, Git, Run};
 use crate::stream::Stream;
 
 /// The ref a fetch of both a pin's commits leaves the default branch's tip at, since a
 /// fetch of several commits names each in `FETCH_HEAD` in no order git documents.
 const TIP_REF: &str = "refs/upstream-pin-check/tip";
-/// The status `git grep` exits with where nothing matches.
-const GREP_NO_MATCH: i32 = 1;
 
 impl Checked {
     pub(super) fn status(&self) -> Status {

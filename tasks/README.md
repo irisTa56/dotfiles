@@ -164,7 +164,8 @@ Run by hand, it rewrites each pin in the files that spell it, for whoever ran it
 A path names a release where a file under it at the tip has a line marked `x-release-please-version` that spells a mise tool from GitHub's releases with a `version_prefix`, as this library's wrappers spell the `dotfiles-tasks` release they install: `github:<owner>/<name>[version_prefix=<prefix>,…]@<version>`.
 A pin whose path names one moves only once GitHub's REST API answers for the release tagged `<prefix><version>`; until then the pin stays where it is and the run says so, exiting 1, and a later run moves it.
 The question goes to the API itself, at `GITHUB_API_URL` where set, on `GITHUB_TOKEN` where the step hands it one, rather than to mise's versions host, which would hold on to the "not found" past the publication, as [Taking them](#taking-them) describes.
-Where the API gives neither answer the pin stays as well, and the run exits 2.
+GitHub answers "not found" alike for a release never published and for a repository the token cannot see, so such a pin stays until the line names a release GitHub does show.
+Where the API answers neither that nor with the release the pin stays as well, and the run exits 2.
 A line spelling a tool without a `version_prefix` names no release here, since its tag cannot be told from the line, and is moved past unasked.
 
 Under GitHub Actions it leaves the working tree alone, which is often a pull request's merge commit, and proposes the move as a pull request instead, as `release-please` proposes a release:
