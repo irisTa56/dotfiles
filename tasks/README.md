@@ -43,7 +43,7 @@ For a sha mise clones the whole repository and checks the commit out, so a commi
 A failing include takes every task in the consuming repository with it, that repository's own included.
 A task that runs the `dotfiles-tasks` binary fails instead, at mise's install, on a commit whose wrapper names a release not yet published: the commit that merges a release moves the wrapper, and the release is published once its binaries are built, minutes later.
 A pin taken by hand in between can keep failing after the publication too: mise asks [its versions host](https://mise.jdx.dev/configuration/settings.html#use_versions_host) for the release by default, and a "not found" that host gave before the publication has been seen to outlast it by over twenty minutes.
-`upstream:pin-check -- --bump` waits for the publication before it moves a pin, as [its section](#upstreampin-check) says.
+`upstream:pin-check -- --bump` leaves such a pin where it is and fails, and a run after the publication moves it, as [its section](#upstreampin-check) says.
 mise [keys its clone cache on the repository URL and the ref alone, and reuses an existing clone without fetching](https://github.com/jdx/mise/blob/v2026.9.11/src/task/task_file_providers/remote_task_git.rs), so a branch ref stays at whatever it first resolved to; a new commit sha is a new key and clones afresh.
 It recognises a sha only at 40 characters and treats anything shorter as a branch or tag name, which fails with "the remote didn't have any ref that matched" rather than with anything about its length.
 That link is pinned to a release for the same reason the `ref` is: on `main` it would keep resolving while quietly ceasing to support the claim.
@@ -158,14 +158,14 @@ Where some pins differ and others it could not tell, it exits 2.
 Give it a CI step of its own and fail the build on anything but 0, so a failure costs a re-run and nothing half-done.
 The task runs a released `dotfiles-tasks` binary, which its script pins, installs with `mise install` from this repository's GitHub Releases and runs from the directory `mise where` prints, so the job needs nothing beyond mise and git, and curl for what `--bump` asks of GitHub.
 
-With `--bump` before any pathspec, where it would exit 1 it first moves each differing pin to its upstream's tip, except one whose path is gone there or names a release not yet published, and prints what the move brings, a GitHub URL comparing the two commits where the upstream is on GitHub, then exits 1 all the same.
+With `--bump` before any pathspec, where it would exit 1 it first moves each differing pin to its upstream's tip, except one whose path is gone there or whose move brings a release GitHub does not show as published, and prints what the move brings, a GitHub URL comparing the two commits where the upstream is on GitHub, then exits 1 all the same.
 Run by hand, it rewrites each pin in the files that spell it, for whoever ran it to commit.
 
-A path names a release where a file under it at the tip has a line marked `x-release-please-version` that spells a mise tool from GitHub's releases with a `version_prefix`, as this library's wrappers spell the `dotfiles-tasks` release they install: `github:<owner>/<name>[version_prefix=<prefix>,…]@<version>`.
-A pin whose path names one moves only once GitHub's REST API answers for the release tagged `<prefix><version>`; until then the pin stays where it is and the run says so, exiting 1, and a later run moves it.
+A move brings a release where a file under the path that the move changes has, at the tip, a line marked `x-release-please-version` that spells a mise tool from GitHub's releases with a `version_prefix`, as this library's wrappers spell the `dotfiles-tasks` release they install: `github:<owner>/<name>[version_prefix=<prefix>,…]@<version>`.
+A pin whose move brings one moves only once GitHub's REST API answers for the release tagged `<prefix><version>`; until then the pin stays where it is and the run says so, exiting 1, and a later run moves it.
 The question goes to the API itself, at `GITHUB_API_URL` where set, on `GITHUB_TOKEN` where the step hands it one, rather than to mise's versions host, which would hold on to the "not found" past the publication, as [Taking them](#taking-them) describes.
 GitHub answers "not found" alike for a release never published and for a repository the token cannot see, so such a pin stays until the line names a release GitHub does show.
-Where the API answers neither that nor with the release the pin stays as well, and the run exits 2.
+Where the API answers with anything other than the release or "not found", or curl fails, the pin stays as well, and the run exits 2.
 A line spelling a tool without a `version_prefix` names no release here, since its tag cannot be told from the line, and is moved past unasked.
 
 Under GitHub Actions it leaves the working tree alone, which is often a pull request's merge commit, and proposes the move as a pull request instead, as `release-please` proposes a release:

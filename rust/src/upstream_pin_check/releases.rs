@@ -56,13 +56,15 @@ impl Differing<'_> {
 }
 
 impl Scratch {
-    /// `Ok` where every release the move's tip names under the pin's path is published,
-    /// and otherwise why the move waits: `Differs` for a release not yet published,
-    /// `Unknown` where it could not tell.
+    /// `Ok` where every release the move brings is published: one named, at the tip, in
+    /// a file under the pin's path that the move changes, since a line naming a release
+    /// changes only with its file. Otherwise why the move waits: `Differs` for a release
+    /// GitHub does not show as published, `Unknown` where it could not tell.
     fn holding_back(&self, pin_move: &Move<'_>, lookup: &ReleaseLookup) -> Status {
         let Move { pin, tip } = pin_move;
         let place = format!("{}//{} at {tip}", pin.url, pin.path);
-        let lines = match self.lines_holding(tip, &pin.path, RELEASE_MARK) {
+        let changed = self.changed_lines_holding([&pin.commit, tip], &pin.path, RELEASE_MARK);
+        let lines = match changed {
             Ok(lines) => lines,
             Err(run) => {
                 FailLine(&format!(

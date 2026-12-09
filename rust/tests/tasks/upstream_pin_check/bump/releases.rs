@@ -137,3 +137,54 @@ fn moves_a_pin_whose_tip_spells_a_tool_without_a_version_prefix_unasked() {
     );
     assert!(api.requests().is_empty(), "{:?}", api.requests());
 }
+
+// Holding one pin back is no reason to hold another: the pin whose move brings no
+// release moves in the same run.
+#[test]
+fn moves_another_pin_beside_one_held_for_its_release() {
+    let (held, _, _) = pinned_before_a_release();
+    let lints = Upstream::changing_lints(2);
+    let pinned = format!(
+        "# {}\n# {}\n",
+        held.marker("tasks", 0),
+        lints.marker("lints", 0)
+    );
+    let checkout = Checkout::new(&[("mise.toml", &pinned)]);
+    let api = GitHubApi::answering(404, r#"{"message":"Not Found"}"#);
+    Runner::Local
+        .bump(&checkout)
+        .env("GITHUB_API_URL", api.url())
+        .run()
+        .expect(1, &["which GitHub does not show as published"]);
+    assert_eq!(
+        checkout.read("mise.toml"),
+        format!(
+            "# {}\n# {}\n",
+            held.marker("tasks", 0),
+            lints.marker("lints", 1)
+        )
+        .as_bytes()
+    );
+}
+
+// A line naming a release changes only with its file, so a move that leaves that file
+// as it was brings no release to ask about.
+#[test]
+fn asks_nothing_of_a_release_line_the_move_leaves_unchanged() {
+    let line = release_line("1.0.0");
+    let up = Upstream::new(&[
+        &[
+            ("tasks/run.sh", Some(line.as_str())),
+            ("tasks/a", Some("a")),
+        ],
+        &[("tasks/a", Some("b"))],
+    ]);
+    let checkout = Checkout::new(&[("mise.toml", &format!("# {}\n", up.marker("tasks", 0)))]);
+    let api = GitHubApi::answering(404, r#"{"message":"Not Found"}"#);
+    Runner::Local
+        .bump(&checkout)
+        .env("GITHUB_API_URL", api.url())
+        .run()
+        .expect(1, &[&format!("moved the pin of {}//tasks", up.url())]);
+    assert!(api.requests().is_empty(), "{:?}", api.requests());
+}
