@@ -8,6 +8,9 @@ use dotfiles_shared::Failure;
 
 use crate::program::{self, Program, Unstarted};
 
+/// The status `git grep` exits with where nothing matches, which is no failure.
+pub(crate) const GREP_NO_MATCH: i32 = 1;
+
 /// What one git run printed, and how it exited.
 #[derive(Debug)]
 pub(crate) struct Run {

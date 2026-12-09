@@ -9,6 +9,7 @@ mod bump;
 mod github;
 mod moves;
 mod pins;
+mod releases;
 mod report;
 mod request;
 mod scratch;
@@ -170,6 +171,22 @@ struct GitHub {
     api: String,
     repository: String,
     token: String,
+}
+
+/// GitHub's REST API as a bump reaches it to ask whether a release is published: where
+/// the API is, and the token the step hands it, where it hands one.
+#[derive(Debug)]
+struct ReleaseLookup {
+    api: String,
+    token: Option<String>,
+}
+
+/// A release on GitHub that a tip names: the repository, as `<owner>/<name>`, and the
+/// release's tag.
+#[derive(Debug, Clone, PartialEq, Eq, Hash)]
+struct Release {
+    repository: String,
+    tag: String,
 }
 
 /// How a bump under GitHub Actions proposes its move: the branch it pushes to and opens

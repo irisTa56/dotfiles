@@ -6,7 +6,7 @@ use std::path::Path;
 use dotfiles_shared::Failure;
 
 use super::{Checked, Compared, FailLine, Pin, Scratch, Status};
-use crate::git::{Git, Run};
+use crate::git::{GREP_NO_MATCH, Git, Run};
 use crate::stream::Stream;
 
 /// The ref a fetch of both a pin's commits leaves the default branch's tip at, since a
@@ -106,6 +106,37 @@ impl Scratch {
         self.fetched
             .borrow_mut()
             .insert((url.to_owned(), commit.to_owned()));
+    }
+
+    /// The lines holding `pattern` in the files at `path` in `commit`, a commit this
+    /// scratch holds. Its blobs were left out of the fetch, so git fetches those of the
+    /// files it reads from the upstream it came from, each on its own.
+    pub(super) fn lines_holding(
+        &self,
+        commit: &str,
+        path: &str,
+        pattern: &str,
+    ) -> Result<Vec<String>, Run> {
+        let grep = self.git(&[
+            "-c",
+            "maintenance.auto=false",
+            "grep",
+            "-h",
+            "-I",
+            "-F",
+            "-e",
+            pattern,
+            commit,
+            "--",
+            path,
+        ]);
+        if grep.success() {
+            Ok(grep.stdout().lines().map(str::to_owned).collect())
+        } else if grep.status() == Some(GREP_NO_MATCH) {
+            Ok(Vec::new())
+        } else {
+            Err(grep)
+        }
     }
 
     /// The trees at `path` in `commits`, each `None` where `path` is not in it.
