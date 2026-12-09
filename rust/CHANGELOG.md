@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.2](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.13.1...dotfiles-tasks-v0.13.2) (2026-12-09)
+
+
+### Bug Fixes
+
+* **tasks:** hold an upstream pin bump until the release its tip names is published ([#578](https://github.com/irisTa56/dotfiles/issues/578)) ([5bf60b6](https://github.com/irisTa56/dotfiles/commit/5bf60b6fc58495683dd9558af5c17a84089307d9))
+
 ## [0.13.1](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.13.0...dotfiles-tasks-v0.13.1) (2026-12-07)
 
 
