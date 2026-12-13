@@ -2,7 +2,7 @@
 # turns on, by the rule for a crate's lints in .claude/rules/rust.md, which leaves out
 # `allow-expect-in-tests`, since `expect_used` is off. The lints in Cargo.toml say how
 # a change upstream is watched and taken in.
-# upstream: git::https://github.com/morganlinton/BeautifulRust.git//lints/clippy.toml?ref=b9718436d77ee7bcf17cdcb6aa27628feb95d97a
+# upstream: git::https://github.com/morganlinton/BeautifulRust.git//lints/clippy.toml?ref=355776404b0a115df476401f86e3cbe2bc9cd15d
 
 # Flags a function, or a trait method's declaration, with any `bool` parameter, though
 # not a method implementing a trait: a two-variant enum or two functions read better at
