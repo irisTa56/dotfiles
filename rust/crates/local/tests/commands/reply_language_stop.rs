@@ -164,14 +164,50 @@ fn counts_only_ascii_letters() {
     assert_eq!(first_stop("upper", &format!("{short} Z")), Run::blocked());
 }
 
-// A Japanese sentence is written with hiragana and punctuated with 。 and 、, any one
-// of which makes the reply Japanese.
+// A 。 or 、 punctuating Japanese follows a Japanese letter, and one is enough to make
+// the reply Japanese.
 #[test]
-fn takes_hiragana_and_japanese_punctuation_for_a_japanese_sentence() {
-    for (test, mark) in [("hiragana", "の"), ("maru", "。"), ("ten", "、")] {
+fn takes_punctuation_after_a_japanese_letter_for_a_japanese_sentence() {
+    for (test, text) in [("maru", "計五件。"), ("ten", "対象、計五件")] {
         assert_eq!(
-            (test, first_stop(test, &format!("{} {mark}", english()))),
+            (test, first_stop(test, &format!("{} {text}", english()))),
             (test, Run::passed())
+        );
+    }
+}
+
+// Japanese prose carries a hiragana letter for every few Latin ones at most, while an
+// English reply naming a particle as its subject carries one among hundreds: a reply is
+// Japanese from one hiragana letter for every 20 Latin ones.
+#[test]
+fn takes_a_hiragana_letter_for_every_20_latin_ones_for_japanese() {
+    let latin = "abcd ".repeat(100);
+    for (test, hiragana, run) in [
+        ("one-particle", 1, Run::blocked()),
+        ("19-letters", 19, Run::blocked()),
+        ("20-letters", 20, Run::passed()),
+    ] {
+        let message = format!("{latin}{}", "の".repeat(hiragana));
+        assert_eq!((test, first_stop(test, &message)), (test, run));
+    }
+}
+
+// An English reply about Japanese text names a 。 or 、 as its subject, after a space or
+// an ASCII character, which punctuates no Japanese sentence.
+#[test]
+fn sends_back_english_naming_japanese_punctuation() {
+    for (test, text) in [
+        (
+            "maru-after-space",
+            "A sentence now ends at a 。 only where a letter follows.",
+        ),
+        ("maru-after-ascii", "The split is at the 。, as before."),
+        ("ten-after-space", "Lists split at each 、 too."),
+        ("ten-after-ascii", "So a、b stays one line."),
+    ] {
+        assert_eq!(
+            (test, first_stop(test, &format!("{} {text}", english()))),
+            (test, Run::blocked())
         );
     }
 }
@@ -831,8 +867,8 @@ fn judges_a_reply_holding_a_lone_surrogate_escape() {
         assert_eq!((name, judge(&japanese)), (name, Run::passed()));
     }
     // A pair of escapes spells the character itself, here U+1F200, whose script is
-    // Hiragana.
-    let hiragana = format!("{} \\ud83c\\ude00", english());
+    // Hiragana, given here once for every 20 of the reply's Latin letters.
+    let hiragana = format!("{} {}", english(), "\\ud83c\\ude00".repeat(11));
     assert_eq!(judge(&hiragana), Run::passed());
 }
 
