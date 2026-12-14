@@ -8,7 +8,7 @@ argument-hint: "What to check, and optionally a lens — omit the target for the
 
 A check made in the context that produced its target shares the blind spot that produced it, and that context also leans toward agreeing with whoever is on the other side of the conversation.
 So the check goes to a reader who has neither: a subagent given the target and what it rests on, and nothing of how the conversation arrived at it.
-It looks once and reports what it finds; what to change is the user's decision, which the relay supports with a recommendation only where something checkable settles one.
+It looks once and reports what it finds; what to change is the user's decision, which the relay supports with a recommendation on each finding, resting on something checkable or, where nothing checkable settles it, naming the step that would.
 Reviewing a change and fixing it until a review comes back clean is `review-loop`'s job, not this one.
 
 ## Pick the target and the lens
@@ -96,8 +96,9 @@ Rule on no finding from your own reasoning about whether the target holds, since
 
 Then recommend, for each finding, acting on it, acting on part of it, or leaving it, and name the ground that settles the recommendation:
 
-- Acting on it, or on part of it, needs what a check above returned or something the conversation holds to show that the finding stands; how much of it to act on is then what `address-finding` weighs for a finding that stands, such as whether its fix is proportionate and what the rewrite costs.
-- Leaving it may rest on those grounds showing it does not stand, or on what holds whether or not it stands: that it names no wrong outcome, as `finding-bar` asks of a finding, or that its fix falls outside the purpose of the work.
+- Acting on it needs what a check above returned or something the conversation holds to show that the finding stands.
+- Leaving it needs those grounds to show that it does not stand, or its fix to fall outside the purpose of the work, which holds whether or not it stands.
+- Acting on part of it splits the finding along those same grounds, acting on what they show stands inside the purpose and leaving the rest.
 
 Where none of these settles it, recommend the step that would instead, such as a check or a question only the user can answer.
 Lead with the findings that what you added goes against or qualifies, such as evidence that did not reproduce, a check that returned otherwise, or something the conversation holds, and leave the call on them to the user.
