@@ -324,6 +324,27 @@ describe("a fresh start_session call", () => {
     ).toBe("claude-opus-5-5");
   });
 
+  // An argument given as an empty string or null names nothing, as if omitted.
+  for (const [arg, value] of [
+    ["model", null],
+    ["preset", ""],
+    ["preset", null],
+    ["proposal_id", ""],
+    ["proposal_id", null],
+  ] as const) {
+    test(`that passes ${arg} as ${JSON.stringify(value)} runs on the session's own`, async ($, on) => {
+      expect(
+        await start($, on, {
+          initiation: "user_asked",
+          title: "t",
+          prompt: "p",
+          background: "b",
+          [arg]: value,
+        }),
+      ).toBe("claude-opus-5-5");
+    });
+  }
+
   test("that names a model runs on that one", async ($, on) => {
     expect(
       await start($, on, {
@@ -383,5 +404,23 @@ describe("a start_session call that takes no model", () => {
         target: "cloud",
       }),
     ).toBeUndefined();
+  });
+});
+
+describe("an Agent call that passes no model", () => {
+  test("reaches the tool without one, so the subagent cap still applies", async ($, on) => {
+    const seen = { model: "not reached" as unknown };
+    on("session.model", () => ({ value: "claude-opus-5-5" }));
+    on("tool.call", { tool: "Agent" }, (_, e) => {
+      seen.model = (e as typeof e & { model?: unknown }).model;
+      return { result: "ok" };
+    });
+    await $.tool.call({
+      tool: "Agent",
+      prompt: "p",
+      description: "d",
+      subagent_type: "general-purpose",
+    } as never);
+    expect(seen.model).toBeUndefined();
   });
 });

@@ -4,6 +4,11 @@ import type { Register } from "claude-code";
 const aboveSonnet = (model: unknown): model is string =>
   typeof model === "string" && !/haiku|sonnet/.test(model);
 
+// A tool argument the call gives a value: one passed empty or null names
+// nothing, as an omitted one does.
+const given = (value: unknown): boolean =>
+  value !== undefined && value !== null && value !== "";
+
 // Keeps a subagent off a model above Sonnet that nobody named, alongside
 // CLAUDE_CODE_SUBAGENT_MODEL, which caps a subagent passed no model, and keeps
 // a session start_session starts on this session's model unless the call, or
@@ -63,13 +68,14 @@ export const register: Register = (on) => {
       };
       const takesModel =
         call.context !== "fork" &&
-        call.proposal_id === undefined &&
+        !given(call.proposal_id) &&
         call.initiation !== "offer" &&
-        call.preset === undefined &&
+        !given(call.preset) &&
         call.target !== "cloud";
-      const hasModel = call.model !== undefined && call.model !== "";
       return next(
-        takesModel && !hasModel ? { ...e, model: await $.session.model() } : e,
+        takesModel && !given(call.model)
+          ? { ...e, model: await $.session.model() }
+          : e,
       );
     },
   );
