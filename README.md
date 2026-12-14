@@ -213,7 +213,7 @@ It keeps what one stop leaves for the next in a file per session under the syste
 
 The Delegation rule in `.claude/CLAUDE.md` has an agent pass a subagent no model unless it wants Haiku or one the user or a skill names, so the cap on the rest is `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` from `.config/claude/settings.json` together with that Explore hook; without the variable, those subagents run on the session's model.
 Plan, a fork, and an agent whose definition names its own model are outside that cap: Plan and a fork run on the session's model, and a definition's model outranks the variable.
-A session `start_session` starts is outside it too, through that hook, unless the call names a cheaper model.
+A session `start_session` starts is outside it too, unless the call names a cheaper model: the same rule has an agent pass a fresh session its own model, and that hook fills it in where the agent passed none.
 
 `idleCompaction` is off in `.config/claude/settings.json`, since a compaction Claude Code starts on its own carries no instructions, and a good summary depends on saying what comes next.
 
