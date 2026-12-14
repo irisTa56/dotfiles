@@ -98,6 +98,7 @@ Then recommend, for each finding, acting on it, acting on part of it, or leaving
 
 - Acting on it needs what a check above returned or something the conversation holds to show that the finding stands, and its fix to lie inside the purpose of the work.
 - Leaving it needs those grounds to show that it does not stand, or its fix to fall outside the purpose of the work, which holds whether or not it stands.
+  - Where it rests on the purpose, say whether those grounds show the finding stands, so that one they do is put to the user as work for a separate change rather than read as dropped.
 - Acting on part of it splits the finding along those same grounds, acting on what they show stands inside the purpose and leaving the rest.
 
 Where none of these settles it, recommend the step that would instead, such as a check or a question only the user can answer.
