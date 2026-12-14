@@ -51,11 +51,20 @@ static QUOTE: LazyLock<Regex> = LazyLock::new(|| {
     Regex::new(r#"「[^」\n]*」|『[^』\n]*』|"[^"\n]*"|“[^”\n]*”"#).expect("the pattern compiles")
 });
 
-/// Japanese grammar, its particles and endings, is written in hiragana, and a Japanese
-/// sentence is punctuated with 。 and 、; a term or a file name an English reply names is
-/// kanji or katakana, so it carries neither.
-static JAPANESE_SENTENCE: LazyLock<Regex> =
-    LazyLock::new(|| Regex::new(r"[\p{Script=Hiragana}。、]").expect("the pattern compiles"));
+/// Japanese grammar, its particles and endings, is written in hiragana; a term or a file
+/// name an English reply names is kanji or katakana.
+static HIRAGANA: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"\p{Script=Hiragana}").expect("the pattern compiles"));
+
+/// A 。 or 、 after a character that is neither ASCII nor a space, as one punctuating a
+/// Japanese sentence is, while one an English reply names as its subject commonly follows
+/// a space or an ASCII character.
+static JAPANESE_PUNCTUATION: LazyLock<Regex> =
+    LazyLock::new(|| Regex::new(r"[^\x00-\x7F\s][。、]").expect("the pattern compiles"));
+
+/// Japanese prose carries a hiragana letter for every few Latin letters at most, while an
+/// English reply naming a particle as its subject carries one among hundreds.
+const LATIN_PER_HIRAGANA: usize = 20;
 
 /// An escape in JSON text: a surrogate pair, a lone surrogate (captured), or any other
 /// escape, so that an escaped backslash is never taken for the start of one.
@@ -196,13 +205,16 @@ fn truthy(value: &Value) -> bool {
     }
 }
 
-/// Whether `message` is English: long enough to judge, with no Japanese sentence outside
-/// code and quotations.
+/// Whether `message` is English: outside code and quotations, long enough to judge, with
+/// no 。 or 、 after a character that is neither ASCII nor a space, and with fewer than one hiragana letter for every
+/// [`LATIN_PER_HIRAGANA`] Latin letters.
 fn is_english(message: &str) -> bool {
     let prose = CODE.replace_all(message, " ");
     let prose = QUOTE.replace_all(&prose, " ");
-    prose.chars().filter(char::is_ascii_alphabetic).count() >= MIN_LATIN
-        && !JAPANESE_SENTENCE.is_match(&prose)
+    let latin = prose.chars().filter(char::is_ascii_alphabetic).count();
+    latin >= MIN_LATIN
+        && !JAPANESE_PUNCTUATION.is_match(&prose)
+        && HIRAGANA.find_iter(&prose).count() * LATIN_PER_HIRAGANA < latin
 }
 
 /// The file in which the hook keeps, for a session, whether its last stop ended in its
