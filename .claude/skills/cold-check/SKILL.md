@@ -8,7 +8,7 @@ argument-hint: "What to check, and optionally a lens — omit the target for the
 
 A check made in the context that produced its target shares the blind spot that produced it, and that context also leans toward agreeing with whoever is on the other side of the conversation.
 So the check goes to a reader who has neither: a subagent given the target and what it rests on, and nothing of how the conversation arrived at it.
-It looks once and reports what it finds; what to change is the user's decision.
+It looks once and reports what it finds; what to change is the user's decision, which the relay supports with a recommendation on each finding, resting on something checkable or, where nothing checkable settles it, naming the step that would.
 Reviewing a change and fixing it until a review comes back clean is `review-loop`'s job, not this one.
 
 ## Pick the target and the lens
@@ -86,20 +86,32 @@ Do not qualify a finding to make it weigh more or less, and do not comment on wo
 
 ## Relay the result
 
-Put the findings to the user as the checker returned them, adding no view of your own on whether the target holds, since that would be the same context judging itself again.
-What you add is a check on the report, of these two kinds only:
+Put the findings to the user as the checker returned them, and help them decide whether to act on each.
+Rule on no finding from your own reasoning about whether the target holds, since that would be the same context judging itself again; what you add rests on grounds the user can check apart from that reasoning, of these kinds only:
 
 - Re-read the evidence each finding cites, or re-run it where running only reads, and where it does not reproduce, say what you found instead.
-- Where a finding about a judgment, or a claim the checker could not settle, turns on something only the conversation holds, such as what the user meant or what was already decided, give that beside it.
+- Where a finding, or a claim the checker could not settle, turns on something only the conversation holds, such as what the user meant, what was already decided, or the purpose of the work, give that beside it.
+- Where a check that only reads and takes a few calls would settle whether to act on a finding, run it and give what it returned beside the finding.
+  - A claim the checker could read what settles but could not conclude on goes to the retry below instead, since your reading of it is the judgment this section keeps from you.
 
-Lead with the findings that carry either addition, and leave the call on them to the user.
+Then recommend, for each finding, acting on it, acting on part of it, or leaving it, and name the ground that settles the recommendation:
+
+- Acting on it needs what a check above returned or something the conversation holds to show that the finding stands, and its fix to lie inside the purpose of the work.
+- Leaving it needs those grounds to show that it does not stand, or its fix to fall outside the purpose of the work, which holds whether or not it stands.
+  - Where it rests on the purpose, say whether those grounds show the finding stands, so that one they do is put to the user as work for a separate change rather than read as dropped.
+- Acting on part of it splits the finding along those same grounds, acting on what they show stands inside the purpose and leaving the rest.
+
+The purpose of the work is the one the conversation states; where it states none, the purpose decides nothing, and a finding is acted on or left on whether it stands alone.
+
+Where none of these settles it, recommend the step that would instead, such as a check or a question only the user can answer.
+Lead with the findings that what you added goes against or qualifies, such as evidence that did not reproduce, a check that returned otherwise, or something the conversation holds, and leave the call on them to the user.
 
 - Keep the tone on the target. A finding is about a statement, not about the person who made it, and it needs neither praise nor reassurance around it.
 - Where a finding is against a conclusion you gave earlier, say what the conclusion becomes if the finding stands.
 - Where a claim was out of the checker's reach and the conversation does not hold its answer, hold it: tell the user what would settle it.
 - Where the checker could read what settles a claim but could not conclude, and did not already run on Opus, spawn one more checker with `model: "opus"` and `effort: high`, briefed as above on those claims alone, or for a change on those parts of it; hold any it still cannot settle.
 
-Edit nothing on the strength of the result; what to change is the user's decision.
+Edit nothing on the strength of the result; what to change is the user's decision, and a recommendation does not make it.
 
 ## After the fixes
 
