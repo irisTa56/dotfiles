@@ -207,7 +207,7 @@ A module's hook can rewrite the description only in `tool.call`, apart from the 
 
 It also registers `dotfiles-local reply-language-stop` as a Stop command hook: [a managed plugin can continue `classic.Stop` past the user tier too](https://github.com/irisTa56/dotfiles/pull/424), and a command hook in `hooks.json` still runs where the module's hook on that event does not.
 It sends a final reply of the main conversation whose prose outside code and quotations runs past a couple of English sentences back once to be rewritten in Japanese, since final replies have switched to English after a turn filled with English tool output; a reply in the middle of a turn is left to drift.
-A reply is let through as Japanese where that prose has a 。 or 、 after a Japanese letter, or a hiragana letter for every 20 Latin ones, so a 。 or a particle an English reply names as its subject does not.
+A reply is let through as Japanese where that prose has a 。 or 、 after a character that is neither ASCII nor a space, as Japanese punctuation is, or a hiragana letter for every 20 Latin ones, so an English reply naming a 。 after a space, or a particle, as its subject is sent back.
 It keeps what one stop leaves for the next in a file per session under the system temporary directory.
 
 The Delegation rule in `.claude/CLAUDE.md` has an agent pass a subagent no model unless it wants Haiku or one the user or a skill names, so the cap on the rest is `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` from `.config/claude/settings.json` together with that Explore hook; without the variable, those subagents run on the session's model.

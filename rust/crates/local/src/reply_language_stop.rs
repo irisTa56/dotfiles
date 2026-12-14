@@ -56,8 +56,9 @@ static QUOTE: LazyLock<Regex> = LazyLock::new(|| {
 static HIRAGANA: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"\p{Script=Hiragana}").expect("the pattern compiles"));
 
-/// A Japanese sentence is punctuated with 。 and 、 following a Japanese letter, while a
-/// 。 or 、 an English reply names as its subject follows a space or an ASCII character.
+/// A 。 or 、 after a character that is neither ASCII nor a space, as one punctuating a
+/// Japanese sentence is, while one an English reply names as its subject commonly follows
+/// a space or an ASCII character.
 static JAPANESE_PUNCTUATION: LazyLock<Regex> =
     LazyLock::new(|| Regex::new(r"[^\x00-\x7F\s][。、]").expect("the pattern compiles"));
 
@@ -205,7 +206,7 @@ fn truthy(value: &Value) -> bool {
 }
 
 /// Whether `message` is English: outside code and quotations, long enough to judge, with
-/// no 。 or 、 punctuating Japanese, and with fewer than one hiragana letter for every
+/// no 。 or 、 after a character that is neither ASCII nor a space, and with fewer than one hiragana letter for every
 /// [`LATIN_PER_HIRAGANA`] Latin letters.
 fn is_english(message: &str) -> bool {
     let prose = CODE.replace_all(message, " ");
