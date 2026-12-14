@@ -92,7 +92,7 @@ The test is how the item is verified now, and it keeps guarding the behavior onc
 Build each item through the `test-drive` skill.
 
 Land the implementation in as many pull requests as it has clean cuts, each holding a part that works and is tested on its own, such as one module with its tests, so that the person and `review-loop` each judge one part at a time.
-Decide the cuts before writing code, and build the parts one at a time in that order.
+Decide the cuts before writing code.
 
 The plan has already settled requirements, assumptions, decisions, and what counts as done, so none of those is by itself a reason to enter plan mode.
 Enter plan mode only when how to build it is still open:
