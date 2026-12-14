@@ -6,7 +6,8 @@ const aboveSonnet = (model: unknown): model is string =>
 
 // Keeps a subagent off a model above Sonnet that nobody named, alongside
 // CLAUDE_CODE_SUBAGENT_MODEL, which caps a subagent passed no model, and keeps
-// a session start_session starts on this session's model unless it names one.
+// a session start_session starts on this session's model unless the call, or
+// the saved environment it names, brings one.
 export const register: Register = (on) => {
   // The variable does not reach the built-in Explore, which would otherwise run
   // on the session's model. An Explore defined elsewhere keeps the model its
@@ -45,8 +46,9 @@ export const register: Register = (on) => {
 
   // CLAUDE_CODE_SUBAGENT_MODEL also caps a session start_session starts with
   // no model, where the session's own model is the one expected. Only a call
-  // the tool takes a model on gets it: a fork ignores one, a proposal starts
-  // from its task_id alone, and an offer is a title alone.
+  // the tool takes a model on, and that names no saved environment bringing
+  // its own, gets it: a fork ignores one, a proposal starts from its task_id
+  // alone, an offer is a title alone, and a cloud start takes none.
   on(
     "tool.call",
     { tool: "mcp__ccd_session__start_session" },
@@ -56,11 +58,15 @@ export const register: Register = (on) => {
         context?: unknown;
         proposal_id?: unknown;
         initiation?: unknown;
+        preset?: unknown;
+        target?: unknown;
       };
       const takesModel =
         call.context !== "fork" &&
         call.proposal_id === undefined &&
-        call.initiation !== "offer";
+        call.initiation !== "offer" &&
+        call.preset === undefined &&
+        call.target !== "cloud";
       const hasModel = call.model !== undefined && call.model !== "";
       return next(
         takesModel && !hasModel ? { ...e, model: await $.session.model() } : e,

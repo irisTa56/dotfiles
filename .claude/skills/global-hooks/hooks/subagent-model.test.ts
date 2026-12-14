@@ -360,4 +360,28 @@ describe("a start_session call that takes no model", () => {
       await start($, on, { initiation: "offer", title: "t" }),
     ).toBeUndefined();
   });
+
+  test("is left without one for a call that names a saved environment", async ($, on) => {
+    expect(
+      await start($, on, {
+        initiation: "user_asked",
+        title: "t",
+        prompt: "p",
+        background: "b",
+        preset: "my-environment",
+      }),
+    ).toBeUndefined();
+  });
+
+  test("is left without one for a cloud start", async ($, on) => {
+    expect(
+      await start($, on, {
+        initiation: "user_asked",
+        title: "t",
+        prompt: "p",
+        background: "b",
+        target: "cloud",
+      }),
+    ).toBeUndefined();
+  });
 });
