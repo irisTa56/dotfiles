@@ -90,7 +90,7 @@ Put the findings to the user as the checker returned them, and help them decide 
 Rule on no finding from your own reasoning about whether the target holds, since that would be the same context judging itself again; what you add rests on grounds the user can check apart from that reasoning, of these kinds only:
 
 - Re-read the evidence each finding cites, or re-run it where running only reads, and where it does not reproduce, say what you found instead.
-- Where a finding about a judgment, or a claim the checker could not settle, turns on something only the conversation holds, such as what the user meant or what was already decided, give that beside it.
+- Where a finding, or a claim the checker could not settle, turns on something only the conversation holds, such as what the user meant, what was already decided, or the purpose of the work, give that beside it.
 - Where a check that only reads and takes a few calls would settle whether to act on a finding, run it and give what it returned beside the finding.
   - A claim the checker could read what settles but could not conclude on goes to the retry below instead, since your reading of it is the judgment this section keeps from you.
 
