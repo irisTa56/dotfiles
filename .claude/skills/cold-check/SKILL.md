@@ -96,7 +96,7 @@ Rule on no finding from your own reasoning about whether the target holds, since
 
 Then recommend, for each finding, acting on it, acting on part of it, or leaving it, and name the ground that settles the recommendation:
 
-- Acting on it needs what a check above returned or something the conversation holds to show that the finding stands.
+- Acting on it needs what a check above returned or something the conversation holds to show that the finding stands, and its fix to lie inside the purpose of the work.
 - Leaving it needs those grounds to show that it does not stand, or its fix to fall outside the purpose of the work, which holds whether or not it stands.
 - Acting on part of it splits the finding along those same grounds, acting on what they show stands inside the purpose and leaving the rest.
 
