@@ -1,7 +1,7 @@
 # Keeping research recoverable with Entire
 
 [Entire](https://github.com/entireio/cli) records agent sessions as checkpoints under git refs and adds an `Entire-Checkpoint` trailer to each commit a session makes, so `entire why <file>:<line>` can lead from a line back to the conversation that produced it.
-A repository uses it when it has an `.entire/` directory.
+A repository uses it when it has an `.entire/` directory, which `entire enable` creates once the person has said to use it.
 These points decide whether the research behind a decision can be found again.
 
 ## A checkpoint needs a commit
