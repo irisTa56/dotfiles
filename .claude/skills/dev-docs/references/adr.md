@@ -47,7 +47,7 @@ Write one when someone changing that part later would need the reason: the decis
 
 - The status is one of `Proposed`, `Accepted`, `Rejected`, `Deprecated`, and `Superseded by [NNNN](NNNN-<slug>.md)`.
   - An ADR written within a phase, at its start or midway, is Proposed and is settled when the phase closes.
-  - One written outside any phase lands Accepted with the change it belongs to, such as the bug fix that implements it or the roadmap change that states it.
+  - One written outside any phase lands Accepted, with the roadmap change that states it or in a pull request of its own merged before the code that implements it.
   - A decision dropped before its pull request merges is simply not merged.
   - A Proposed decision dropped after it merged, with nothing replacing it, becomes Rejected, with a line in its Context saying why.
   - An Accepted decision that stops holding, with nothing replacing it, becomes Deprecated, with a line in its Context saying why.
