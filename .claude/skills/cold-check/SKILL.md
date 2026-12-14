@@ -101,6 +101,8 @@ Then recommend, for each finding, acting on it, acting on part of it, or leaving
   - Where it rests on the purpose, say whether those grounds show the finding stands, so that one they do is put to the user as work for a separate change rather than read as dropped.
 - Acting on part of it splits the finding along those same grounds, acting on what they show stands inside the purpose and leaving the rest.
 
+The purpose of the work is the one the conversation states; where it states none, the purpose decides nothing, and a finding is acted on or left on whether it stands alone.
+
 Where none of these settles it, recommend the step that would instead, such as a check or a question only the user can answer.
 Lead with the findings that what you added goes against or qualifies, such as evidence that did not reproduce, a check that returned otherwise, or something the conversation holds, and leave the call on them to the user.
 
