@@ -46,7 +46,7 @@ Where the repository has a convention, follow it and map the kinds above onto it
 Where it has none and the user owns the repository, use the default layout in [references/layout.md](references/layout.md).
 Where it covers some kinds and not others, place the rest as the default layout would, beside the documents the repository already keeps.
 
-A repository starting these documents takes them in stages, each merged to the main branch before the next is written, since each stage is read against the one before it:
+A new repository, one with no code yet, takes these documents in stages, each merged to the main branch before the next is written, since each stage is read against the one before it:
 
 1. What the documents are written with.
    - The checks they must pass, such as a Markdown linter.
