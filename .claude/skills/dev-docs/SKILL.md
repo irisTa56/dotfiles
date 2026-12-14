@@ -91,9 +91,8 @@ Write each check that can be automated as a test alongside the code it verifies,
 The test is how the item is verified now, and it keeps guarding the behavior once the plan is closed and no longer updated.
 Build each item through the `test-drive` skill.
 
-Land the implementation in as many pull requests as it has clean cuts, each holding a part that works and is tested on its own, such as one module with its tests.
+Land the implementation in as many pull requests as it has clean cuts, each holding a part that works and is tested on its own, such as one module with its tests, so that the person and `review-loop` each judge one part at a time.
 Decide the cuts before writing code, and build the parts one at a time in that order.
-A diff that spans a whole phase is more than its reviewer, the person or `review-loop`'s, reads through in one round, so each round finds something new instead of converging.
 
 The plan has already settled requirements, assumptions, decisions, and what counts as done, so none of those is by itself a reason to enter plan mode.
 Enter plan mode only when how to build it is still open:
