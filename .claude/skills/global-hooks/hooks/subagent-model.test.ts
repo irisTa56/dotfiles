@@ -279,3 +279,148 @@ describe("a permission decision beneath the plugin that asks with its own reason
     expect(verdict.reason).toContain("beneath has its own concern");
   });
 });
+
+const START = "mcp__ccd_session__start_session";
+
+// Runs a start_session call on a session whose own model is Opus and returns
+// the model the tool received. The tool itself is stubbed, so no session
+// starts.
+const start = async (
+  $: { tool: { call: (input: never) => Promise<unknown> } },
+  on: On,
+  input: Record<string, unknown>,
+): Promise<unknown> => {
+  const seen = { model: "not reached" as unknown };
+  on("session.model", () => ({ value: "claude-opus-5-5" }));
+  on("tool.call", { tool: START }, (_, e) => {
+    seen.model = (e as typeof e & { model?: unknown }).model;
+    return { result: "ok" };
+  });
+  await $.tool.call({ tool: START, ...input } as never);
+  return seen.model;
+};
+
+describe("a fresh start_session call", () => {
+  test("that passes no model runs on the session's own", async ($, on) => {
+    expect(
+      await start($, on, {
+        initiation: "user_asked",
+        title: "t",
+        prompt: "p",
+        background: "b",
+      }),
+    ).toBe("claude-opus-5-5");
+  });
+
+  test("that passes an empty model runs on the session's own", async ($, on) => {
+    expect(
+      await start($, on, {
+        initiation: "user_asked",
+        title: "t",
+        prompt: "p",
+        background: "b",
+        model: "",
+      }),
+    ).toBe("claude-opus-5-5");
+  });
+
+  // An argument given as an empty string or null names nothing, as if omitted.
+  for (const [arg, value] of [
+    ["model", null],
+    ["preset", ""],
+    ["preset", null],
+    ["proposal_id", ""],
+    ["proposal_id", null],
+  ] as const) {
+    test(`that passes ${arg} as ${JSON.stringify(value)} runs on the session's own`, async ($, on) => {
+      expect(
+        await start($, on, {
+          initiation: "user_asked",
+          title: "t",
+          prompt: "p",
+          background: "b",
+          [arg]: value,
+        }),
+      ).toBe("claude-opus-5-5");
+    });
+  }
+
+  test("that names a model runs on that one", async ($, on) => {
+    expect(
+      await start($, on, {
+        initiation: "user_asked",
+        title: "t",
+        prompt: "p",
+        background: "b",
+        model: "claude-sonnet-5-5",
+      }),
+    ).toBe("claude-sonnet-5-5");
+  });
+});
+
+// Calls whose input the tool's description gives no model: a fork ignores it,
+// a proposal is started with its task_id alone, and an offer is a title alone.
+describe("a start_session call that takes no model", () => {
+  test("is left without one for a fork", async ($, on) => {
+    expect(
+      await start($, on, {
+        initiation: "user_asked",
+        title: "t",
+        prompt: "p",
+        context: "fork",
+      }),
+    ).toBeUndefined();
+  });
+
+  test("is left without one for a proposal started by its id", async ($, on) => {
+    expect(await start($, on, { proposal_id: "task_1" })).toBeUndefined();
+  });
+
+  test("is left without one for an offer", async ($, on) => {
+    expect(
+      await start($, on, { initiation: "offer", title: "t" }),
+    ).toBeUndefined();
+  });
+
+  test("is left without one for a call that names a saved environment", async ($, on) => {
+    expect(
+      await start($, on, {
+        initiation: "user_asked",
+        title: "t",
+        prompt: "p",
+        background: "b",
+        preset: "my-environment",
+      }),
+    ).toBeUndefined();
+  });
+
+  test("is left without one for a cloud start", async ($, on) => {
+    expect(
+      await start($, on, {
+        initiation: "user_asked",
+        title: "t",
+        prompt: "p",
+        background: "b",
+        target: "cloud",
+      }),
+    ).toBeUndefined();
+  });
+});
+
+describe("an Agent call that passes no model", () => {
+  test("reaches the tool without one, so the subagent cap still applies", async ($, on) => {
+    const seen = { model: "not reached" as unknown };
+    on("session.model", () => ({ value: "claude-opus-5-5" }));
+    on("tool.call", { tool: "Agent" }, (_, e) => {
+      seen.model = (e as typeof e & { model?: unknown }).model;
+      return { result: "ok" };
+    });
+    await $.tool.call({
+      tool: "Agent",
+      prompt: "p",
+      description: "d",
+      subagent_type: "general-purpose",
+    } as never);
+    expect(seen.model).toBeUndefined();
+  });
+});
