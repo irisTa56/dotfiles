@@ -201,6 +201,7 @@ The same `hooks/hooks.json` names one function-hooks module under `modules`, `ho
 - `hooks/review-loop.ts` supports the `review-loop` skill by showing the round of the branch's unclosed record in the status line.
 - `hooks/scheduled-chrome.ts` denies Claude in Chrome's tools in a run a scheduled task started, in its main conversation and in its subagents, until a person replies in that session; the built-in browser stays available.
 - `hooks/subagent-model.ts` runs the built-in Explore on Sonnet where the spawn names no model, which `CLAUDE_CODE_SUBAGENT_MODEL` does not reach, and asks the user before a subagent is passed a model above Sonnet, leading that call's description with "Runs on <model>" since the desktop app's prompt shows the description and not the ask's reason.
+  It also passes a session the desktop app's `start_session` starts with no model the session's own, since the app otherwise starts it on `CLAUDE_CODE_SUBAGENT_MODEL`; a fork, a proposal started by its id, and an offer take no model, so they pass unchanged.
 
 Beside the module, `hooks/hooks.json` registers `dotfiles-local ask-email-in-request` as a PreToolUse command hook, which asks before a curl or wget call that carries the user's email address and heads the call's description, which the prompt shows, with that cause.
 A module's hook can rewrite the description only in `tool.call`, apart from the ask in `tool.check`, and [auto mode refuses a call whose input a hook changed after it reviewed the call](https://github.com/irisTa56/dotfiles/pull/473), where a command hook's rewrite and ask arrive together.
@@ -212,6 +213,7 @@ It keeps what one stop leaves for the next in a file per session under the syste
 
 The Delegation rule in `.claude/CLAUDE.md` has an agent pass a subagent no model unless it wants Haiku or one the user or a skill names, so the cap on the rest is `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` from `.config/claude/settings.json` together with that Explore hook; without the variable, those subagents run on the session's model.
 Plan, a fork, and an agent whose definition names its own model are outside that cap: Plan and a fork run on the session's model, and a definition's model outranks the variable.
+A session `start_session` starts is outside it too, through that hook, unless the call names a cheaper model.
 
 `idleCompaction` is off in `.config/claude/settings.json`, since a compaction Claude Code starts on its own carries no instructions, and a good summary depends on saying what comes next.
 
