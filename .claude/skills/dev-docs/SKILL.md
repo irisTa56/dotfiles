@@ -44,6 +44,7 @@ Where the diff adds or changes these documents, the person also reads it, since 
 
 - Give the loop, as the use the change is built for, who reads each of those documents and what it leaves to another document or to the building session, as the list above and its reference state them.
   - A reviewer who is not told raises whatever the building session might trip on, and since each such finding is true, taking findings on their truth turns a plan into an implementation plan and a decision record into a list of a tool's behaviours.
+- A finding whose fix would add to what a phase delivers or what it is built on is put to the person as a decision, as step 3 of [Starting a phase](#starting-a-phase) puts one, before the fix is applied.
 - Where the diff adds an ADR or closes a phase, offer the person a `cold-check` of the ADR or of the plan's Evidence lines before the pull request opens, since after the merge a false claim in an ADR can only be superseded, and a closed plan is not edited again.
 
 ## Fit the repository first
@@ -83,7 +84,7 @@ Read the reference for each document you write or change, and only those:
    - Where the phase renames, moves or removes something called by name or path, search for its callers outside the repository too, in every repository that uses it and wherever unattended runs are defined, such as `~/.claude/scheduled-tasks`, since a caller there can decide what the phase may change.
    - Where settling an assumption takes something only the person can allow, such as a large download or an install, ask for it now rather than carrying the assumption into the plan unverified.
    - Where the notes and a download go is in [Research](#research).
-3. Take the person through each decision that sets what the phase delivers or what it is built on before it enters the plan, including one a review of the draft raises, one decision at a time, with the candidates, what each one is and what it gains and costs as the research found, and the one you would pick.
+3. Take the person through each decision that sets what the phase delivers or what it is built on before writing the plan, one decision at a time, with the candidates, what each one is and what it gains and costs as the research found, and the one you would pick.
    - A draft written on your own picks, with the questions beside it, has the person answer inside a direction they have not examined, and a review started on it reviews what their answers then overturn.
    - Pick the candidate that leaves the implementation simpler and more robust in the end, since the code outlives the phase it is built in, so whether this phase uses what a candidate adds does not settle it.
 4. Write the phase plan, and record each decision it makes by whether someone changing that part later would need the reason.
