@@ -80,7 +80,6 @@ Read the reference for each document you write or change, and only those:
 2. Research whatever could swing the direction, such as which data source or dependency to use, before writing the plan.
    - Start from what earlier research, such as the roadmap's, left in the private workspace, and check a finding again before the plan rests on it, since facts such as a service's load or a repository's activity can change within days.
    - For a choice among candidates, take the candidates from a source that lists the field, such as a comparison page its community keeps, before turning any down, since a search that starts from the ones you know returns those.
-   - Where others have built what the phase builds, such as a plugin with the same feature, take them from a listing of the field as for candidates, and read how each built it before designing it, from its code and from the problems its issue tracker reports, since a design worked out by probing alone meets one probe at a time what they already met.
    - Where the phase renames, moves or removes something called by name or path, search for its callers outside the repository too, in every repository that uses it and wherever unattended runs are defined, such as `~/.claude/scheduled-tasks`, since a caller there can decide what the phase may change.
    - Where settling an assumption takes something only the person can allow, such as a large download or an install, ask for it now rather than carrying the assumption into the plan unverified.
    - Where the notes and a download go is in [Research](#research).
@@ -161,6 +160,8 @@ Research happens at three points:
 - while writing or revising the roadmap, for what the project should cover and which way it could go,
 - while writing a phase plan, for questions that could change direction,
 - and during a work session, for how to implement, in plan mode if that helps.
+
+At each point, before designing something, look in a listing of the field, such as a platform's plugin directory, for others who built the same thing, and read how each built it, from its code and from the problems its issue tracker reports, since a design worked out by probing alone meets one probe at a time what they already met.
 
 Run it from a working copy of the repository where you can commit, since some session recorders capture a conversation only when a commit to the repository follows it.
 
