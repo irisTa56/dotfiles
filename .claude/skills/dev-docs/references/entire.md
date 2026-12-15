@@ -1,7 +1,7 @@
 # Keeping research recoverable with Entire
 
 [Entire](https://github.com/entireio/cli) records agent sessions as checkpoints under git refs and adds an `Entire-Checkpoint` trailer to each commit a session makes, so `entire why <file>:<line>` can lead from a line back to the conversation that produced it.
-A repository uses it when it has an `.entire/` directory, which `entire enable` creates once the person has said to use it.
+A repository uses it when it has an `.entire/` directory, which `entire enable` creates once the person has said to use it, together with the settings [Visibility](#visibility) lists.
 These points decide whether the research behind a decision can be found again.
 
 ## A checkpoint needs a commit
@@ -32,6 +32,6 @@ The repository sends them to its companion repository ([private-workspace.md](pr
   - `.worktreeinclude` lists `.entire/settings.local.json`, which Claude Code [copies into each worktree it creates](https://code.claude.com/docs/en/worktrees#copy-gitignored-files-into-worktrees).
     - It stays out of the repository, listed in `.git/info/exclude`, because it has no per-person counterpart and each person lists files of their own in it.
 
-Before researching, run `entire status` in the working tree you are in, which must print `Checkpoints sync to: dedicated checkpoint remote (<owner>/<name>)`.
+Before researching, and before the first push after `entire enable`, run `entire status` in the working tree you are in, which must print `Checkpoints sync to: dedicated checkpoint remote (<owner>/<name>)`.
 `Checkpoints sync to: checkpoints (set by checkpoint_push_remote)` is not that: it is a working tree without its `.entire/settings.local.json`, from which a push to `origin` carries no checkpoint.
 Where it prints anything else, supply what is missing and run it again, putting to the person any change to a committed file, or to the main checkout from a worktree, [where Claude Code refuses your writes](https://code.claude.com/docs/en/worktrees#how-claude-code-enforces-isolation).
