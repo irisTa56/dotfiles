@@ -32,6 +32,9 @@ A reason is one of three kinds:
   - Unlike a preference, it can turn out wrong, and stating it lets a later reader see when it has.
   - Unlike a plan's Unverified assumption, no check is pending on it; one that a source could settle is a fact, and is checked.
 
+The person's own circumstances, such as which machine or notes they use the project with or what becomes of their other projects, stay out of every document, since the documents are published and their other readers gain nothing from them.
+Where one is a decision's reason, the document records the preference it leads to, as the project's own rather than as what its users do.
+
 A pull request carries either these documents or code, never both, so that the person reads a change of direction apart from the code it steers.
 
 Before any pull request opens, run `review-loop` on its diff yourself.
