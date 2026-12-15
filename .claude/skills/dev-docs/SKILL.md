@@ -30,7 +30,7 @@ A reason is one of three kinds:
 - A reason that is a preference is recorded as one, as in "a preference for Rust".
 - A reason that is a judgment, an inference the person holds that no source settles, is recorded with the inference stated and marked as unchecked, as in "on the judgment, not checked against any source, that features missing along the area's edge change little of what a mapper looks for".
   - Unlike a preference, it can turn out wrong, and stating it lets a later reader see when it has.
-  - Unlike a plan's Unverified assumption, no check is pending on it; one that a source could settle is a fact, and is checked.
+  - Unlike a plan's Unverified assumption, no check is pending on it; one that a source or a probe could settle is a fact, and is checked.
 
 A preference or a judgment is the person's, and a fact is what a finding shows, so a reason you would otherwise supply yourself is asked of the person or checked, never recorded under one of these kinds.
 
@@ -179,7 +179,8 @@ Keep the process apart from what it found, and a finding a document rests on apa
   - Detail that leaves a plan or an ADR as how to build moves into those notes in the same step, so that nothing is dropped between the two.
 
 A case the design fails on, such as an input it does not handle, found by research or a review, is checked now where a check can show whether it arises.
-Where it does, it is designed out, or put to the person as a decision with what each way out costs, rather than recorded as a risk or a cost, since naming it in a document leaves the software failing on it.
+Where it does, it is designed out, or put to the person as a decision with what each way out costs, since naming it in a document as a risk does not stop the software failing on it.
+Only a limit the person accepts that way is recorded, as the requirement it narrows or a consequence of the decision.
 
 If the repository has an `.entire/` directory, read [references/entire.md](references/entire.md) before researching.
 
