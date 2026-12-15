@@ -46,7 +46,7 @@ Where the repository has a convention, follow it and map the kinds above onto it
 Where it has none and the user owns the repository, use the default layout in [references/layout.md](references/layout.md).
 Where it covers some kinds and not others, place the rest as the default layout would, beside the documents the repository already keeps.
 
-A new repository, one with no code yet, takes these documents in stages, each merged to the main branch before the next is written, since each stage is read against the one before it:
+Where the person asks to start these documents in a repository that has none of them, take them in stages, each merged to the main branch before the next is written, since each stage is read against the one before it:
 
 1. What the documents are written with.
    - The checks they must pass, such as a Markdown linter.
@@ -54,7 +54,7 @@ A new repository, one with no code yet, takes these documents in stages, each me
    - [Entire](references/entire.md), after asking the person whether to use it.
 2. The roadmap, with the ADRs its choices rest on.
 3. The first phase plan, as [Starting a phase](#starting-a-phase) says.
-4. Only then the code's tooling and the code.
+4. Where the repository has no code yet, only then the code's tooling and the code.
 
 A repository that has not adopted these documents does not get them unasked.
 If there is no roadmap and the user has not asked to start one, apply only what fits the task in hand, such as the plan-mode guidance below or an ADR in the repository's own format, and propose the rest rather than creating it.
