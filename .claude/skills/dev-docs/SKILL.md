@@ -32,6 +32,8 @@ A reason is one of three kinds:
   - Unlike a preference, it can turn out wrong, and stating it lets a later reader see when it has.
   - Unlike a plan's Unverified assumption, no check is pending on it; one that a source could settle is a fact, and is checked.
 
+A pull request carries either these documents or code, never both, so that the person reads a change of direction apart from the code it steers.
+
 Before any pull request opens, run `review-loop` on its diff yourself.
 Where the diff adds or changes these documents, the person also reads it, since the documents are where they steer.
 
@@ -89,6 +91,9 @@ Write each check that can be automated as a test alongside the code it verifies,
 The test is how the item is verified now, and it keeps guarding the behavior once the plan is closed and no longer updated.
 Build each item through the `test-drive` skill.
 
+Land the implementation in as many pull requests as it has clean cuts, each holding a part that works and is tested on its own, such as one module with its tests, so that the person and `review-loop` each judge one part at a time.
+Decide the cuts before writing code.
+
 The plan has already settled requirements, assumptions, decisions, and what counts as done, so none of those is by itself a reason to enter plan mode.
 Enter plan mode only when how to build it is still open:
 
@@ -118,10 +123,8 @@ Revise the phase plan and commit the revision, so the diff shows what changed.
 If the direction itself changes, research again and settle the new direction with the person as [Starting a phase](#starting-a-phase) does, then write a new ADR that supersedes the old one.
 The old one's status line is the only part of it that changes.
 
-Where the revision goes depends on whether implementation has started:
-
-- **Before it starts, or when the implementation so far is set aside to start over**: the revision lands on the main branch in a pull request of its own, as the plan did.
-- **Once it has started**: the revision is a commit of its own on the implementation branch, which the person reads before any code builds on it.
+The revision lands on the main branch in a pull request of its own, as the plan did, whether or not implementation has started.
+It merges before any pull request whose code rests on it, including code already written when the revision turned out to be needed.
 
 An ADR written mid-phase lands as Proposed, like one written at the start, and is settled when the phase closes.
 
@@ -134,7 +137,7 @@ An ADR written mid-phase lands as Proposed, like one written at the start, and i
 4. Settle each of the phase's ADRs: Accepted, Rejected, or superseded.
 5. Mark the phase done in the roadmap and the plan closed, and do not edit the plan after this.
 
-These changes go in the pull request that completes the last Done when item, or in one of their own if the implementation has already merged.
+These changes go in a pull request of their own, opened once the implementation has merged.
 
 ## Research
 
