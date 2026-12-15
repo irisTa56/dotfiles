@@ -35,6 +35,8 @@ A reason is one of three kinds:
 The person's own circumstances, such as which machine or notes they use the project with or what becomes of their other projects, stay out of every document, since the documents are published and their other readers gain nothing from them.
 Where one is a decision's reason, the document records the preference it leads to, as the project's own rather than as what its users do.
 
+A pull request carries either these documents or code, never both, so that the person reads a change of direction apart from the code it steers.
+
 Before any pull request opens, run `review-loop` on its diff yourself.
 Where the diff adds or changes these documents, the person also reads it, since the documents are where they steer.
 
@@ -48,6 +50,16 @@ Before writing anything, read what the repository already says: `CLAUDE.md`, `AG
 Where the repository has a convention, follow it and map the kinds above onto it: each document goes where the repository keeps its kind, in that format, adding only the elements the format lacks and the kind needs.
 Where it has none and the user owns the repository, use the default layout in [references/layout.md](references/layout.md).
 Where it covers some kinds and not others, place the rest as the default layout would, beside the documents the repository already keeps.
+
+Where the person asks to start these documents in a repository that has none of them, take them in stages, each merged to the main branch before the next is written, since each stage is read against the one before it:
+
+1. What the documents are written with.
+   - The checks they must pass, such as a Markdown linter.
+   - The [private workspace](references/private-workspace.md), which research needs before any document rests on it.
+   - [Entire](references/entire.md#visibility), after asking the person whether to use it.
+2. The roadmap, with the ADRs its choices rest on.
+3. The first phase plan, as [Starting a phase](#starting-a-phase) says.
+4. Where the repository has no code yet, only then the code's tooling and the code.
 
 A repository that has not adopted these documents does not get them unasked.
 If there is no roadmap and the user has not asked to start one, apply only what fits the task in hand, such as the plan-mode guidance below or an ADR in the repository's own format, and propose the rest rather than creating it.
@@ -92,6 +104,9 @@ Write each check that can be automated as a test alongside the code it verifies,
 The test is how the item is verified now, and it keeps guarding the behavior once the plan is closed and no longer updated.
 Build each item through the `test-drive` skill.
 
+Land the implementation in as many pull requests as it has clean cuts, each holding a part that works and is tested on its own, such as one module with its tests, so that the person and `review-loop` each judge one part at a time.
+Decide the cuts before writing code.
+
 The plan has already settled requirements, assumptions, decisions, and what counts as done, so none of those is by itself a reason to enter plan mode.
 Enter plan mode only when how to build it is still open:
 
@@ -121,10 +136,8 @@ Revise the phase plan and commit the revision, so the diff shows what changed.
 If the direction itself changes, research again and settle the new direction with the person as [Starting a phase](#starting-a-phase) does, then write a new ADR that supersedes the old one.
 The old one's status line is the only part of it that changes.
 
-Where the revision goes depends on whether implementation has started:
-
-- **Before it starts, or when the implementation so far is set aside to start over**: the revision lands on the main branch in a pull request of its own, as the plan did.
-- **Once it has started**: the revision is a commit of its own on the implementation branch, which the person reads before any code builds on it.
+The revision lands on the main branch in a pull request of its own, as the plan did, whether or not implementation has started.
+It merges before any pull request whose code rests on it, including code already written when the revision turned out to be needed.
 
 An ADR written mid-phase lands as Proposed, like one written at the start, and is settled when the phase closes.
 
@@ -137,7 +150,7 @@ An ADR written mid-phase lands as Proposed, like one written at the start, and i
 4. Settle each of the phase's ADRs: Accepted, Rejected, or superseded.
 5. Mark the phase done in the roadmap and the plan closed, and do not edit the plan after this.
 
-These changes go in the pull request that completes the last Done when item, or in one of their own if the implementation has already merged.
+These changes go in a pull request of their own, opened once the implementation has merged.
 
 ## Research
 

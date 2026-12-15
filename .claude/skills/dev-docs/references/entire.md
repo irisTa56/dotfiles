@@ -32,6 +32,6 @@ The repository sends them to its companion repository ([private-workspace.md](pr
   - `.worktreeinclude` lists `.entire/settings.local.json`, which Claude Code [copies into each worktree it creates](https://code.claude.com/docs/en/worktrees#copy-gitignored-files-into-worktrees).
     - It stays out of the repository, listed in `.git/info/exclude`, because it has no per-person counterpart and each person lists files of their own in it.
 
-Before researching, run `entire status` in the working tree you are in, which must print `Checkpoints sync to: dedicated checkpoint remote (<owner>/<name>)`.
+Before researching, and before the first push after `entire enable`, run `entire status` in the working tree you are in, which must print `Checkpoints sync to: dedicated checkpoint remote (<owner>/<name>)`.
 `Checkpoints sync to: checkpoints (set by checkpoint_push_remote)` is not that: it is a working tree without its `.entire/settings.local.json`, from which a push to `origin` carries no checkpoint.
 Where it prints anything else, supply what is missing and run it again, putting to the person any change to a committed file, or to the main checkout from a worktree, [where Claude Code refuses your writes](https://code.claude.com/docs/en/worktrees#how-claude-code-enforces-isolation).
