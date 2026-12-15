@@ -86,7 +86,7 @@ Read the reference for each document you write or change, and only those:
    - Where the notes and a download go is in [Research](#research).
 3. Take the person through each decision that sets what the phase delivers or what it is built on before writing the plan, one decision at a time, with the candidates, what each one is and what it gains and costs as the research found, and the one you would pick.
    - A draft written on your own picks, with the questions beside it, has the person answer inside a direction they have not examined, and a review started on it reviews what their answers then overturn.
-   - Pick the candidate that leaves the implementation simpler and more robust in the end, since the code outlives the phase it is built in, so whether this phase uses what a candidate adds does not settle it.
+   - Among candidates that deliver the same, pick the one that leaves the implementation simpler and more robust in the end, since the code outlives the phase it is built in, so whether this phase uses what a candidate adds does not settle it.
 4. Write the phase plan, and record each decision it makes by whether someone changing that part later would need the reason.
    - A decision that is costly to reverse, or whose reason the code does not show, gets an ADR.
    - Any other decision the person steers by stays in the plan as one line, with the finding it rests on beside it, even when it took research.
