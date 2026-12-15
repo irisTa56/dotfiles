@@ -48,6 +48,18 @@ describe("a one-time task being created", () => {
     ).toBe("🔔 Trial reminder");
   });
 
+  test("keeps a title that starts with 🔔 and no space as it is", async ($, on) => {
+    expect(
+      await call($, on, CREATE, {
+        taskId: "trial-reminder-once",
+        prompt: "p",
+        description: "d",
+        fireAt: FIRE_AT,
+        title: "🔔Trial reminder",
+      }),
+    ).toBe("🔔Trial reminder");
+  });
+
   // A title passed empty or null names nothing, as an omitted one does.
   for (const title of [undefined, "", null]) {
     test(`that passes title as ${JSON.stringify(title)} is titled 🔔 and its taskId`, async ($, on) => {
@@ -93,27 +105,34 @@ describe("a task being updated to a one-time run", () => {
     ).toBe("🔔 Last check");
   });
 
-  // The call does not carry the task's current title, so the hook cannot mark
-  // it without overwriting it; the call is sent back for one.
+  // A title the caller never gave would overwrite the task's existing display
+  // name, so the tool must not receive one. Refusing the call ("not reached")
+  // and passing it on with no title both satisfy this.
   for (const title of [undefined, "", null]) {
-    test(`is blocked, over a rule that allows it, where title is ${JSON.stringify(title)}`, async ($, on) => {
-      on("tool.check", { tool: UPDATE }, () => ({ decision: "allow" }));
-      expect(
-        await $.tool.check({
-          tool: UPDATE,
-          input: {
-            taskId: "daily-check",
-            fireAt: FIRE_AT,
-            ...(title === undefined ? {} : { title }),
-          },
-        } as never),
-      ).toMatchObject({
-        decision: "deny",
-        reason:
-          "A one-time task's title starts with 🔔. Send the call again with the task's title, starting with 🔔, as `title`.",
+    test(`never reaches the tool with a title the call did not give, where title is ${JSON.stringify(title)}`, async ($, on) => {
+      const received = await call($, on, UPDATE, {
+        taskId: "daily-check",
+        fireAt: FIRE_AT,
+        ...(title === undefined ? {} : { title }),
       });
+      expect(["not reached", undefined, null, ""]).toContain(received);
     });
   }
+
+  // The call does not carry the task's current title, so it is sent back for
+  // one, with where to read it.
+  test("is sent back for its title where it gives none", async ($, on) => {
+    on("tool.call", { tool: UPDATE }, () => ({ result: "ok" }));
+    expect(
+      await $.tool.call({
+        tool: UPDATE,
+        taskId: "daily-check",
+        fireAt: FIRE_AT,
+      } as never),
+    ).toMatchObject({
+      deny: "A one-time task's title starts with 🔔. Read this task's title with list_scheduled_tasks, then send the call again with that title, starting with 🔔 and a space, as `title`.",
+    });
+  });
 });
 
 describe("a task being updated with no one-time run", () => {
@@ -123,13 +142,9 @@ describe("a task being updated with no one-time run", () => {
     ).toBe("Morning");
   });
 
-  test("passes with no title to the decision beneath", async ($, on) => {
-    on("tool.check", { tool: UPDATE }, () => ({ decision: "allow" }));
+  test("reaches the tool where it gives no title", async ($, on) => {
     expect(
-      await $.tool.check({
-        tool: UPDATE,
-        input: { taskId: "daily-check", enabled: false },
-      } as never),
-    ).toMatchObject({ decision: "allow" });
+      await call($, on, UPDATE, { taskId: "daily-check", enabled: false }),
+    ).toBeUndefined();
   });
 });
