@@ -51,7 +51,7 @@ Where the person asks to start these documents in a repository that has none of 
 1. What the documents are written with.
    - The checks they must pass, such as a Markdown linter.
    - The [private workspace](references/private-workspace.md), which research needs before any document rests on it.
-   - [Entire](references/entire.md), after asking the person whether to use it.
+   - [Entire](references/entire.md#visibility), after asking the person whether to use it.
 2. The roadmap, with the ADRs its choices rest on.
 3. The first phase plan, as [Starting a phase](#starting-a-phase) says.
 4. Where the repository has no code yet, only then the code's tooling and the code.
