@@ -161,6 +161,8 @@ Research happens at three points:
 - while writing a phase plan, for questions that could change direction,
 - and during a work session, for how to implement, in plan mode if that helps.
 
+At each point, before designing a feature, look in a listing of the field, such as a platform's plugin directory, for others who built the same thing, and read how each built it, from its code and from the problems its issue tracker reports, since a design worked out by probing alone meets one probe at a time what they already met.
+
 Run it from a working copy of the repository where you can commit, since some session recorders capture a conversation only when a commit to the repository follows it.
 
 Keep the process apart from what it found, and a finding a document rests on apart from one only the building session needs:
