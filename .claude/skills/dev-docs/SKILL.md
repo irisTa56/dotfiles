@@ -30,7 +30,9 @@ A reason is one of three kinds:
 - A reason that is a preference is recorded as one, as in "a preference for Rust".
 - A reason that is a judgment, an inference the person holds that no source settles, is recorded with the inference stated and marked as unchecked, as in "on the judgment, not checked against any source, that features missing along the area's edge change little of what a mapper looks for".
   - Unlike a preference, it can turn out wrong, and stating it lets a later reader see when it has.
-  - Unlike a plan's Unverified assumption, no check is pending on it; one that a source could settle is a fact, and is checked.
+  - Unlike a plan's Unverified assumption, no check is pending on it; one that a source or a probe could settle is a fact, and is checked.
+
+A preference or a judgment is the person's, and a fact is what a finding shows, so a reason you would otherwise supply yourself is asked of the person or checked, never recorded under one of these kinds.
 
 The person's own circumstances, such as which machine or notes they use the project with or what becomes of their other projects, stay out of every document, since the documents are published and their other readers gain nothing from them.
 Where one is a decision's reason, the document records the preference it leads to, as the project's own rather than as what its users do.
@@ -83,7 +85,6 @@ Read the reference for each document you write or change, and only those:
    - Where the notes and a download go is in [Research](#research).
 3. Take the person through each decision that sets what the phase delivers or what it is built on before writing the plan, one decision at a time, with the candidates, what the research found for each, and the one you would pick.
    - A draft written on your own picks, with the questions beside it, has the person answer inside a direction they have not examined, and a review started on it reviews what their answers then overturn.
-   - The reason recorded for a decision is one the person gave or a finding shows, so ask for a reason you would otherwise have to supply.
 4. Write the phase plan, and record each decision it makes by whether someone changing that part later would need the reason.
    - A decision that is costly to reverse, or whose reason the code does not show, gets an ADR.
    - Any other decision the person steers by stays in the plan as one line, with the finding it rests on beside it, even when it took research.
@@ -168,13 +169,19 @@ Keep the process apart from what it found, and a finding a document rests on apa
   - No commit to the repository can pick them up there, and removing a worktree does not delete them.
   - What the repository publishes, such as a document, a commit message or a pull request body, does not point to them, since its readers cannot open them; it says what it leaves out, not where that went.
 - **A finding a decision or an assumption rests on**: goes beside it, with its source and the date you checked it.
-  - For what the person themself does, such as how they work, the person's confirmation is the source; any other fact is checked against a source of its own, and only a plan's assumption may wait for its check, marked Unverified.
+  - For what the person themself does, such as how they work, the person's confirmation is the source.
+  - Any other fact is checked against a source of its own, by running a probe or a script now where one can settle it, as one can for how a platform or a dependency the phase relies on behaves.
+  - Only a plan's assumption that nothing run now can settle may wait for its check, marked Unverified.
   - A finding claims no more than was examined: where it speaks of a set, such as every file of a dataset or every library for a job, it names the members read, as in "the two files read hold no such column", and says "none", "every" or a range only where the whole set was read.
   - Where the decision has an ADR, that is the ADR's context, and otherwise it is the phase plan.
   - Which decisions get an ADR is settled in [Starting a phase](#starting-a-phase), and for a choice the roadmap makes in [references/roadmap.md](references/roadmap.md), not by the finding.
 - **A finding only the building session needs**, such as how a tool behaved in a case you ran or which cases a test should hold: goes in the private workspace, in notes for that session that name the plan they are for.
   - It supports no decision, so no document has a place for it, and left among the working files it is found a second time while building.
   - Detail that leaves a plan or an ADR as how to build moves into those notes in the same step, so that nothing is dropped between the two.
+
+A case the design fails on, such as an input it does not handle, found by research or a review, is checked now where a check can show whether it arises.
+Where it does, it is designed out, or put to the person as a decision with what each way out costs, since naming it in a document as a risk does not stop the software failing on it.
+Only a limit the person accepts that way is recorded, as the requirement it narrows or a consequence of the decision.
 
 If the repository has an `.entire/` directory, read [references/entire.md](references/entire.md) before researching.
 
