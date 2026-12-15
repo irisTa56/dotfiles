@@ -28,8 +28,7 @@ A reason is one of three kinds:
 
 - A reason that states a fact, such as that one option runs faster, is sourced and checked as [Research](#research) says.
 - A reason that is a preference is recorded as one, as in "a preference for Rust".
-  - A reason that comes from the person's own circumstances, such as which machine or notes they use the project with or what becomes of their other projects, is recorded as a preference for what it leads to, and the circumstance stays in the [private workspace](references/private-workspace.md), since the documents' readers are not the person and gain nothing from it.
-  - Nor do the documents present the person as the project's users.
+  - A reason that comes from the person's own circumstances, such as which machine or notes they use the project with or what becomes of their other projects, is recorded as a preference for what it leads to, stated as the project's own rather than as what its users do, and the circumstance itself stays out of the documents, since they are published and their other readers gain nothing from it.
 - A reason that is a judgment, an inference the person holds that no source settles, is recorded with the inference stated and marked as unchecked, as in "on the judgment, not checked against any source, that features missing along the area's edge change little of what a mapper looks for".
   - Unlike a preference, it can turn out wrong, and stating it lets a later reader see when it has.
   - Unlike a plan's Unverified assumption, no check is pending on it; one that a source could settle is a fact, and is checked.
@@ -154,7 +153,8 @@ Keep the process apart from what it found, and a finding a document rests on apa
   - No commit to the repository can pick them up there, and removing a worktree does not delete them.
   - What the repository publishes, such as a document, a commit message or a pull request body, does not point to them, since its readers cannot open them; it says what it leaves out, not where that went.
 - **A finding a decision or an assumption rests on**: goes beside it, with its source and the date you checked it.
-  - A fact other than the person's own circumstances, which are recorded as a preference, is checked against a source of its own, and only a plan's assumption may wait for its check, marked Unverified.
+  - For what the person themself does, such as how they work, the person's confirmation is the source, and a circumstance of their own is recorded as a preference, as the reason kinds above say.
+  - Any other fact is checked against a source of its own, and only a plan's assumption may wait for its check, marked Unverified.
   - A finding claims no more than was examined: where it speaks of a set, such as every file of a dataset or every library for a job, it names the members read, as in "the two files read hold no such column", and says "none", "every" or a range only where the whole set was read.
   - Where the decision has an ADR, that is the ADR's context, and otherwise it is the phase plan.
   - Which decisions get an ADR is settled in [Starting a phase](#starting-a-phase), and for a choice the roadmap makes in [references/roadmap.md](references/roadmap.md), not by the finding.
