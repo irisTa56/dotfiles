@@ -130,7 +130,7 @@ describe("a task being updated to a one-time run", () => {
         fireAt: FIRE_AT,
       } as never),
     ).toMatchObject({
-      deny: "A one-time task's title starts with 🔔. Read this task's title with list_scheduled_tasks, then send the call again with that title, starting with 🔔 and a space, as `title`.",
+      deny: "A one-time task's title starts with 🔔. Read this task's title with list_scheduled_tasks, or take its taskId where it has none, then send the call again with that, starting with 🔔 and a space, as `title`.",
     });
   });
 });

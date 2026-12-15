@@ -24,7 +24,7 @@ export const register: Register = (on) => {
     // one that gives no title would overwrite that title with the taskId.
     if (e.tool === UPDATE && !title)
       return {
-        deny: `A one-time task's title starts with ${MARK}. Read this task's title with list_scheduled_tasks, then send the call again with that title, starting with ${MARK} and a space, as \`title\`.`,
+        deny: `A one-time task's title starts with ${MARK}. Read this task's title with list_scheduled_tasks, or take its taskId where it has none, then send the call again with that, starting with ${MARK} and a space, as \`title\`.`,
       };
     // A create with no title would show its taskId, so the mark goes in front
     // of that.
