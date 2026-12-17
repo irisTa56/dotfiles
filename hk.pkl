@@ -50,7 +50,7 @@ local fileSteps = new Mapping<String, Step> {
   ["shellcheck"] = (Builtins.shellcheck) {
     match_any = List(shFiles)
   }
-  // shfmt takes its indentation from .editorconfig.
+  // shfmt takes its layout settings from .editorconfig.
   ["shfmt"] = (Builtins.shfmt) {
     match_any = List(shFiles)
   }
