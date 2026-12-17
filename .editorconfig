@@ -1,6 +1,7 @@
 root = true
 
-# shfmt reads its indentation from here.
+# shfmt reads its layout settings from here.
 [*.sh]
 indent_style = space
 indent_size = 2
+binary_next_line = true

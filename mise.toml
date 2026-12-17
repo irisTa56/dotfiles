@@ -47,8 +47,8 @@ git config hook.local-install-on-switch.event post-checkout
 git config hook.local-install-on-switch.command "$follow post-checkout \"\$@\" || $warn"
 git config hook.local-install-on-rebase.event post-rewrite
 git config hook.local-install-on-rebase.command "$follow post-rewrite \"\$@\" || $warn"
-git hook list pre-push 2>/dev/null | grep -qx secrets-push-scan ||
-  echo "warning: git before 2.54 ignores hook.* config: pushes go unscanned, and dotfiles-local lags main" >&2
+git hook list pre-push 2>/dev/null | grep -qx secrets-push-scan \
+  || echo "warning: git before 2.54 ignores hook.* config: pushes go unscanned, and dotfiles-local lags main" >&2
 '''
 
 # tasks/ holds the task definitions this repository shares with others (see README).
@@ -244,8 +244,8 @@ run = [
   # Read from the file Claude Code keeps user-scoped servers in: `claude mcp get`
   # starts the server to check it, and `add-json` fails on one already there.
   '''
-jq -e '.mcpServers["basic-memory"]' ~/.claude.json >/dev/null 2>&1 ||
-  claude mcp add-json -s user basic-memory '{"command":"uvx","args":["basic-memory","mcp"]}'
+jq -e '.mcpServers["basic-memory"]' ~/.claude.json >/dev/null 2>&1 \
+  || claude mcp add-json -s user basic-memory '{"command":"uvx","args":["basic-memory","mcp"]}'
 ''',
 ]
 
@@ -299,10 +299,10 @@ test "$usage_event" != post-checkout || { test "$3" = 1 && test "$1" != "$2"; } 
 test "$usage_event" != post-rewrite || test "$1" = rebase || exit 0
 case $usage_event in post-merge | post-rewrite)
   view='[.tools.rust, .tasks["local:install"]]'
-  git diff --quiet 'main@{1}' HEAD -- rust ':!rust/src' ':!rust/tests' ':!rust/CHANGELOG.md' &&
-    before=$(git show 'main@{1}:mise.toml' | yq -p toml -o json -I0 "$view") &&
-    test "$before" = "$(git show HEAD:mise.toml | yq -p toml -o json -I0 "$view")" &&
-    exit 0
+  git diff --quiet 'main@{1}' HEAD -- rust ':!rust/src' ':!rust/tests' ':!rust/CHANGELOG.md' \
+    && before=$(git show 'main@{1}:mise.toml' | yq -p toml -o json -I0 "$view") \
+    && test "$before" = "$(git show HEAD:mise.toml | yq -p toml -o json -I0 "$view")" \
+    && exit 0
 esac
 mise run local:install || echo "warning: dotfiles-local was not installed, so ~/.local/bin keeps its previous build" >&2
 '''

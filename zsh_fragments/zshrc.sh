@@ -45,8 +45,8 @@ function gnu-deactivate() {
 
 function show-modified-homebrew-formula() {
   (
-    cd "$(brew --repository "${1:-homebrew/core}")" &&
-      git status --short
+    cd "$(brew --repository "${1:-homebrew/core}")" \
+      && git status --short
   )
 }
 
