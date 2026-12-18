@@ -1,6 +1,6 @@
 ---
 name: measurement-design
-description: Design a measurement whose numbers will decide something — a benchmark, a performance or configuration comparison, a load test, a capacity or ceiling check — before it runs, and draw conclusions from its results. Use whenever planning such a run, whether you or a person will run it, whenever choosing what to run next after seeing a result, and whenever saying what measured numbers show about a comparison or a decision, even when nobody says "experiment" or "benchmark".
+description: Design a measurement whose numbers will decide something — a benchmark, a performance or configuration comparison, a load test, a capacity or ceiling check, a replay or backtest of a stage against its past production decisions — before it runs, and draw conclusions from its results. Use whenever planning such a run, whether you or a person will run it, whenever choosing what to run next after seeing a result, and whenever saying what measured numbers show about a comparison or a decision, even when nobody says "experiment" or "benchmark".
 ---
 
 # Designing a measurement
@@ -34,6 +34,7 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 - Re-run the baseline in the same sequence as the other conditions rather than reusing an earlier result.
 - [Interleave the conditions](https://research.spec.org/icpe_proceedings/2017/proceedings/p287.pdf) in a shuffled order each round rather than running each as one block, and write the order for every round into the design before the first run.
 - Decide how [warm-up is handled](https://dri.es/files/oopsla07-georges.pdf), and handle it the same way in every condition.
+- In a replay or backtest of a stage against its past production decisions, give the stage each input from where production took it, and ask of each stored value whether that stage produced it: an earlier output of the stage fed back as its input moves agreement for a reason production never had.
 
 ### How many runs
 
