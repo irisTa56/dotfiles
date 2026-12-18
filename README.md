@@ -63,7 +63,9 @@ Those hooks run the rest on their own:
 [`mise bootstrap`](https://mise.jdx.dev/bootstrap.html) applies what the root `mise.toml` declares, and a rerun changes only what has drifted.
 Several of its steps write over what is there, so a hand edit to the files they name is lost at the next run.
 
-- `[dotfiles]` symlinks the global mise config and the [agent instructions](DEVELOPMENT.md#agent-instructions) into place, and writes `~/.local/bin/notify_desktop` out from its `content`, over whatever is there.
+- `[dotfiles]` writes the paths its entries in `mise.toml` name, which are the whole set; the notes below cover each one.
+  - It symlinks the global mise config, the [agent instructions](DEVELOPMENT.md#agent-instructions), and `~/.claude/skills`, which carries every skill and the [user-global hooks](DEVELOPMENT.md#user-global-hooks), into place.
+  - It writes `~/.local/bin/notify_desktop` out from its `content`, over whatever is there.
   - It copies `.config/git/ignore` to `~/.config/git/ignore`, over whatever is there.
   - It writes uv's global Python pin, `~/.config/uv/.python-version`, from its `content`, over whatever is there.
   - It merges `.config/claude/settings.json` into `~/.claude/settings.json` key by key, but [replaces an array outright](https://mise.jdx.dev/dotfiles/edits.html), so the tracked file's `permissions.deny` is the whole of the machine-local one, and a deny rule added there by hand is gone after the run unless it is added to the tracked file ([what the list holds](DEVELOPMENT.md#mcp-servers-and-claude-code-settings)).
