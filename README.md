@@ -47,12 +47,14 @@ Each command below changes something outside the working tree, or the files that
 
 ### Run by git hooks
 
-The hooks that `mise install` registers in this repository run the rest on their own:
+`mise install` runs the `postinstall` hook in `mise.toml`, which registers git hooks that every worktree of this repository shares.
+Those hooks run the rest on their own:
 
 - A commit runs the checks of `hk.pkl`'s `pre-commit` hook, among them the shared tasks that scan the staged change for secrets and broken links.
 - A push runs `secrets:push-scan` on the commits it would send.
 - A merge or a rebase of `main` that changes what the `dotfiles-local` build reads, and a switch that moves `HEAD` onto `main`, run `local:install` from the post-merge, post-rewrite and post-checkout hooks.
   - A `git rebase` of `main` with nothing to replay runs none of those hooks, which is why the table above lists `local:install`.
+- Git before 2.54 ignores the `hook.*` keys that register the push scan and the `local:install` hooks, so there pushes go unscanned and `dotfiles-local` lags `main`.
 
 ## What the Commands Change
 
