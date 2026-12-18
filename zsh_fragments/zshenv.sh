@@ -25,6 +25,10 @@ export LC_CTYPE=ja_JP.UTF-8
 # so storing it elsewhere changes the item that task creates too.
 # Here rather than mise's [env],
 # which only `mise activate` in an interactive shell applies.
+# pitchfork daemons get it too only with pitchfork's general.shell set to `/bin/zsh -c`:
+# launchd starts the supervisor with no shell environment, and a non-interactive zsh
+# still reads this file, while under the default `sh -c` a daemon that runs rclone
+# stalls on the password prompt and fails.
 export RCLONE_PASSWORD_COMMAND="/usr/bin/security find-generic-password -a rclone -s config -w"
 
 # mise takes github.credential_command from its global config only,

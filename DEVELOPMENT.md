@@ -29,7 +29,7 @@ See [Homebrew discussion #1127](https://github.com/orgs/Homebrew/discussions/112
   - rclone runs the command only for an encrypted config, so an unencrypted one is unaffected.
   - `dotfiles:setup` stores a random password where the command reads it, and [encrypts the config](https://rclone.org/docs/#configuration-encryption) with it, before any remote exists if need be; a remote added later with [`rclone config`](https://rclone.org/drive/) is saved encrypted.
   - A config already encrypted with another password stops opening under the export, since a failing [password command](https://rclone.org/docs/#password-command) does not fall back to the prompt; [README.md](README.md#rclone-remotes) says how to recover it.
-  - pitchfork daemons get the export too: launchd starts the supervisor with no shell environment, so pitchfork's `general.shell` has to be `/bin/zsh -c`, whose non-interactive zsh still reads `.zshenv`. Under the default `sh -c`, a daemon that runs rclone stalls on the password prompt and fails.
+  - pitchfork daemons get the export only under a `general.shell` setting that the fragment's comment names.
 - It also defines the `uvx` and `uv` shell functions that give uv the [release window](#release-window).
 
 ## Release window
@@ -126,10 +126,7 @@ Most skills live under `.claude/skills/`, managed by [APM](https://github.com/mi
 
 - GitHub Copilot [also reads `.claude/skills/`](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), so this single directory serves both the primary Claude setup and Copilot as a secondary client.
 - `apm.yml` declares the packages and `apm.lock.yaml` pins the resolved commits and content hashes.
-- The `target: claude` field in `apm.yml` is deliberately the **singular** `target:` key, not the plural `targets:`.
-  - `apm uninstall` reads only the singular field, so with `target:` set it honors the pin and touches `.claude/skills/` alone.
-  - A plural `targets:` reads as unset, which makes uninstall auto-detect on-disk targets (`.github/`, `.cursor/`, …) and mirror skills into a stray `.agents/skills/`.
-- `executables.allow` being empty in `apm.yml` keeps a package's hooks out of `.claude/settings.json`, though a `.claude-plugin/plugin.json` still deploys and loads its folder as a plugin.
+- `apm.yml` sets the singular `target:` key and an empty `executables.allow`, and its comments say why each matters.
 - APM has no release window, so `skills:update` gives skills the one the other package managers have here ([Release window](#release-window)).
   - It holds back a skill whose path last changed in a pull request merged under a day ago, going by GitHub's merge time since a commit's own date is whatever its author set.
   - It also holds one when GitHub lists no such pull request for its last commit, though the list can miss one, so that hold is for checking by hand.
@@ -147,29 +144,23 @@ Most skills live under `.claude/skills/`, managed by [APM](https://github.com/mi
   - `mise run ts:types` writes the installed CLI's declarations for an editor to type-check them against.
   - Biome lints and formats them, in CI as well, and `mise run fmt:ts` applies its fixes.
 
+Each hook's leading comment says why it does what it does, so the lists below say only what each does.
 The same `hooks/hooks.json` names one function-hooks module under `modules`, `hooks/index.ts`, since it takes one per plugin; that module registers the others:
 
-- `hooks/block-bash.ts` blocks a Bash call that would not do what it reads as, over any rule that would allow it, and tells Claude what to write instead; where the hook itself fails, it blocks the call naming the cause rather than letting it through unjudged.
-  - `hooks/block-piped-git-push.ts` blocks a `git push` chained with `&&` after a piped git merge, rebase, pull or commit, which pushes even when that step failed.
-  - `hooks/block-bsd-sed-inplace.ts` and `hooks/block-bsd-stat-format.ts` block BSD's `sed -i ''` and `stat -f <format>` while the tool on `PATH` is GNU's, which reads the empty suffix or the format as a file name, so the call fails.
-- `hooks/connector-ask.ts` lays a base under the permission rules: even in [auto mode, whose classifier](https://code.claude.com/docs/en/permission-modes#how-the-classifier-evaluates-actions) would otherwise settle the call with no prompt, a connector tool asks the user unless its server declares it a read, since it acts on outside services under the user's account; deny and allow rules sit on top of that base, and a tool added later is covered without anyone listing it.
-  - The Desktop app's `run_in_terminal` asks too, even where the call is flagged as a read, since it types any command into the user's terminal, outside the Bash tool's sandbox.
-  - The app's other tools are left to the engine, as its browser is called too often for each prompt to be read, and the app shows its own card before raising a permission mode or deleting a session.
-- `hooks/one-time-title.ts` starts the title of a one-time scheduled task with 🔔 and a space when the task is created or updated with `fireAt`, so it stands apart from recurring tasks in Desktop's task list and sidebar; an update that gives `fireAt` with no title is sent back for one, since the call does not carry the title the task already has.
-- `hooks/reply-language.ts` adds the reply-language context in `context/reply-language.md` to every prompt at `prompt.submit` rather than `classic.UserPromptSubmit`, since [an organization's managed plugin can continue a classic event past the user tier](https://github.com/irisTa56/dotfiles/pull/421), where a module's hook on it never runs.
+- `hooks/block-bash.ts` blocks a Bash call that would not do what it reads as, over any rule that would allow it, and tells Claude what to write instead:
+  - `hooks/block-piped-git-push.ts`: a `git push` chained with `&&` after a piped git merge, rebase, pull or commit;
+  - `hooks/block-bsd-sed-inplace.ts` and `hooks/block-bsd-stat-format.ts`: BSD's `sed -i ''` and `stat -f <format>` while the tool on `PATH` is GNU's.
+- `hooks/connector-ask.ts` has a connector tool, and the Desktop app's `run_in_terminal`, ask the user even in auto mode, unless a connector's server declares the call a read.
+- `hooks/one-time-title.ts` starts the title of a one-time scheduled task with 🔔.
+- `hooks/reply-language.ts` adds the reply-language context in `context/reply-language.md` to every prompt.
 - `hooks/review-loop.ts` supports the `review-loop` skill by showing the round of the branch's unclosed record in the status line.
-- `hooks/scheduled-chrome.ts` denies Claude in Chrome's tools in a run a scheduled task started, in its main conversation and in its subagents, until a person replies in that session; the built-in browser stays available.
-- `hooks/subagent-model.ts` runs the built-in Explore on Sonnet where the spawn names no model, which `CLAUDE_CODE_SUBAGENT_MODEL` does not reach, and asks the user before a subagent is passed a model above Sonnet, leading that call's description with "Runs on <model>" since the desktop app's prompt shows the description and not the ask's reason.
-  - It also passes a session the desktop app's `start_session` starts with no model the session's own, since the app otherwise starts it on `CLAUDE_CODE_SUBAGENT_MODEL`; a fork, a proposal started by its id, an offer and a cloud start take no model, and a saved environment named as `preset` brings its own, so those pass unchanged.
+- `hooks/scheduled-chrome.ts` denies Claude in Chrome's tools in a run a scheduled task started until a person replies in that session; the built-in browser stays available.
+- `hooks/subagent-model.ts` runs the built-in Explore on Sonnet where the spawn names no model, asks the user before a subagent is passed a model above Sonnet, and passes a session `start_session` starts with no model the session's own.
 
-Beside the module, `hooks/hooks.json` registers two command hooks, each where a module's hook would not do:
+Beside the module, `hooks/hooks.json` registers two command hooks, subcommands of `dotfiles-local` under `rust/crates/local/src/`, each where a module's hook would not do:
 
-- `dotfiles-local ask-email-in-request`, a PreToolUse hook, asks before a curl or wget call that carries the user's email address and heads the call's description, which the prompt shows, with that cause.
-  - A module's hook can rewrite the description only in `tool.call`, apart from the ask in `tool.check`, and [auto mode refuses a call whose input a hook changed after it reviewed the call](https://github.com/irisTa56/dotfiles/pull/473), where a command hook's rewrite and ask arrive together.
-- `dotfiles-local reply-language-stop`, a Stop hook, sends a final reply of the main conversation whose prose outside code and quotations runs past a couple of English sentences back once to be rewritten in Japanese, since final replies have switched to English after a turn filled with English tool output; a reply in the middle of a turn is left to drift.
-  - [A managed plugin can continue `classic.Stop` past the user tier too](https://github.com/irisTa56/dotfiles/pull/424), and a command hook in `hooks.json` still runs where the module's hook on that event does not.
-  - A reply is let through as Japanese where that prose has a 。 or 、 after a character that is neither ASCII nor a space, as Japanese punctuation is, or a hiragana letter for every 20 Latin ones, so an English reply naming a 。 after a space, or a particle, as its subject is sent back.
-  - It keeps what one stop leaves for the next in a file per session under the system temporary directory.
+- `ask-email-in-request`, a PreToolUse hook, asks before a curl or wget call that carries the user's email address, heading the call's description with that cause.
+- `reply-language-stop`, a Stop hook, sends a final reply of the main conversation that is mostly English prose back once to be rewritten in Japanese.
 
 ### Subagent models and compaction
 

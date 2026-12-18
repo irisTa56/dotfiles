@@ -3,8 +3,13 @@ version: 1.0.0
 description: Personal dotfiles, shared agent skills, and tool config
 author: irisTa56
 includes: auto
+# The singular key, not `targets:`: `apm uninstall` reads only this one, so it honors the
+# pin and touches .claude/skills/ alone. A plural `targets:` reads as unset, which makes
+# uninstall auto-detect on-disk targets (.github/, .cursor/, ...) and mirror skills into a
+# stray .agents/skills/.
 target: claude
-# Without this, an install merges a package's hooks into .claude/settings.json.
+# Without this, an install merges a package's hooks into .claude/settings.json. A
+# package's .claude-plugin/plugin.json still deploys and loads its folder as a plugin.
 executables:
   allow: {}
 dependencies:
