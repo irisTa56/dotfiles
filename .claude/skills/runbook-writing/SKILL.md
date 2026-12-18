@@ -1,6 +1,6 @@
 ---
 name: runbook-writing
-description: Write a procedure that a person executes from the page — a runbook, a setup or migration guide, an operating procedure, a run sheet for an experiment — or hand the user commands to run on their machine or a remote host. Use whenever drafting, restructuring, or finalizing such a document, and whenever a reply gives the user a sequence of commands to run and report back on, even when nobody says "runbook". Not for a script that runs unattended.
+description: Write a procedure that a person executes from the page — a runbook, a setup or migration guide, an operating procedure, a run sheet for an experiment — or hand the user commands to run on their machine or a remote host. Use whenever drafting, restructuring, or finalizing such a document, and whenever a reply gives the user a sequence of commands to run and report back on, or asks them to check something by hand on a device or in an app with no command involved, even when nobody says "runbook". Not for a script that runs unattended.
 ---
 
 # Writing a procedure someone else executes
@@ -25,6 +25,8 @@ Write its prose by [document-writing.md](../../rules/document-writing.md), and w
   - A page adapted from an earlier run's presupposes what that run left on the targets, such as files of a given version in place or a host not rebooted since, so list those presuppositions and give each the same check and step; the cold reader cannot find them, having the page alone.
 - Where the procedure runs an experiment, settle its design with the `measurement-design` skill before writing the page. The page carries every part of that design the executor acts on or records, such as what is varied and why, how each outcome reads, the threshold a difference must clear, and what invalidates the comparison.
   - Send incidental explanation — how a machine step is implemented, a tool's behaviour, a defence of the method — to a code comment or the plan.
+- Where the person checks something by hand, on a device or in an app, open with the question the check answers and what each outcome would change.
+  - Keep only the steps whose result can change that answer, dropping one a log or record already answers and one whose effect you have not read from the program or seen in a run.
 
 ## Structure the page
 
