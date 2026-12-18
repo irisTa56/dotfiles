@@ -1,5 +1,5 @@
 //! `dotfiles-setup`: sets this machine up around a dotfiles checkout: dircolors, the
-//! zsh startup files, npm's and Hex's release windows (README.md, "Release window"),
+//! zsh startup files, npm's and Hex's release windows (DEVELOPMENT.md, "Release window"),
 //! and rclone's config encryption. Each step is safe to repeat, since `mise bootstrap`
 //! runs it on every run.
 

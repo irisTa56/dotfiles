@@ -21,7 +21,8 @@ const ALL = /(?:)/;
 // tier.
 export const register: Register = (on) => {
   // Every prompt, notifications and hand-backs delivered into a running turn
-  // included. Not classic.UserPromptSubmit, for the same reason. The matcher
+  // included. Not classic.UserPromptSubmit, for the same reason
+  // (https://github.com/irisTa56/dotfiles/pull/421). The matcher
   // selects every text; it is there because a plugin registers an event once
   // without one, and scheduled-chrome holds that registration.
   on("prompt.submit", { text: ALL }, async ($, e, next) =>

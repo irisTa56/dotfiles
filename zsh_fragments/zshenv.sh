@@ -25,6 +25,10 @@ export LC_CTYPE=ja_JP.UTF-8
 # so storing it elsewhere changes the item that task creates too.
 # Here rather than mise's [env],
 # which only `mise activate` in an interactive shell applies.
+# pitchfork daemons get it too only with pitchfork's general.shell set to `/bin/zsh -c`:
+# launchd starts the supervisor with no shell environment, and a non-interactive zsh
+# still reads this file, while under the default `sh -c` a daemon that runs rclone
+# stalls on the password prompt and fails.
 export RCLONE_PASSWORD_COMMAND="/usr/bin/security find-generic-password -a rclone -s config -w"
 
 # mise takes github.credential_command from its global config only,
@@ -35,7 +39,7 @@ export RCLONE_PASSWORD_COMMAND="/usr/bin/security find-generic-password -a rclon
 # mise, which runs this command again, and each level waits on the next.
 export MISE_GITHUB_CREDENTIAL_COMMAND="${HOMEBREW_PREFIX}/bin/gh auth token"
 
-# uv's release window (README.md, "Release window"),
+# uv's release window (DEVELOPMENT.md, "Release window"),
 # given only where no project lock is written:
 # a user-wide one is baked into each project's uv.lock
 # and then conflicts with anyone locking without it (astral-sh/uv#18775),

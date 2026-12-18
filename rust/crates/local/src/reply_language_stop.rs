@@ -4,7 +4,8 @@
 //! Replies in the middle of a turn may drift into English, and the final reply has too,
 //! after the turn filled with English tool output. It is a command hook rather than a
 //! `classic.Stop` hook in the `global-hooks` plugin's module, since a managed plugin may
-//! continue that event past the user tier, where the module's hook never runs.
+//! continue that event past the user tier, where the module's hook never runs
+//! (<https://github.com/irisTa56/dotfiles/pull/424>).
 //!
 //! Each stop is a process of its own, so what one stop leaves for the next is kept in a
 //! file per session.

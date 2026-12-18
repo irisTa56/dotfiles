@@ -9,6 +9,12 @@
 //! forms seen in use. A path such as /usr/bin/curl, a quote or a backtick right before
 //! the word, a request made from another program, and an address assembled from pieces
 //! all pass unasked.
+//!
+//! It is a command hook rather than a `tool.check` hook in the `global-hooks` plugin's
+//! module: a module's hook can rewrite the description only in `tool.call`, apart from
+//! the ask, and auto mode refuses a call whose input a hook changed after it reviewed the
+//! call (<https://github.com/irisTa56/dotfiles/pull/473>), where a command hook's rewrite
+//! and ask arrive together.
 
 use std::process::Stdio;
 use std::sync::LazyLock;
