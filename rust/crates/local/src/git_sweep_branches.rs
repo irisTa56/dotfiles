@@ -15,6 +15,9 @@ use crate::program::Program;
 /// commits, so a branch that never got one stays however long ago its tip reached the
 /// default branch. Here such a branch goes too. A branch `gh poi lock` holds is left
 /// alone by both, as is one checked out in a worktree.
+///
+/// Before either, it fetches origin with `--prune`, which drops the remote-tracking
+/// branches origin no longer has, and forgets the worktrees whose directories are gone.
 #[derive(Debug, Args)]
 pub(crate) struct Request {}
 
