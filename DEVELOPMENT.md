@@ -84,7 +84,7 @@ A command that runs unattended, or whose caller does not start zsh, is one in `~
 - The shell checks in `hk.pkl` reach only `.sh` files, so they do not reach a script written out as `content`, and an edit to one reaches `~/.local/bin` only at the next `mise dot apply` or `mise bootstrap`.
 
 The shared tasks under `tasks/`, which other repositories run, follow [their own rules](tasks/README.md#writing-one) instead.
-So do Claude Code's PreToolUse hooks: each goes in the `global-hooks` module as a `tool.check` hook with TypeScript tests, unless it rewrites the call's input, as [Agent Skills](#agent-skills) describes.
+So do Claude Code's PreToolUse hooks: each goes in the `global-hooks` module as a `tool.check` hook with TypeScript tests, unless it rewrites the call's input, which a module's hook can do only in `tool.call`, apart from its ask, where auto mode refuses the changed call: that one is a command hook, a subcommand of `dotfiles-local`, as the header of [`ask_email_in_request.rs`](rust/crates/local/src/pre_tool_use/ask_email_in_request.rs) explains.
 
 A command for this machine alone that is written in Rust is a subcommand of `dotfiles-local`, the binary of the `rust/crates/local` package, so that it is compiled with warnings as errors and tested in CI, a dependency it takes is pinned in `rust/Cargo.lock`, and every such command shares one name on `PATH`.
 
@@ -154,6 +154,7 @@ The same `hooks/hooks.json` names one function-hooks module under `modules`, `ho
 - `hooks/reply-language.ts` adds the reply-language context in `context/reply-language.md` to every prompt.
 - `hooks/review-loop.ts` supports the `review-loop` skill by showing the round of the branch's unclosed record in the status line.
 - `hooks/scheduled-chrome.ts` denies Claude in Chrome's tools in a run a scheduled task started until a person replies in that session; the built-in browser stays available.
+- `hooks/side-session-quiet.ts` replaces the desktop app's ask, in its note on a side session's turn, to report that session's outcome to the user.
 - `hooks/subagent-model.ts` runs the built-in Explore on Sonnet where the spawn names no model, asks the user before a subagent is passed a model above Sonnet, and passes a session `start_session` starts with no model the session's own.
 
 Beside the module, `hooks/hooks.json` registers two command hooks, subcommands of `dotfiles-local` under `rust/crates/local/src/`, each where a module's hook would not do:
