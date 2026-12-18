@@ -1,13 +1,13 @@
 lockfile_version: '4'
-generated_at: '2026-11-30T05:55:23.774854+00:00'
-apm_version: 0.38.0
+generated_at: '2026-12-18T09:41:45.724636+00:00'
+apm_version: 0.41.0
 manifest_targets:
 - claude
 dependencies:
 - repo_url: anthropics/skills
   name: skill-creator
   host: github.com
-  resolved_commit: ca45fc496a3436251f191354091d557da31c15b5
+  resolved_commit: c82f95bc9d46711013adb11f692bcd915f559ce0
   version: unknown
   virtual_path: skills/skill-creator
   is_virtual: true
@@ -97,17 +97,23 @@ dependencies:
 - repo_url: basicmachines-co/basic-memory
   name: memory-notes
   host: github.com
-  resolved_commit: 27e6a155dc6b4149f53dfc921d5df46b8d198db2
+  resolved_commit: ecc61d9fc8044215f2a39232abdf3586ff79eb40
   version: unknown
   virtual_path: skills/memory-notes
   is_virtual: true
   package_type: claude_skill
   deployed_files:
   - .claude/skills/memory-notes
+  - .claude/skills/memory-notes/LICENSE
   - .claude/skills/memory-notes/SKILL.md
   deployed_file_hashes:
-    .claude/skills/memory-notes/SKILL.md: sha256:7470f21b7fa11ea76195fad5a3ce58e5fd1270f1a13cfab9a70ec3ac6fa79683
-  content_hash: sha256:08aa2213fb771723f9ff733795e1a16b5b57aef5cae687f45c02e3a6c8db5fe0
+    .claude/skills/memory-notes/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+    .claude/skills/memory-notes/SKILL.md: sha256:8ea028a47567e601ed17aef5da68b6e006fbc08c32df28357db05c810ec7b598
+  content_hash: sha256:8266920250f35d0ec8f5c44824c82a0c1610d463e480fdd0e6f0e39cbcde131a
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
 - repo_url: github/awesome-copilot
   name: draw-io-diagram-generator
   host: github.com
@@ -180,30 +186,37 @@ dependencies:
 - repo_url: mattpocock/skills
   name: handoff
   host: github.com
-  resolved_commit: 4ae2317ddb22b046e26455e4f9c9b3aaaf62212d
+  resolved_commit: 61703f8f71d668e40369940cc95e0d758d02e67b
   version: unknown
   virtual_path: skills/productivity/handoff
   is_virtual: true
   package_type: claude_skill
   deployed_files:
   - .claude/skills/handoff
+  - .claude/skills/handoff/LICENSE
   - .claude/skills/handoff/SKILL.md
   - .claude/skills/handoff/agents/openai.yaml
   deployed_file_hashes:
-    .claude/skills/handoff/SKILL.md: sha256:4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3
+    .claude/skills/handoff/LICENSE: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+    .claude/skills/handoff/SKILL.md: sha256:b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05
     .claude/skills/handoff/agents/openai.yaml: sha256:5c479fd562c691851690e8b18c8501045bef0943c10743d636b2fae26add1d28
-  content_hash: sha256:9f7eab21188d0c5d95a1a123d8b4dc8337774cf880166ade009622d766102f16
+  content_hash: sha256:f256e1f439223a9387d3d24b83660be412304cf15038708e8b390a77777d5c3a
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
 - repo_url: morganlinton/beautifulrust
   materialization_repo_url: morganlinton/BeautifulRust
   name: rust-best-practices
   host: github.com
-  resolved_commit: b9718436d77ee7bcf17cdcb6aa27628feb95d97a
+  resolved_commit: 355776404b0a115df476401f86e3cbe2bc9cd15d
   version: unknown
   virtual_path: skills/rust-best-practices
   is_virtual: true
   package_type: claude_skill
   deployed_files:
   - .claude/skills/rust-best-practices
+  - .claude/skills/rust-best-practices/LICENSE
   - .claude/skills/rust-best-practices/SKILL.md
   - .claude/skills/rust-best-practices/evals/bevy-arena-regen/case.yaml
   - .claude/skills/rust-best-practices/evals/bevy-arena-regen/files/Cargo.lock
@@ -267,7 +280,8 @@ dependencies:
   - .claude/skills/rust-best-practices/references/rust-api-guidelines.md
   - .claude/skills/rust-best-practices/references/rust-design-patterns.md
   deployed_file_hashes:
-    .claude/skills/rust-best-practices/SKILL.md: sha256:f9446430549a64d9fb2d480c875c4920b1d98c2540b937bd41448200b2639f6a
+    .claude/skills/rust-best-practices/LICENSE: sha256:fe7214bea08bfb3d6b8c34841b54f7bc8ee84b080c83888aed9b0df321705d7c
+    .claude/skills/rust-best-practices/SKILL.md: sha256:ec2fe213c261efde2e64566bae9fa1a665680b08a0d1c09d03c53102919857f9
     .claude/skills/rust-best-practices/evals/bevy-arena-regen/case.yaml: sha256:5950689c9d31cf56fa7142510b5966ff5940b394965c7118739415965e47605d
     .claude/skills/rust-best-practices/evals/bevy-arena-regen/files/Cargo.lock: sha256:e600ab9927c3cbf9242c99e5907fb0320fa9f5baa9e3258c456eed0b2ef7a54a
     .claude/skills/rust-best-practices/evals/bevy-arena-regen/files/Cargo.toml: sha256:51c0f40a4291e19672e290a06a76b3f4175369b7724c129fe86d82e16c1dd138
@@ -329,7 +343,11 @@ dependencies:
     .claude/skills/rust-best-practices/references/microsoft-rust-guidelines.md: sha256:648cfee06cea304e3d9c525e6de9047c296ce353e156a8117111094418ccc4b8
     .claude/skills/rust-best-practices/references/rust-api-guidelines.md: sha256:392a94ed5151a7eeaf6f0d0f0cbd29904fa41ae4c4ae5ae98d79e7da3ba2a8af
     .claude/skills/rust-best-practices/references/rust-design-patterns.md: sha256:3102f45153ac7c75179ee43b12d143b33e4aaba9b2209c454dd4f0542cae7ae7
-  content_hash: sha256:8994fe35a43e71b8b211e88f9f277dcd0ae9ba03e772d9375ea332de8c5172b3
+  content_hash: sha256:76aeb8c7c672023441e1c3f115a3a083aadb76ec25a99ab63d9be0ddbd3afc8c
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:fe7214bea08bfb3d6b8c34841b54f7bc8ee84b080c83888aed9b0df321705d7c
 deployments:
 - kind: project-relative
   target: claude
@@ -504,13 +522,22 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/handoff/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - mattpocock/skills/skills/productivity/handoff
+  active_owner: mattpocock/skills/skills/productivity/handoff
+  content_hash: sha256:0e7ac423bf2c6e223b7c5b156f8cf72da49d748e56a1641402c31f22ad07dbb5
+- kind: project-relative
+  target: claude
   value: .claude/skills/handoff/SKILL.md
   runtime: null
   scope: project
   owners:
   - mattpocock/skills/skills/productivity/handoff
   active_owner: mattpocock/skills/skills/productivity/handoff
-  content_hash: sha256:4cbb043950dad2ffd3662ff1a5a0b51ae676004b5cae10e3787e8ee7a4ee69d3
+  content_hash: sha256:b6976f8159ee2d55c4810f955bbf6e16183c80ffcaff6f9627c0d7b6fa96fb05
 - kind: project-relative
   target: claude
   value: .claude/skills/handoff/agents/openai.yaml
@@ -603,13 +630,22 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/memory-notes/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - basicmachines-co/basic-memory/skills/memory-notes
+  active_owner: basicmachines-co/basic-memory/skills/memory-notes
+  content_hash: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+- kind: project-relative
+  target: claude
   value: .claude/skills/memory-notes/SKILL.md
   runtime: null
   scope: project
   owners:
   - basicmachines-co/basic-memory/skills/memory-notes
   active_owner: basicmachines-co/basic-memory/skills/memory-notes
-  content_hash: sha256:7470f21b7fa11ea76195fad5a3ce58e5fd1270f1a13cfab9a70ec3ac6fa79683
+  content_hash: sha256:8ea028a47567e601ed17aef5da68b6e006fbc08c32df28357db05c810ec7b598
 - kind: project-relative
   target: claude
   value: .claude/skills/rust-best-practices
@@ -621,13 +657,22 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/rust-best-practices/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - morganlinton/beautifulrust/skills/rust-best-practices
+  active_owner: morganlinton/beautifulrust/skills/rust-best-practices
+  content_hash: sha256:fe7214bea08bfb3d6b8c34841b54f7bc8ee84b080c83888aed9b0df321705d7c
+- kind: project-relative
+  target: claude
   value: .claude/skills/rust-best-practices/SKILL.md
   runtime: null
   scope: project
   owners:
   - morganlinton/beautifulrust/skills/rust-best-practices
   active_owner: morganlinton/beautifulrust/skills/rust-best-practices
-  content_hash: sha256:f9446430549a64d9fb2d480c875c4920b1d98c2540b937bd41448200b2639f6a
+  content_hash: sha256:ec2fe213c261efde2e64566bae9fa1a665680b08a0d1c09d03c53102919857f9
 - kind: project-relative
   target: claude
   value: .claude/skills/rust-best-practices/evals/bevy-arena-regen/case.yaml
