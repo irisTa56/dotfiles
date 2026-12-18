@@ -62,7 +62,7 @@ includes = ["tasks"]
 # file's directory, so a run from a worktree would link into a directory that goes away.
 # The entries are in path order, so those under one directory sit together.
 [dotfiles]
-# cargo's release window (README.md, "Release window"). User config rather than
+# cargo's release window (DEVELOPMENT.md, "Release window"). User config rather than
 # CARGO_REGISTRY_GLOBAL_MIN_PUBLISH_AGE, which would outrank a project's own
 # .cargo/config.toml. Its keys only: the file may hold others.
 "~/.cargo/config.toml/dotfiles" = { source = ".config/cargo/config.toml", merge = true }
@@ -115,7 +115,7 @@ test "$git_dir" = "$(git rev-parse --path-format=absolute --git-common-dir)" || 
 # The tasks are grouped by role, in this order: checks, formatting, machine setup, and
 # everyday operations. Each group is in name order, except machine setup, which is in
 # the order it runs: `bootstrap`, then the tasks it runs, in turn. How a task is named
-# is in README.md, under "Naming tasks and subcommands".
+# is in DEVELOPMENT.md, under "Naming tasks and subcommands".
 
 # Every check hk.pkl's `check` hook holds; the commit hook runs them too, each only
 # when the commit can change its result. The scans of the staged change,
