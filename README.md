@@ -39,11 +39,13 @@ Each command below changes something outside the working tree, or the files that
 | After editing a gist-sourced skill | `mise run skills:push <name>` | The gist (an external write), then the pin in `apm.lock.yaml` |
 | To add or remove a skill | `apm install <package>`, `mise run skills:remove <package>...` | `apm.yml`, `apm.lock.yaml` and `.claude/skills/` |
 | After a `git rebase` of `main` with nothing to replay | `mise run local:install` | `~/.local/bin/dotfiles-local` |
-| After a pull request merges, in any repository | `git-sync-base`, `git-sweep-branches`, which the `sync-base`, `squash-merge` and `sweep-branches` skills run | The base branch, brought up to date with origin; the local branches whose work reached the default branch, deleted |
+| After a pull request merges, in any repository | `git-sync-base`, `git-sweep-branches`, which the `sync-base`, `squash-merge` and `sweep-branches` skills run | The base branch and the branch this checkout is on; local branches, deleted |
 | To store an API key | `fnox-add-secret <NAME>` | The login keychain, `fnox.local.toml` and `CLAUDE.local.md` ([Secrets](#secrets)) |
 
 - `brew bundle` comes before `mise bootstrap` because the latter installs nothing the `Brewfile` lists, gh included.
 - The skill commands have notes of their own under [Agent skills](#agent-skills).
+- `git-sync-base` brings the base branch up to date with origin, switching this checkout to it unless another worktree holds it, and rebases the base's commits origin lacks, which changes their hashes.
+- `git-sweep-branches` deletes the local branches gh-poi finds merged, and those that carry no commits of their own.
 
 ### Run by git hooks
 
@@ -85,6 +87,7 @@ Several of its steps write over what is there, so a hand edit to the files they 
 ### Agent skills
 
 - A package for `apm install` is `owner/repo` for a single-skill repo, and `owner/repo/path/to/skill` for a monorepo entry.
+  - A gist-sourced skill is declared in `apm.yml` by hand instead, or it deploys under the gist's hash ([how](DEVELOPMENT.md#gist-sourced-skills)).
 - `skills:remove` also strips the packages from `apm.yml` and `apm.lock.yaml`.
 - `skills:update` holds back a skill whose upstream change merged under a day ago ([why](DEVELOPMENT.md#agent-skills)).
   - `apm update <package>` followed by `apm install` takes a held skill anyway.
