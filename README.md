@@ -6,8 +6,7 @@ How it works, and the conventions for changing it, are in [DEVELOPMENT.md](DEVEL
 
 ## Setup
 
-Homebrew is left to the user: install [Homebrew](https://brew.sh), and have it install what the `Brewfile` lists, mise and gh among them, from a clone of this repository.
-Sign gh in before mise runs: mise installs most tools from GitHub, whose API limits requests without a token, and `MISE_GITHUB_CREDENTIAL_COMMAND` hands mise gh's token.
+Install [Homebrew](https://brew.sh), have it install what the `Brewfile` lists, mise and gh among them, from a clone of this repository, and sign gh in:
 
 ```shell
 /bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
@@ -15,77 +14,18 @@ brew bundle
 gh auth login
 ```
 
-mise sets up the rest.
-[mise refuses to parse a `mise.toml` from a directory it has not been told to trust](https://mise.jdx.dev/cli/trust.html), so trust this one first:
+Then have mise set up the rest:
 
 ```shell
 mise trust
 MISE_GITHUB_CREDENTIAL_COMMAND="$(brew --prefix)/bin/gh auth token" mise bootstrap
 ```
 
-The first run sets that variable by hand, since `.zshenv` exports it only once this run has had it source the shell fragments.
-Both name gh by absolute path, for the reason `zsh_fragments/zshenv.sh` gives beside its export.
-
-The global config, `.config/mise/config.toml`, holds the tools and settings that reach every repository; the root `mise.toml` pins the tools this repository's own tasks use.
-
-### What `mise bootstrap` changes
-
-[`mise bootstrap`](https://mise.jdx.dev/bootstrap.html) applies what the root `mise.toml` declares, and a rerun changes only what has drifted.
-Several of its steps write over what is there, so a hand edit to the files they name is lost at the next run.
-
-- `[dotfiles]` symlinks the global mise config and the [agent instructions](DEVELOPMENT.md#agent-instructions) into place, and writes `~/.local/bin/notify_desktop` out from its `content`, over whatever is there.
-  - It copies `.config/git/ignore` to `~/.config/git/ignore`, over whatever is there.
-  - It merges `.config/claude/settings.json` into `~/.claude/settings.json` key by key, but replaces an array outright, so a `permissions.deny` rule added to the machine-local file by hand is gone after the run ([details](DEVELOPMENT.md#mcp-servers-and-claude-code-settings)).
-  - It sets cargo's [release window](DEVELOPMENT.md#release-window) in `~/.cargo/config.toml` from `.config/cargo/config.toml`, leaving the file's other keys as they are.
-  - It links `.config/vscode/markdown-preview-style/` into `~/.vscode/extensions/` as a local extension that adds its stylesheet to VS Code's built-in Markdown preview in every folder.
-  - It refuses to replace a file or directory already at a link's path, and changes nothing until that one is moved aside.
-  - Each link points into the checkout it runs from, so a hook stops a run from a worktree before anything is written.
-- It installs the tools that the global config and the root `mise.toml` pin.
-- The `bootstrap` task runs last, on every run, and its steps run in this order:
-  - `local:install` installs `dotfiles-local` into `~/.local/bin` from `main`, and fails on any other branch, stopping the steps after it.
-  - `dotfiles:setup` runs that binary, which does the following:
-    - Drops `~/.dircolors`, overwritten with canonical content.
-    - Makes `~/.zshenv`, `~/.zprofile` and `~/.zshrc` source this repository's [shell fragments](DEVELOPMENT.md#shell-startup-zshenv-zprofile-and-zshrc).
-    - Sets npm's release window in `~/.npmrc`.
-    - Updates Hex and sets its release window in `~/.hex/hex.config`.
-    - Encrypts rclone's config with a password it keeps in the login keychain.
-  - `apm install` restores every skill to its pinned copy in `apm.lock.yaml`, over a gist-sourced skill's edit not yet pushed with [`skills:push`](#agent-skills).
-  - It registers the `basic-memory` MCP server in Claude Code's user scope with `claude mcp add-json -s user basic-memory '{"command":"uvx","args":["basic-memory","mcp"]}'` when it is not there yet; another client is wired by hand.
-
-### Steps left by hand
-
-A few more steps stay by hand, since each needs a secret, a sign-in or a path only this machine knows: rclone's remotes, fnox keys under [Secrets](#secrets), and [K-Boat](#setting-up-k-boat)'s project registration and checkout path.
-
-#### rclone remotes
-
-A remote added with [`rclone config`](https://rclone.org/drive/) is saved encrypted with the password `dotfiles:setup` keeps in the login keychain, and opens without a prompt in any shell ([how](DEVELOPMENT.md#zshenv)).
-
-- A config already encrypted with another password stops opening, and `dotfiles:setup` stops on it.
-  - Decrypt it first with `env -u RCLONE_PASSWORD_COMMAND rclone config encryption remove`, which asks for that password; for a config copied from another Mac, the password command prints it there.
-  - Without the password, as when the keychain item is gone, move the config aside and add the remotes again.
-
-#### Setting up K-Boat
-
-[K-Boat](https://github.com/irisTa56/k-boat) is a skill package that reads sources through NotebookLM and matures them into a concept graph.
-It owns the writing side; this repository only reads what it records, through two repo-tracked skills:
-
-- `ask-kboat` answers a question from the concept notes and keeps what they say distinct from general knowledge.
-- `find-kboat-repo` finds software for a stated need among the GitHub repositories K-Boat catalogues in the vault's `Repos/` folder.
-
-K-Boat stores that graph as a [Basic Memory *project*](https://github.com/basicmachines-co/basic-memory) — a name bound to a directory of Markdown notes — and the `ask-kboat` skill requires that project to be registered.
-Registering the `basic-memory` MCP server is not enough on its own because project registration is per-machine local state that no clone carries.
-
-```shell
-basic-memory project add k-boat-knowledge <KBOAT_KNOWLEDGE_PATH>
-basic-memory project list
-```
-
-`find-kboat-repo` reads the catalogue through K-Boat's own `kboat-note` command, so it needs a k-boat checkout set up as K-Boat's README describes, and the path to it as `KBOAT_REPO` in the `env` of `~/.claude/settings.json`.
-That file is machine-local, and `mise bootstrap` merges `.config/claude/settings.json` into it [key by key](https://mise.jdx.dev/dotfiles/edits.html), so the key survives while no tracked file names it.
-
-```json
-"env": { "KBOAT_REPO": "<path to the k-boat checkout>" }
-```
+- gh is signed in before mise runs: mise installs most tools from GitHub, whose API limits requests without a token, and `MISE_GITHUB_CREDENTIAL_COMMAND` hands mise gh's token.
+  - The first run sets that variable by hand, since `.zshenv` exports it only once this run has had it source the shell fragments.
+  - Both name gh by absolute path, for the reason `zsh_fragments/zshenv.sh` gives beside its export.
+- `mise trust` comes first, since [mise refuses to parse a `mise.toml` from a directory it has not been told to trust](https://mise.jdx.dev/cli/trust.html).
+- [What `mise bootstrap` changes](#what-mise-bootstrap-changes) lists what the run writes, and [Steps left by hand](#steps-left-by-hand) what it leaves.
 
 ## Routine Operations
 
@@ -101,7 +41,8 @@ Each command below changes something outside the working tree, or the files that
 | After a `git rebase` of `main` with nothing to replay | `mise run local:install` | `~/.local/bin/dotfiles-local` |
 | To store an API key | `fnox-add-secret <NAME>` | The login keychain, `fnox.local.toml` and `CLAUDE.local.md` ([Secrets](#secrets)) |
 
-`brew bundle` comes before `mise bootstrap` because the latter installs nothing the `Brewfile` lists, gh included.
+- `brew bundle` comes before `mise bootstrap` because the latter installs nothing the `Brewfile` lists, gh included.
+- The skill commands have notes of their own under [Agent skills](#agent-skills).
 
 ### Run by git hooks
 
@@ -112,18 +53,44 @@ The hooks that `mise install` registers in this repository run the rest on their
 - A merge or a rebase of `main` that changes what the `dotfiles-local` build reads, and a switch that moves `HEAD` onto `main`, run `local:install`.
   - A `git rebase` of `main` with nothing to replay runs none of those hooks, which is why the table above lists `local:install`.
 
+## What the Commands Change
+
+### What `mise bootstrap` changes
+
+[`mise bootstrap`](https://mise.jdx.dev/bootstrap.html) applies what the root `mise.toml` declares, and a rerun changes only what has drifted.
+Several of its steps write over what is there, so a hand edit to the files they name is lost at the next run.
+
+- `[dotfiles]` symlinks the global mise config and the [agent instructions](DEVELOPMENT.md#agent-instructions) into place, and writes `~/.local/bin/notify_desktop` out from its `content`, over whatever is there.
+  - It copies `.config/git/ignore` to `~/.config/git/ignore`, over whatever is there.
+  - It merges `.config/claude/settings.json` into `~/.claude/settings.json` key by key, but replaces an array outright, so a `permissions.deny` rule added to the machine-local file by hand is gone after the run ([details](DEVELOPMENT.md#mcp-servers-and-claude-code-settings)).
+  - It sets cargo's [release window](DEVELOPMENT.md#release-window) in `~/.cargo/config.toml` from `.config/cargo/config.toml`, leaving the file's other keys as they are.
+  - It links `.config/vscode/markdown-preview-style/` into `~/.vscode/extensions/` as a local extension that adds its stylesheet to VS Code's built-in Markdown preview in every folder.
+  - It refuses to replace a file or directory already at a link's path, and changes nothing until that one is moved aside.
+  - Each link points into the checkout it runs from, so a hook stops a run from a worktree before anything is written.
+- It installs the tools that the global config and the root `mise.toml` pin.
+  - The global config, `.config/mise/config.toml`, holds the tools and settings that reach every repository.
+  - The root `mise.toml` pins the tools this repository's own tasks use.
+- The `bootstrap` task runs last, on every run, and its steps run in this order:
+  - `local:install` installs `dotfiles-local` into `~/.local/bin` from `main`, and fails on any other branch, stopping the steps after it.
+  - `dotfiles:setup` runs that binary, which does the following:
+    - Drops `~/.dircolors`, overwritten with canonical content.
+    - Makes `~/.zshenv`, `~/.zprofile` and `~/.zshrc` source this repository's [shell fragments](DEVELOPMENT.md#shell-startup-zshenv-zprofile-and-zshrc).
+    - Sets npm's release window in `~/.npmrc`.
+    - Updates Hex and sets its release window in `~/.hex/hex.config`.
+    - Encrypts rclone's config with a password it keeps in the login keychain.
+  - `apm install` restores every skill to its pinned copy in `apm.lock.yaml`, over a gist-sourced skill's edit not yet pushed with [`skills:push`](#agent-skills).
+  - It registers the `basic-memory` MCP server in Claude Code's user scope with `claude mcp add-json -s user basic-memory '{"command":"uvx","args":["basic-memory","mcp"]}'` when it is not there yet; another client is wired by hand.
+
 ### Agent skills
 
-A package for `apm install` is `owner/repo` for a single-skill repo, and `owner/repo/path/to/skill` for a monorepo entry.
-`skills:remove` also strips the packages from `apm.yml` and `apm.lock.yaml`.
-
-`skills:update` holds back a skill whose upstream change merged under a day ago ([why](DEVELOPMENT.md#agent-skills)).
-`apm update <package>` followed by `apm install` takes a held skill anyway.
-
-The gist is the only durable copy of a gist-sourced skill's content, and `apm install`, which `mise bootstrap` runs, restores the pinned copy over a local edit, so push the edit back to the gist with `skills:push` first.
-A gist that has moved past the pin refuses the push, and until the pin change `skills:push` makes reaches `main`, an `apm install` from `main` restores the old copy ([details](DEVELOPMENT.md#gist-sourced-skills)).
-
-`apm audit` checks the deployed files against the lockfile, plus integrity and hidden characters, and changes nothing.
+- A package for `apm install` is `owner/repo` for a single-skill repo, and `owner/repo/path/to/skill` for a monorepo entry.
+- `skills:remove` also strips the packages from `apm.yml` and `apm.lock.yaml`.
+- `skills:update` holds back a skill whose upstream change merged under a day ago ([why](DEVELOPMENT.md#agent-skills)).
+  - `apm update <package>` followed by `apm install` takes a held skill anyway.
+- The gist is the only durable copy of a gist-sourced skill's content, and `apm install`, which `mise bootstrap` runs, restores the pinned copy over a local edit, so push the edit back to the gist with `skills:push` first.
+  - A gist that has moved past the pin refuses the push.
+  - Until the pin change `skills:push` makes reaches `main`, an `apm install` from `main` restores the old copy ([details](DEVELOPMENT.md#gist-sourced-skills)).
+- `apm audit` checks the deployed files against the lockfile, plus integrity and hidden characters, and changes nothing.
 
 ### Taking a release under a day old
 
@@ -136,10 +103,53 @@ To take a fix released within the day, override the window for that command.
 - Hex, in a project: `HEX_COOLDOWN=0d mix deps.update <dep>`.
 - Hex, in a `Mix.install` script: `HEX_COOLDOWN=0d MIX_INSTALL_FORCE=1 elixir <script>`; without `MIX_INSTALL_FORCE` the script loads what it cached and resolves nothing.
 
+## Steps Left by Hand
+
+A few more steps stay by hand, since each needs a secret, a sign-in or a path only this machine knows:
+
+- rclone's remotes, below;
+- fnox keys, under [Secrets](#secrets);
+- [K-Boat](#setting-up-k-boat)'s project registration and checkout path.
+
+### rclone remotes
+
+A remote added with [`rclone config`](https://rclone.org/drive/) is saved encrypted with the password `dotfiles:setup` keeps in the login keychain, and opens without a prompt in any shell ([how](DEVELOPMENT.md#zshenv)).
+
+- A config already encrypted with another password stops opening, and `dotfiles:setup` stops on it.
+  - Decrypt it first with `env -u RCLONE_PASSWORD_COMMAND rclone config encryption remove`, which asks for that password; for a config copied from another Mac, the password command prints it there.
+  - Without the password, as when the keychain item is gone, move the config aside and add the remotes again.
+
+### Setting up K-Boat
+
+[K-Boat](https://github.com/irisTa56/k-boat) is a skill package that reads sources through NotebookLM and matures them into a concept graph.
+It owns the writing side; this repository only reads what it records, through two repo-tracked skills:
+
+- `ask-kboat` answers a question from the concept notes and keeps what they say distinct from general knowledge.
+- `find-kboat-repo` finds software for a stated need among the GitHub repositories K-Boat catalogues in the vault's `Repos/` folder.
+
+Each needs a step of its own on this machine.
+
+- K-Boat stores the graph as a [Basic Memory *project*](https://github.com/basicmachines-co/basic-memory) — a name bound to a directory of Markdown notes — and `ask-kboat` requires that project to be registered.
+  - Registering the `basic-memory` MCP server is not enough on its own because project registration is per-machine local state that no clone carries.
+
+    ```shell
+    basic-memory project add k-boat-knowledge <KBOAT_KNOWLEDGE_PATH>
+    basic-memory project list
+    ```
+
+- `find-kboat-repo` reads the catalogue through K-Boat's own `kboat-note` command, so it needs a k-boat checkout set up as K-Boat's README describes, and the path to it as `KBOAT_REPO` in the `env` of `~/.claude/settings.json`.
+  - That file is machine-local, and `mise bootstrap` merges `.config/claude/settings.json` into it [key by key](https://mise.jdx.dev/dotfiles/edits.html), so the key survives while no tracked file names it.
+
+    ```json
+    "env": { "KBOAT_REPO": "<path to the k-boat checkout>" }
+    ```
+
 ## Using from Other Repositories
 
 The sections above set this Mac up; the two below are for work inside another repository.
-[Secrets](#secrets) works only on a Mac set up from here, since its command is an alias the shell fragments define for a subcommand of `dotfiles-local`, while the [shared mise tasks](#shared-mise-tasks) come in through an include and run wherever mise does.
+
+- [Secrets](#secrets) works only on a Mac set up from here, since its command is an alias the shell fragments define for a subcommand of `dotfiles-local`.
+- The [shared mise tasks](#shared-mise-tasks) come in through an include and run wherever mise does.
 
 ### Secrets
 

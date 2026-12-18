@@ -25,12 +25,12 @@ See [Homebrew discussion #1127](https://github.com/orgs/Homebrew/discussions/112
 
 `.zshenv` is read by every shell, which is what `HOMEBREW_PREFIX` and the `nomatch` guard need.
 
-- It also exports `RCLONE_PASSWORD_COMMAND`, which reads rclone's config password from the login keychain, so a config encrypted with it opens without a prompt in any shell, an agent's included.
-- rclone runs the command only for an encrypted config, so an unencrypted one is unaffected.
-- `dotfiles:setup` stores a random password where the command reads it, and [encrypts the config](https://rclone.org/docs/#configuration-encryption) with it, before any remote exists if need be; a remote added later with [`rclone config`](https://rclone.org/drive/) is saved encrypted.
-- A config already encrypted with another password stops opening under the export, since a failing [password command](https://rclone.org/docs/#password-command) does not fall back to the prompt; [README.md](README.md#rclone-remotes) says how to recover it.
+- It exports `RCLONE_PASSWORD_COMMAND`, which reads rclone's config password from the login keychain, so a config encrypted with it opens without a prompt in any shell, an agent's included.
+  - rclone runs the command only for an encrypted config, so an unencrypted one is unaffected.
+  - `dotfiles:setup` stores a random password where the command reads it, and [encrypts the config](https://rclone.org/docs/#configuration-encryption) with it, before any remote exists if need be; a remote added later with [`rclone config`](https://rclone.org/drive/) is saved encrypted.
+  - A config already encrypted with another password stops opening under the export, since a failing [password command](https://rclone.org/docs/#password-command) does not fall back to the prompt; [README.md](README.md#rclone-remotes) says how to recover it.
+  - pitchfork daemons get the export too: launchd starts the supervisor with no shell environment, so pitchfork's `general.shell` has to be `/bin/zsh -c`, whose non-interactive zsh still reads `.zshenv`. Under the default `sh -c`, a daemon that runs rclone stalls on the password prompt and fails.
 - It also defines the `uvx` and `uv` shell functions that give uv the [release window](#release-window).
-- pitchfork daemons get the export too: launchd starts the supervisor with no shell environment, so pitchfork's `general.shell` has to be `/bin/zsh -c`, whose non-interactive zsh still reads `.zshenv`. Under the default `sh -c`, a daemon that runs rclone stalls on the password prompt and fails.
 
 ## Release window
 
@@ -123,17 +123,30 @@ A subcommand of `dotfiles-local` or `dotfiles-tasks` takes the name of the mise 
 ## Agent Skills
 
 Most skills live under `.claude/skills/`, managed by [APM](https://github.com/microsoft/apm), co-located with the instructions and rules above.
-GitHub Copilot [also reads `.claude/skills/`](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), so this single directory serves both the primary Claude setup and Copilot as a secondary client.
-`apm.yml` declares the packages and `apm.lock.yaml` pins the resolved commits and content hashes.
 
-The `target: claude` field in `apm.yml` is deliberately the **singular** `target:` key, not the plural `targets:`.
-`apm uninstall` reads only the singular field, so with `target:` set it honors the pin and touches `.claude/skills/` alone.
-A plural `targets:` reads as unset, which makes uninstall auto-detect on-disk targets (`.github/`, `.cursor/`, …) and mirror skills into a stray `.agents/skills/`.
+- GitHub Copilot [also reads `.claude/skills/`](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), so this single directory serves both the primary Claude setup and Copilot as a secondary client.
+- `apm.yml` declares the packages and `apm.lock.yaml` pins the resolved commits and content hashes.
+- The `target: claude` field in `apm.yml` is deliberately the **singular** `target:` key, not the plural `targets:`.
+  - `apm uninstall` reads only the singular field, so with `target:` set it honors the pin and touches `.claude/skills/` alone.
+  - A plural `targets:` reads as unset, which makes uninstall auto-detect on-disk targets (`.github/`, `.cursor/`, …) and mirror skills into a stray `.agents/skills/`.
+- `executables.allow` being empty in `apm.yml` keeps a package's hooks out of `.claude/settings.json`, though a `.claude-plugin/plugin.json` still deploys and loads its folder as a plugin.
+- APM has no release window, so `skills:update` gives skills the one the other package managers have here ([Release window](#release-window)).
+  - It holds back a skill whose path last changed in a pull request merged under a day ago, going by GitHub's merge time since a commit's own date is whatever its author set.
+  - It also holds one when GitHub lists no such pull request for its last commit, though the list can miss one, so that hold is for checking by hand.
+- A skill only some repositories want is installed here all the same and turned off for every project: `.config/claude/settings.json` sets it to `"off"` under [`skillOverrides`](https://code.claude.com/docs/en/skills#override-skill-visibility-from-settings), which hides it from Claude and from the `/` menu, and a repository that wants it sets it to `"on"` in its own `.claude/settings.json`.
+  - `rust-best-practices` is one, since its advice is for Rust code alone.
 
-`mise bootstrap` symlinks `~/.claude/skills` to it.
-That symlink carries user-global hooks.
-`.claude/skills/global-hooks/` holds a `.claude-plugin/plugin.json`, so Claude Code loads it in place as the [skills-directory plugin](https://code.claude.com/docs/en/plugins/create#scaffold-a-plugin-that-loads-every-session) `global-hooks@skills-dir` in every project, and its `hooks/hooks.json` stays out of the machine-local `~/.claude/settings.json`.
-An edit to it takes effect after `/reload-plugins` or a restart.
+### User-global hooks
+
+`mise bootstrap` symlinks `~/.claude/skills` to `.claude/skills/`, and that symlink carries user-global hooks.
+
+- `.claude/skills/global-hooks/` holds a `.claude-plugin/plugin.json`, so Claude Code loads it in place as the [skills-directory plugin](https://code.claude.com/docs/en/plugins/create#scaffold-a-plugin-that-loads-every-session) `global-hooks@skills-dir` in every project, and its `hooks/hooks.json` stays out of the machine-local `~/.claude/settings.json`.
+- An edit to it takes effect after `/reload-plugins` or a restart.
+- The function-hooks API is early access and may change with a Claude Code update, so they are checked in these ways:
+  - `mise run check` runs the modules' tests with `claude plugin test` and type-checks them with `claude plugin validate`.
+  - `mise run ts:types` writes the installed CLI's declarations for an editor to type-check them against.
+  - Biome lints and formats them, in CI as well, and `mise run fmt:ts` applies its fixes.
+
 The same `hooks/hooks.json` names one function-hooks module under `modules`, `hooks/index.ts`, since it takes one per plugin; that module registers the others:
 
 - `hooks/block-bash.ts` blocks a Bash call that would not do what it reads as, over any rule that would allow it, and tells Claude what to write instead; where the hook itself fails, it blocks the call naming the cause rather than letting it through unjudged.
@@ -141,54 +154,48 @@ The same `hooks/hooks.json` names one function-hooks module under `modules`, `ho
   - `hooks/block-bsd-sed-inplace.ts` and `hooks/block-bsd-stat-format.ts` block BSD's `sed -i ''` and `stat -f <format>` while the tool on `PATH` is GNU's, which reads the empty suffix or the format as a file name, so the call fails.
 - `hooks/connector-ask.ts` lays a base under the permission rules: even in [auto mode, whose classifier](https://code.claude.com/docs/en/permission-modes#how-the-classifier-evaluates-actions) would otherwise settle the call with no prompt, a connector tool asks the user unless its server declares it a read, since it acts on outside services under the user's account; deny and allow rules sit on top of that base, and a tool added later is covered without anyone listing it.
   - The Desktop app's `run_in_terminal` asks too, even where the call is flagged as a read, since it types any command into the user's terminal, outside the Bash tool's sandbox.
-    The app's other tools are left to the engine, as its browser is called too often for each prompt to be read, and the app shows its own card before raising a permission mode or deleting a session.
+  - The app's other tools are left to the engine, as its browser is called too often for each prompt to be read, and the app shows its own card before raising a permission mode or deleting a session.
 - `hooks/one-time-title.ts` starts the title of a one-time scheduled task with 🔔 and a space when the task is created or updated with `fireAt`, so it stands apart from recurring tasks in Desktop's task list and sidebar; an update that gives `fireAt` with no title is sent back for one, since the call does not carry the title the task already has.
 - `hooks/reply-language.ts` adds the reply-language context in `context/reply-language.md` to every prompt at `prompt.submit` rather than `classic.UserPromptSubmit`, since [an organization's managed plugin can continue a classic event past the user tier](https://github.com/irisTa56/dotfiles/pull/421), where a module's hook on it never runs.
 - `hooks/review-loop.ts` supports the `review-loop` skill by showing the round of the branch's unclosed record in the status line.
 - `hooks/scheduled-chrome.ts` denies Claude in Chrome's tools in a run a scheduled task started, in its main conversation and in its subagents, until a person replies in that session; the built-in browser stays available.
 - `hooks/subagent-model.ts` runs the built-in Explore on Sonnet where the spawn names no model, which `CLAUDE_CODE_SUBAGENT_MODEL` does not reach, and asks the user before a subagent is passed a model above Sonnet, leading that call's description with "Runs on <model>" since the desktop app's prompt shows the description and not the ask's reason.
-  It also passes a session the desktop app's `start_session` starts with no model the session's own, since the app otherwise starts it on `CLAUDE_CODE_SUBAGENT_MODEL`; a fork, a proposal started by its id, an offer and a cloud start take no model, and a saved environment named as `preset` brings its own, so those pass unchanged.
+  - It also passes a session the desktop app's `start_session` starts with no model the session's own, since the app otherwise starts it on `CLAUDE_CODE_SUBAGENT_MODEL`; a fork, a proposal started by its id, an offer and a cloud start take no model, and a saved environment named as `preset` brings its own, so those pass unchanged.
 
-Beside the module, `hooks/hooks.json` registers `dotfiles-local ask-email-in-request` as a PreToolUse command hook, which asks before a curl or wget call that carries the user's email address and heads the call's description, which the prompt shows, with that cause.
-A module's hook can rewrite the description only in `tool.call`, apart from the ask in `tool.check`, and [auto mode refuses a call whose input a hook changed after it reviewed the call](https://github.com/irisTa56/dotfiles/pull/473), where a command hook's rewrite and ask arrive together.
+Beside the module, `hooks/hooks.json` registers two command hooks, each where a module's hook would not do:
 
-It also registers `dotfiles-local reply-language-stop` as a Stop command hook: [a managed plugin can continue `classic.Stop` past the user tier too](https://github.com/irisTa56/dotfiles/pull/424), and a command hook in `hooks.json` still runs where the module's hook on that event does not.
-It sends a final reply of the main conversation whose prose outside code and quotations runs past a couple of English sentences back once to be rewritten in Japanese, since final replies have switched to English after a turn filled with English tool output; a reply in the middle of a turn is left to drift.
-A reply is let through as Japanese where that prose has a 。 or 、 after a character that is neither ASCII nor a space, as Japanese punctuation is, or a hiragana letter for every 20 Latin ones, so an English reply naming a 。 after a space, or a particle, as its subject is sent back.
-It keeps what one stop leaves for the next in a file per session under the system temporary directory.
+- `dotfiles-local ask-email-in-request`, a PreToolUse hook, asks before a curl or wget call that carries the user's email address and heads the call's description, which the prompt shows, with that cause.
+  - A module's hook can rewrite the description only in `tool.call`, apart from the ask in `tool.check`, and [auto mode refuses a call whose input a hook changed after it reviewed the call](https://github.com/irisTa56/dotfiles/pull/473), where a command hook's rewrite and ask arrive together.
+- `dotfiles-local reply-language-stop`, a Stop hook, sends a final reply of the main conversation whose prose outside code and quotations runs past a couple of English sentences back once to be rewritten in Japanese, since final replies have switched to English after a turn filled with English tool output; a reply in the middle of a turn is left to drift.
+  - [A managed plugin can continue `classic.Stop` past the user tier too](https://github.com/irisTa56/dotfiles/pull/424), and a command hook in `hooks.json` still runs where the module's hook on that event does not.
+  - A reply is let through as Japanese where that prose has a 。 or 、 after a character that is neither ASCII nor a space, as Japanese punctuation is, or a hiragana letter for every 20 Latin ones, so an English reply naming a 。 after a space, or a particle, as its subject is sent back.
+  - It keeps what one stop leaves for the next in a file per session under the system temporary directory.
+
+### Subagent models and compaction
 
 The Delegation rule in `.claude/CLAUDE.md` has an agent pass a subagent no model unless it wants Haiku or one the user or a skill names, so the cap on the rest is `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` from `.config/claude/settings.json` together with that Explore hook; without the variable, those subagents run on the session's model.
-Plan, a fork, and an agent whose definition names its own model are outside that cap: Plan and a fork run on the session's model, and a definition's model outranks the variable.
-A session `start_session` starts is outside it too, unless the call or the saved environment it names brings a cheaper model: the same rule has an agent pass a session its own model where the tool takes one, and that hook fills it in where the agent passed none.
+
+- Plan, a fork, and an agent whose definition names its own model are outside that cap: Plan and a fork run on the session's model, and a definition's model outranks the variable.
+- A session `start_session` starts is outside it too, unless the call or the saved environment it names brings a cheaper model: the same rule has an agent pass a session its own model where the tool takes one, and that hook fills it in where the agent passed none.
 
 `idleCompaction` is off in `.config/claude/settings.json`, since a compaction Claude Code starts on its own carries no instructions, and a good summary depends on saying what comes next.
-
-The function-hooks API is early access and may change with a Claude Code update, so `mise run check` runs the modules' tests with `claude plugin test` and type-checks them with `claude plugin validate`; `mise run ts:types` writes the installed CLI's declarations for an editor to type-check them against; Biome lints and formats them, in CI as well, and `mise run fmt:ts` applies its fixes.
-
-APM has no release window, so `skills:update` gives skills the one the other package managers have here ([Release window](#release-window)).
-It holds back a skill whose path last changed in a pull request merged under a day ago, going by GitHub's merge time since a commit's own date is whatever its author set.
-It also holds one when GitHub lists no such pull request for its last commit, though the list can miss one, so that hold is for checking by hand.
-`executables.allow` being empty in `apm.yml` keeps a package's hooks out of `.claude/settings.json`, though a `.claude-plugin/plugin.json` still deploys and loads its folder as a plugin.
-
-A skill only some repositories want is installed here all the same and turned off for every project: `.config/claude/settings.json` sets it to `"off"` under [`skillOverrides`](https://code.claude.com/docs/en/skills#override-skill-visibility-from-settings), which hides it from Claude and from the `/` menu, and a repository that wants it sets it to `"on"` in its own `.claude/settings.json`.
-`rust-best-practices` is one, since its advice is for Rust code alone.
 
 ### Gist-sourced skills
 
 Some skills are published as a single-file GitHub gist holding a `SKILL.md`.
 APM installs one from the gist's git URL like any other package, and pins it in `apm.lock.yaml`.
-It deploys under a directory named after the gist hash unless the dependency carries an `alias`, so each is declared in `apm.yml` in the object form:
+It deploys under a directory named after the gist hash unless the dependency carries an `alias`, so each is declared in `apm.yml` in the object form, and then `apm install` installs it:
 
 ```yaml
 - git: https://gist.github.com/<owner>/<gist_id>.git
   alias: <name>
 ```
 
-Then run `apm install`.
+`skills:push`, which sends an edit back to the gist ([README.md](README.md#agent-skills)), does the following:
 
-`skills:push`, which sends an edit back to the gist ([README.md](README.md#agent-skills)), commits the edit on top of the pinned revision in a temporary clone of the gist and pushes it with git, using `gh`'s credential for that push alone.
-A gist that has moved past the pin rejects the push as non-fast-forward, which keeps the edit from dropping that revision.
-It then runs `apm update` on that skill, which moves the pin to the pushed commit, and fails if the pin lands anywhere else; until that `apm.lock.yaml` change reaches `main`, an `apm install` from `main` restores the old copy, and a push from it is refused.
+- It commits the edit on top of the pinned revision in a temporary clone of the gist and pushes it with git, using `gh`'s credential for that push alone.
+  - A gist that has moved past the pin rejects the push as non-fast-forward, which keeps the edit from dropping that revision.
+- It then runs `apm update` on that skill, which moves the pin to the pushed commit, and fails if the pin lands anywhere else; until that `apm.lock.yaml` change reaches `main`, an `apm install` from `main` restores the old copy, and a push from it is refused.
 
 ### Repo-tracked skills
 
@@ -204,18 +211,28 @@ Re-including the directory is enough — the exclusion above uses a single `*`, 
 
 ## MCP Servers and Claude Code Settings
 
-The only stdio MCP server in use is `basic-memory`.
-Claude Desktop's DXT extensions and remote connectors are managed in-app, not from this directory.
+- The only stdio MCP server in use is `basic-memory`.
+- Claude Desktop's DXT extensions and remote connectors are managed in-app, not from this directory.
 
 `.config/claude/settings.json` keeps tools that sessions seldom or never called out of every request, since each tool definition is re-read from the prompt cache on every API request.
-Its `permissions.deny` names them bare or by an `mcp__<server>__*` glob, which [removes the tool from Claude's context](https://code.claude.com/docs/en/permissions) rather than only refusing the call.
-A server the desktop app provides itself is the exception: a rule for its tools only refuses the calls, and what the server adds to the prompt stays.
-`mise bootstrap` [replaces an array outright](https://mise.jdx.dev/dotfiles/edits.html) when it merges this file, so this list is the whole of `permissions.deny` in `~/.claude/settings.json`, and a deny rule added there by hand is gone after the next bootstrap unless it is added here.
-Computer use is one such server, denied so that its calls are refused: a web UI is checked through the built-in browser, and a native app is left for the user to look at, which also rules out a GUI action Claude did not mean to take.
-Whether the app offers computer use at all is an in-app capability, which this repository does not set.
-The same list also denies `Read` on credentials that are hard to replace, so that their values never enter the model's context, from which they could be sent to the API or echoed into a transcript.
-These are SSH private keys, the static access keys in `~/.aws/credentials`, the refresh token `aws login` caches, which an administrator can let last [up to 90 days](https://aws.amazon.com/blogs/security/extend-aws-sign-in-duration-up-to-90-days-for-aws-cli-sdk-and-mcp/), and `~/.netrc`.
-An allow rule cannot carve an exception out of a deny rule, so denying all of `~/.ssh` would also hide `~/.ssh/config`; the rules match the key file names `id_*` and `*.pem` instead, which also hides the `.pub` public keys named alongside them, and a key named otherwise is not covered.
-`~/.aws/config`, which holds profiles and regions rather than secrets, stays readable, and so do the AWS CLI's cached role credentials, which expire within the role's session limit.
-Claude Code applies a `Read` rule to its file tools, and on a best-effort basis to the file commands it recognizes in a Bash command; a script that opens the file itself still reads it, which only [sandboxing](https://code.claude.com/docs/en/sandboxing) would stop.
-The same file's `enabledPlugins` turns off `cowork-plugin-management`, a plugin synced from the claude.ai account, by the [`<name>@synced` switch](https://code.claude.com/docs/en/settings-reference#syncclaudeaiplugins); the same plugin can also load as `<name>@inline`, so that entry is off too.
+
+- Its `permissions.deny` names them bare or by an `mcp__<server>__*` glob, which [removes the tool from Claude's context](https://code.claude.com/docs/en/permissions) rather than only refusing the call.
+  - A server the desktop app provides itself is the exception: a rule for its tools only refuses the calls, and what the server adds to the prompt stays.
+  - Computer use is one such server, denied so that its calls are refused: a web UI is checked through the built-in browser, and a native app is left for the user to look at, which also rules out a GUI action Claude did not mean to take.
+  - Whether the app offers computer use at all is an in-app capability, which this repository does not set.
+- `mise bootstrap` [replaces an array outright](https://mise.jdx.dev/dotfiles/edits.html) when it merges this file, so this list is the whole of `permissions.deny` in `~/.claude/settings.json`, and a deny rule added there by hand is gone after the next bootstrap unless it is added here.
+- The same file's `enabledPlugins` turns off `cowork-plugin-management`, a plugin synced from the claude.ai account, by the [`<name>@synced` switch](https://code.claude.com/docs/en/settings-reference#syncclaudeaiplugins); the same plugin can also load as `<name>@inline`, so that entry is off too.
+
+The same deny list also denies `Read` on credentials that are hard to replace, so that their values never enter the model's context, from which they could be sent to the API or echoed into a transcript.
+These are the credentials it covers:
+
+- SSH private keys;
+- the static access keys in `~/.aws/credentials`;
+- the refresh token `aws login` caches, which an administrator can let last [up to 90 days](https://aws.amazon.com/blogs/security/extend-aws-sign-in-duration-up-to-90-days-for-aws-cli-sdk-and-mcp/);
+- `~/.netrc`.
+
+Where the rules stop:
+
+- An allow rule cannot carve an exception out of a deny rule, so denying all of `~/.ssh` would also hide `~/.ssh/config`; the rules match the key file names `id_*` and `*.pem` instead, which also hides the `.pub` public keys named alongside them, and a key named otherwise is not covered.
+- `~/.aws/config`, which holds profiles and regions rather than secrets, stays readable, and so do the AWS CLI's cached role credentials, which expire within the role's session limit.
+- Claude Code applies a `Read` rule to its file tools, and on a best-effort basis to the file commands it recognizes in a Bash command; a script that opens the file itself still reads it, which only [sandboxing](https://code.claude.com/docs/en/sandboxing) would stop.
