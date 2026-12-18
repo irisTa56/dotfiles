@@ -306,6 +306,9 @@ A server the desktop app provides itself is the exception: a rule for its tools 
 `mise bootstrap` [replaces an array outright](https://mise.jdx.dev/dotfiles/edits.html) when it merges this file, so this list is the whole of `permissions.deny` in `~/.claude/settings.json`, and a deny rule added there by hand is gone after the next bootstrap unless it is added here.
 Computer use is one such server, denied so that its calls are refused: a web UI is checked through the built-in browser, and a native app is left for the user to look at, which also rules out a GUI action Claude did not mean to take.
 Whether the app offers computer use at all is an in-app capability, which this repository does not set.
+The same list also denies `Read` on credentials that are hard to replace — SSH private keys, AWS access keys, and `~/.netrc` — so that their values never enter the model's context, from which they could be sent to the API or echoed into a transcript.
+An allow rule cannot carve an exception out of a deny rule, so denying all of `~/.ssh` would also hide `~/.ssh/config`; the rules match the key file names `id_*` and `*.pem` instead, and a key named otherwise is not covered.
+Claude Code applies a `Read` rule to its file tools, and on a best-effort basis to the file commands it recognizes in a Bash command; a script that opens the file itself still reads it, which only [sandboxing](https://code.claude.com/docs/en/sandboxing) would stop.
 Its `enabledPlugins` turns off `cowork-plugin-management`, a plugin synced from the claude.ai account, by the [`<name>@synced` switch](https://code.claude.com/docs/en/settings-reference#syncclaudeaiplugins); the same plugin can also load as `<name>@inline`, so that entry is off too.
 
 `mise bootstrap` registers `basic-memory` in Claude Code's user scope when it is not there yet:
