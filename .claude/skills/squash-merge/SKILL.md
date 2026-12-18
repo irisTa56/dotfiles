@@ -1,6 +1,6 @@
 ---
 name: squash-merge
-description: Squash-merge a pull request with a commit message drawn from the pull request's title and body for whoever reads the base branch's history rather than for the reviewer, keeping the trailers its commits carry, such as Co-Authored-By and Entire-Checkpoint, so the commit messages written along the way, which later commits can falsify, stay off the base branch. Once merged, it brings the local base up to date.
+description: Squash-merge a pull request with a commit message drawn from the pull request's title and body for whoever reads the base branch's history rather than for the reviewer, keeping the trailers its commits carry, such as Co-Authored-By and Entire-Checkpoint, so the commit messages written along the way, which later commits can falsify, stay off the base branch. Once merged, it brings the local base up to date and deletes the pull request's local branch where that still points at the merged head.
 argument-hint: "[pull request number] — omit for the current branch's"
 allowed-tools: Bash(~/.local/bin/dotfiles-local git-sync-base *)
 disable-model-invocation: true
@@ -12,7 +12,7 @@ The pull request is the argument where one is given, and otherwise the current b
 Read what the merge needs:
 
 ```shell
-gh pr view <N> --json number,title,body,baseRefName,headRefOid,isDraft
+gh pr view <N> --json number,title,body,baseRefName,headRefName,headRefOid,isDraft
 git fetch origin pull/<N>/head <base>
 ```
 
@@ -55,5 +55,8 @@ Where the merge fails for another reason, report what `gh` says rather than work
 Once the merge succeeds, run `~/.local/bin/dotfiles-local git-sync-base <base>`, and report what the base moved to and which branch this checkout is on, since continuing work wants a fresh branch off the base.
 Where it rebased commits that only the local base had, report their hashes before and after as it prints them, since whoever made those commits may have cited the old ones.
 Where that fails, report what git says and that the merge itself went through, rather than working around it.
+
+Then, where the local branch `<headRefName>` still points at `<headRefOid>` and no worktree has it checked out, as `git worktree list --porcelain` shows, delete it with `git branch -D <headRefName>` without asking, and report the SHA it pointed at: the merge took that very commit, so deleting the branch loses nothing.
+Where it points elsewhere or a worktree holds it, as this checkout does where `git-sync-base` left it on the pull request's branch, leave it and say why.
 
 Where another session started this one and the merge finishes the task it gave, send that session one `SendMessage` saying so, with the pull request's number, since the app does not relay a turn the user drives to it.
