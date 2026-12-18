@@ -50,7 +50,7 @@ The hooks that `mise install` registers in this repository run the rest on their
 
 - A commit runs the checks of `hk.pkl`'s `pre-commit` hook, among them the shared tasks that scan the staged change for secrets and broken links.
 - A push runs `secrets:push-scan` on the commits it would send.
-- A merge or a rebase of `main` that changes what the `dotfiles-local` build reads, and a switch that moves `HEAD` onto `main`, run `local:install`.
+- A merge or a rebase of `main` that changes what the `dotfiles-local` build reads, and a switch that moves `HEAD` onto `main`, run `local:install` from the post-merge, post-rewrite and post-checkout hooks.
   - A `git rebase` of `main` with nothing to replay runs none of those hooks, which is why the table above lists `local:install`.
 
 ## What the Commands Change
@@ -62,7 +62,7 @@ Several of its steps write over what is there, so a hand edit to the files they 
 
 - `[dotfiles]` symlinks the global mise config and the [agent instructions](DEVELOPMENT.md#agent-instructions) into place, and writes `~/.local/bin/notify_desktop` out from its `content`, over whatever is there.
   - It copies `.config/git/ignore` to `~/.config/git/ignore`, over whatever is there.
-  - It merges `.config/claude/settings.json` into `~/.claude/settings.json` key by key, but replaces an array outright, so a `permissions.deny` rule added to the machine-local file by hand is gone after the run ([details](DEVELOPMENT.md#mcp-servers-and-claude-code-settings)).
+  - It merges `.config/claude/settings.json` into `~/.claude/settings.json` key by key, but [replaces an array outright](https://mise.jdx.dev/dotfiles/edits.html), so the tracked file's `permissions.deny` is the whole of the machine-local one, and a deny rule added there by hand is gone after the run unless it is added to the tracked file ([what the list holds](DEVELOPMENT.md#mcp-servers-and-claude-code-settings)).
   - It sets cargo's [release window](DEVELOPMENT.md#release-window) in `~/.cargo/config.toml` from `.config/cargo/config.toml`, leaving the file's other keys as they are.
   - It links `.config/vscode/markdown-preview-style/` into `~/.vscode/extensions/` as a local extension that adds its stylesheet to VS Code's built-in Markdown preview in every folder.
   - It refuses to replace a file or directory already at a link's path, and changes nothing until that one is moved aside.
@@ -78,7 +78,7 @@ Several of its steps write over what is there, so a hand edit to the files they 
     - Sets npm's release window in `~/.npmrc`.
     - Updates Hex and sets its release window in `~/.hex/hex.config`.
     - Encrypts rclone's config with a password it keeps in the login keychain.
-  - `apm install` restores every skill to its pinned copy in `apm.lock.yaml`, over a gist-sourced skill's edit not yet pushed with [`skills:push`](#agent-skills).
+  - `apm install` restores every skill to its pinned copy in `apm.lock.yaml`, [a gist-sourced skill's unpushed edit included](#agent-skills).
   - It registers the `basic-memory` MCP server in Claude Code's user scope with `claude mcp add-json -s user basic-memory '{"command":"uvx","args":["basic-memory","mcp"]}'` when it is not there yet; another client is wired by hand.
 
 ### Agent skills
@@ -88,8 +88,7 @@ Several of its steps write over what is there, so a hand edit to the files they 
 - `skills:update` holds back a skill whose upstream change merged under a day ago ([why](DEVELOPMENT.md#agent-skills)).
   - `apm update <package>` followed by `apm install` takes a held skill anyway.
 - The gist is the only durable copy of a gist-sourced skill's content, and `apm install`, which `mise bootstrap` runs, restores the pinned copy over a local edit, so push the edit back to the gist with `skills:push` first.
-  - A gist that has moved past the pin refuses the push.
-  - Until the pin change `skills:push` makes reaches `main`, an `apm install` from `main` restores the old copy ([details](DEVELOPMENT.md#gist-sourced-skills)).
+  - Until the pin change `skills:push` makes reaches `main`, an `apm install` from `main` restores the old copy, and a push from it is refused ([how it pushes](DEVELOPMENT.md#gist-sourced-skills)).
 - `apm audit` checks the deployed files against the lockfile, plus integrity and hidden characters, and changes nothing.
 
 ### Taking a release under a day old
@@ -115,7 +114,7 @@ A few more steps stay by hand, since each needs a secret, a sign-in or a path on
 
 A remote added with [`rclone config`](https://rclone.org/drive/) is saved encrypted with the password `dotfiles:setup` keeps in the login keychain, and opens without a prompt in any shell ([how](DEVELOPMENT.md#zshenv)).
 
-- A config already encrypted with another password stops opening, and `dotfiles:setup` stops on it.
+- A config already encrypted with another password stops opening, since a failing [password command](https://rclone.org/docs/#password-command) does not fall back to the prompt, and `dotfiles:setup` stops on it.
   - Decrypt it first with `env -u RCLONE_PASSWORD_COMMAND rclone config encryption remove`, which asks for that password; for a config copied from another Mac, the password command prints it there.
   - Without the password, as when the keychain item is gone, move the config aside and add the remotes again.
 

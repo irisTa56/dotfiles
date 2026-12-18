@@ -28,7 +28,7 @@ See [Homebrew discussion #1127](https://github.com/orgs/Homebrew/discussions/112
 - It exports `RCLONE_PASSWORD_COMMAND`, which reads rclone's config password from the login keychain, so a config encrypted with it opens without a prompt in any shell, an agent's included.
   - rclone runs the command only for an encrypted config, so an unencrypted one is unaffected.
   - `dotfiles:setup` stores a random password where the command reads it, and [encrypts the config](https://rclone.org/docs/#configuration-encryption) with it, before any remote exists if need be; a remote added later with [`rclone config`](https://rclone.org/drive/) is saved encrypted.
-  - A config already encrypted with another password stops opening under the export, since a failing [password command](https://rclone.org/docs/#password-command) does not fall back to the prompt; [README.md](README.md#rclone-remotes) says how to recover it.
+  - What happens to a config encrypted with another password, and how to recover it, is in [README.md](README.md#rclone-remotes).
   - pitchfork daemons get the export only under a `general.shell` setting that the fragment's comment names.
 - It also defines the `uvx` and `uv` shell functions that give uv the [release window](#release-window).
 
@@ -89,8 +89,7 @@ So do Claude Code's PreToolUse hooks: each goes in the `global-hooks` module as 
 A command for this machine alone that is written in Rust is a subcommand of `dotfiles-local`, the binary of the `rust/crates/local` package, so that it is compiled with warnings as errors and tested in CI, a dependency it takes is pinned in `rust/Cargo.lock`, and every such command shares one name on `PATH`.
 
 - `local:install` installs the binary into `~/.local/bin` from a checkout on `main`, and fails on any other branch, since every caller runs the installed copy.
-  - `mise bootstrap` runs it, and so do the post-merge, post-rewrite and post-checkout hooks that `mise install` registers: after a merge or a rebase of `main` that changes what the build reads, and after a switch that moves `HEAD` onto `main`.
-  - A `git rebase` of `main` with nothing to replay runs none of those hooks, so `mise run local:install` follows it by hand ([README.md](README.md#run-by-git-hooks)).
+  - `mise bootstrap` runs it, and so do git hooks, whose events and gap [README.md](README.md#run-by-git-hooks) lists.
   - A feature branch tries its change in its own worktree with `cargo run --manifest-path rust/Cargo.toml -p dotfiles-local -- <command>`; the installed binary runs main's code until the branch merges.
 - Each command is a module, `src/<name>.rs`, with a `Request` that clap reads the command's arguments into, and a variant of `src/main.rs`'s `Command` holding it.
   - The request's doc comments are the command's help, and clap lists the command under that variant's name, so the help and the list of commands both come from the definition.
@@ -186,7 +185,7 @@ It deploys under a directory named after the gist hash unless the dependency car
 
 - It commits the edit on top of the pinned revision in a temporary clone of the gist and pushes it with git, using `gh`'s credential for that push alone.
   - A gist that has moved past the pin rejects the push as non-fast-forward, which keeps the edit from dropping that revision.
-- It then runs `apm update` on that skill, which moves the pin to the pushed commit, and fails if the pin lands anywhere else; until that `apm.lock.yaml` change reaches `main`, an `apm install` from `main` restores the old copy, and a push from it is refused.
+- It then runs `apm update` on that skill, which moves the pin to the pushed commit, and fails if the pin lands anywhere else.
 
 ### Repo-tracked skills
 
@@ -211,7 +210,6 @@ Re-including the directory is enough — the exclusion above uses a single `*`, 
   - A server the desktop app provides itself is the exception: a rule for its tools only refuses the calls, and what the server adds to the prompt stays.
   - Computer use is one such server, denied so that its calls are refused: a web UI is checked through the built-in browser, and a native app is left for the user to look at, which also rules out a GUI action Claude did not mean to take.
   - Whether the app offers computer use at all is an in-app capability, which this repository does not set.
-- `mise bootstrap` [replaces an array outright](https://mise.jdx.dev/dotfiles/edits.html) when it merges this file, so this list is the whole of `permissions.deny` in `~/.claude/settings.json`, and a deny rule added there by hand is gone after the next bootstrap unless it is added here.
 - The same file's `enabledPlugins` turns off `cowork-plugin-management`, a plugin synced from the claude.ai account, by the [`<name>@synced` switch](https://code.claude.com/docs/en/settings-reference#syncclaudeaiplugins); the same plugin can also load as `<name>@inline`, so that entry is off too.
 
 The same deny list also denies `Read` on credentials that are hard to replace, so that their values never enter the model's context, from which they could be sent to the API or echoed into a transcript.
