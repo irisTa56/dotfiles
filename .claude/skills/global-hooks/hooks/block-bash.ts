@@ -1,4 +1,5 @@
 import type { EngineInterface, Register } from "claude-code";
+import { blockBsdDate } from "./block-bsd-date";
 import { blockBsdSedInplace } from "./block-bsd-sed-inplace";
 import { blockBsdStatFormat } from "./block-bsd-stat-format";
 import { blockPipedGitPush } from "./block-piped-git-push";
@@ -17,6 +18,7 @@ export type Block = {
 };
 
 const BLOCKS: readonly Block[] = [
+  blockBsdDate,
   blockBsdSedInplace,
   blockBsdStatFormat,
   blockPipedGitPush,
