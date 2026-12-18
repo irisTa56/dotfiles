@@ -47,7 +47,7 @@ Each command below changes something outside the working tree, or the files that
 
 ### Run by git hooks
 
-`mise install` runs the `postinstall` hook in `mise.toml`, which registers git hooks that every worktree of this repository shares.
+`mise bootstrap` and `mise install` run the `postinstall` hook in `mise.toml`, which registers git hooks that every worktree of this repository shares.
 Those hooks run the rest on their own:
 
 - A commit runs the checks of `hk.pkl`'s `pre-commit` hook, among them the shared tasks that scan the staged change for secrets and broken links.
@@ -65,6 +65,7 @@ Several of its steps write over what is there, so a hand edit to the files they 
 
 - `[dotfiles]` symlinks the global mise config and the [agent instructions](DEVELOPMENT.md#agent-instructions) into place, and writes `~/.local/bin/notify_desktop` out from its `content`, over whatever is there.
   - It copies `.config/git/ignore` to `~/.config/git/ignore`, over whatever is there.
+  - It writes uv's global Python pin, `~/.config/uv/.python-version`, from its `content`, over whatever is there.
   - It merges `.config/claude/settings.json` into `~/.claude/settings.json` key by key, but [replaces an array outright](https://mise.jdx.dev/dotfiles/edits.html), so the tracked file's `permissions.deny` is the whole of the machine-local one, and a deny rule added there by hand is gone after the run unless it is added to the tracked file ([what the list holds](DEVELOPMENT.md#mcp-servers-and-claude-code-settings)).
   - It sets cargo's [release window](DEVELOPMENT.md#release-window) in `~/.cargo/config.toml` from `.config/cargo/config.toml`, leaving the file's other keys as they are.
   - It links `.config/vscode/markdown-preview-style/` into `~/.vscode/extensions/` as a local extension that adds its stylesheet to VS Code's built-in Markdown preview in every folder.
@@ -73,10 +74,11 @@ Several of its steps write over what is there, so a hand edit to the files they 
 - It installs the tools that the global config and the root `mise.toml` pin.
   - The global config, `.config/mise/config.toml`, holds the tools and settings that reach every repository.
   - The root `mise.toml` pins the tools this repository's own tasks use.
+  - This step runs the `postinstall` hook in `mise.toml` on every run, installing anything or not, which registers the [git hooks](#run-by-git-hooks) every worktree of this repository shares.
 - The `bootstrap` task runs last, on every run, and its steps run in this order:
   - `local:install` installs `dotfiles-local` into `~/.local/bin` from `main`, and fails on any other branch, stopping the steps after it.
   - `dotfiles:setup` runs that binary, which does the following:
-    - Drops `~/.dircolors`, overwritten with canonical content.
+    - Drops `~/.dircolors`, overwritten with the LS_COLORS repository's file as its `master` branch has it, downloaded on every run.
     - Makes `~/.zshenv`, `~/.zprofile` and `~/.zshrc` source this repository's [shell fragments](DEVELOPMENT.md#shell-startup-zshenv-zprofile-and-zshrc).
     - Sets npm's release window in `~/.npmrc`.
     - Updates Hex and sets its release window in `~/.hex/hex.config`.
