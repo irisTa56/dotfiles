@@ -39,6 +39,7 @@ Each command below changes something outside the working tree, or the files that
 | After editing a gist-sourced skill | `mise run skills:push <name>` | The gist (an external write), then the pin in `apm.lock.yaml` |
 | To add or remove a skill | `apm install <package>`, `mise run skills:remove <package>...` | `apm.yml`, `apm.lock.yaml` and `.claude/skills/` |
 | After a `git rebase` of `main` with nothing to replay | `mise run local:install` | `~/.local/bin/dotfiles-local` |
+| After a pull request merges, in any repository | `git-sync-base`, `git-sweep-branches`, which the `sync-base`, `squash-merge` and `sweep-branches` skills run | The base branch, brought up to date with origin; the local branches whose work reached the default branch, deleted |
 | To store an API key | `fnox-add-secret <NAME>` | The login keychain, `fnox.local.toml` and `CLAUDE.local.md` ([Secrets](#secrets)) |
 
 - `brew bundle` comes before `mise bootstrap` because the latter installs nothing the `Brewfile` lists, gh included.
