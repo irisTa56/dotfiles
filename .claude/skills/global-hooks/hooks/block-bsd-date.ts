@@ -1,14 +1,16 @@
 import type { Block } from "./block-bash";
 
 // A bare `date` given -v, -j, or -r and a number, options before them included,
-// at the start of the command or after a separator or a space, a space being one
-// of the ASCII ones the shell splits words on. The number after -r must end the
-// word, so a file name that starts with digits, such as 2026-12-18.md, passes. A
-// path such as /bin/date names its own date, and a quote or `|` right before the
-// word marks an argument to another command. The same text after a space inside
-// a quoted argument, such as a commit message, is still caught.
+// at the start of the command or after a separator, a space, or the opening of
+// $(...) or `...`, a space being one of the ASCII ones the shell splits words on.
+// The number after -r must end the word, which a space, a separator, a
+// redirection or a quote does, so a file name that starts with digits, such as
+// 2026-12-18.md, passes. A path such as /bin/date names its own date, and a
+// quote or `|` right before the word marks an argument to another command. The
+// same text after a space inside a quoted argument, such as a commit message, is
+// still caught.
 const BSD_FORM =
-  /(?:^|[\t\n\v\f\r ;&(])date +(?:-[a-zA-Z]+ +)*-(?:[vj]|r *[0-9]+(?![^\t\n\v\f\r ;&|)]))/;
+  /(?:^|[\t\n\v\f\r ;&(`])date +(?:-[a-zA-Z]+ +)*-(?:[vj]|r *[0-9]+(?![^\t\n\v\f\r ;&|()<>`'"]))/;
 
 // What Claude is told when the call is blocked.
 const BLOCKED = `\
