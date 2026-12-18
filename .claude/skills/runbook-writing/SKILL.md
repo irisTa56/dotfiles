@@ -26,7 +26,7 @@ Write its prose by [document-writing.md](../../rules/document-writing.md), and w
 - Where the procedure runs an experiment, settle its design with the `measurement-design` skill before writing the page. The page carries every part of that design the executor acts on or records, such as what is varied and why, how each outcome reads, the threshold a difference must clear, and what invalidates the comparison.
   - Send incidental explanation — how a machine step is implemented, a tool's behaviour, a defence of the method — to a code comment or the plan.
 - Where the person checks something by hand, on a device or in an app, open with the question the check answers and what each outcome would change.
-  - Keep only the steps whose result can change that answer, dropping one a log or record already answers and one whose effect you have not read from the program or seen in a run.
+  - Keep only the steps whose result can change that answer: drop one a log or record already answers, and ground each other step in the app's source or documentation, or in a run you have seen, dropping one you cannot ground.
 
 ## Structure the page
 
