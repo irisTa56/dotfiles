@@ -56,7 +56,12 @@ Once the merge succeeds, run `~/.local/bin/dotfiles-local git-sync-base <base>`,
 Where it rebased commits that only the local base had, report their hashes before and after as it prints them, since whoever made those commits may have cited the old ones.
 Where that fails, report what git says and that the merge itself went through, rather than working around it.
 
-Then, where the local branch `<headRefName>` still points at `<headRefOid>` and no worktree has it checked out, as `git worktree list --porcelain` shows, delete it with `git branch -D <headRefName>` without asking, and report the SHA it pointed at: the merge took that very commit, so deleting the branch loses nothing.
-Where it points elsewhere or a worktree holds it, as this checkout does where `git-sync-base` left it on the pull request's branch, leave it and say why.
+Then delete the pull request's local branch with `git branch -D <headRefName>` without asking where all of these hold, and report the SHA it pointed at: the merge took that very commit, so deleting the branch loses nothing.
+
+- `git rev-parse --verify --quiet refs/heads/<headRefName>` prints `<headRefOid>`;
+- no worktree has it checked out, as `git worktree list --porcelain` shows;
+- `gh poi lock` does not hold it: `git config --type=bool branch.<headRefName>.gh-poi-locked` does not print `true`.
+
+Where no such branch exists, there is nothing to delete; where one of the others fails, leave the branch and say which, as where `git-sync-base` left this checkout on the pull request's branch.
 
 Where another session started this one and the merge finishes the task it gave, send that session one `SendMessage` saying so, with the pull request's number, since the app does not relay a turn the user drives to it.
