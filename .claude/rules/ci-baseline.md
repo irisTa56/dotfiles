@@ -49,6 +49,6 @@ Secrets are scanned in three layers, each covering what the one before it cannot
 
 - Every Dependabot entry for an ecosystem with a lockfile sets `allow: - dependency-type: "all"`, since a version update otherwise [moves only what the manifest names](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#allow--).
   - Which ecosystems Dependabot reaches a lockfile-only dependency in differs and changes, so the line goes on every such entry rather than on the ones known to reach them.
-- A group that takes every dependency of an ecosystem with a lockfile sets `update-types: ["minor", "patch"]`, so each major arrives in a pull request of its own and one that cannot land yet holds back only itself.
-  - For Cargo, Dependabot counts a 0.x crate's `y` bump as a major; for uv it counts it as a minor, which stays in the group.
-  - A `github-actions` group leaves majors in: auto-merge runs on `GITHUB_TOKEN`, which cannot merge a second pull request that touches a workflow file another has just changed.
+- A group that takes every dependency of an ecosystem with a lockfile sets `update-types: ["minor", "patch"]`, so each major [arrives in a pull request of its own](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#groups--) and one that cannot land yet holds back only itself.
+  - For Cargo, Dependabot [counts a 0.x crate's `y` bump as a major](https://github.com/dependabot/dependabot-core/blob/main/cargo/lib/dependabot/cargo/version.rb); for uv it [counts it as a minor](https://github.com/dependabot/dependabot-core/blob/main/updater/lib/dependabot/updater/semver_grouping_rules.rb), which stays in the group.
+  - A `github-actions` group leaves majors in: auto-merge runs on `GITHUB_TOKEN`, which [cannot merge a second pull request](https://github.com/irisTa56/dotfiles/pull/301) that touches a workflow file another has just changed.
