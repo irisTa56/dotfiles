@@ -30,7 +30,12 @@ updates:
       prefix: "fix(deps)"
     allow:
       - dependency-type: "all"
+    # Each major, which for a 0.x crate includes a new minor, comes in a pull request of
+    # its own, so one that cannot land yet holds back only itself.
     groups:
       cargo:
         patterns:
           - "*"
+        update-types:
+          - "minor"
+          - "patch"
