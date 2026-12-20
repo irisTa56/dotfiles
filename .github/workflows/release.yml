@@ -21,9 +21,13 @@ name: Release
 on:
   push:
     branches: [main]
+  # A push made with GITHUB_TOKEN starts no workflow, so when Dependabot's pull requests
+  # auto-merge, release-please does not run. This run picks up what they merged.
+  schedule:
+    - cron: "0 6 * * 2"
   # Builds and publishes a release still in draft, one whose build failed: release-please
-  # tags a release once, so a rerun of the push run builds nothing. A published release
-  # is immutable, so publish refuses one.
+  # tags a release once, so rerunning the run that tagged it builds nothing. A published
+  # release is immutable, so publish refuses one.
   workflow_dispatch:
     inputs:
       tag:
@@ -35,7 +39,7 @@ permissions:
 
 jobs:
   release-please:
-    if: github.event_name == 'push'
+    if: github.event_name != 'workflow_dispatch'
     runs-on: ubuntu-latest
     permissions:
       contents: write
