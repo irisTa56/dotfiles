@@ -15,31 +15,24 @@ Leave out `entire search`, which needs a login and Entire's cloud.
 
 ### A line that is still there
 
-Blame the line, and read the checkpoints its commit carries:
-
-```shell
-git blame -L <line>,<line> -- <file>
-git log -1 --format='%(trailers:key=Entire-Checkpoint,valueonly)' <commit>
-```
-
-Where the commit carries one checkpoint, that is the one.
-Where it is a squash merge carrying several, or none, as one merged without the trailers does, do not run `entire why` on the base branch.
-With several, it picks the first checkpoint that touched the file, whichever commit added the line ([`attribution.go`](https://github.com/entireio/cli/blob/main/cmd/entire/cli/attribution.go)), so it can return the checkpoint of an approach the pull request later rejected, which then reads as the current decision.
-
-Lead the line to the pull request's own commit instead:
+Lead the line to the commit that added it:
 
 ```shell
 ~/.local/bin/dotfiles-local pr-head-why <file>:<line>
 ```
 
-It blames the line, fetches the head of the pull request the squash subject's `(#<N>)` names (`git fetch origin pull/<N>/head`, which GitHub keeps after the branch is deleted), finds the line there through a diff, since later commits on the base branch move its number, and blames it again.
+It blames the line, and where the commit's subject ends in `(#<N>)`, as a squash merge's does, it fetches that pull request's head (`git fetch origin pull/<N>/head`, which GitHub keeps after the branch is deleted), finds the line there through a diff, since later commits on the base branch move its number, and blames it again.
 It prints one JSON object a line:
 
 - `branch_commit` is the pull request's commit that added the line, and `checkpoints` the ones it carries.
-- `result` appears where it stopped short, with `checkpoints` those of the last commit it reached:
-  - The commit's subject names no pull request: the line came from a commit pushed straight to the base branch, and its own trailer is the answer.
-  - The line is not at the pull request's head: the squash commit holds a version of the line the head does not, as after resolving a conflict, so search for its text at the head as for a removed line below.
-- An empty `checkpoints` means the commit it reached was made without Entire, by hand or before Entire was enabled, so no conversation is recorded for that line: say so rather than reading a neighbouring commit's checkpoint as its own.
+- `result` appears where it stopped short:
+  - The commit's subject names no pull request: the line came from a commit pushed straight to the base branch, and `checkpoints` are that commit's own.
+  - The line is not at the pull request's head: the squash commit holds a version of the line the head does not, as after resolving a conflict, so search for its text at the head as for a removed line below; `checkpoints` are the squash commit's, which do not single out the line.
+- An empty `checkpoints` in the first two means that commit was made without Entire, by hand or before Entire was enabled, so no conversation is recorded for the line: say so rather than reading a neighbouring commit's checkpoint as its own.
+
+Do not run `entire why` on a squash-merged line instead.
+Of the checkpoints a squash commit gathers from the pull request's commits, it picks the first that touched the file, whichever commit added the line ([`attribution.go`](https://github.com/entireio/cli/blob/main/cmd/entire/cli/attribution.go)), so it can return the checkpoint of an approach the pull request later rejected, which then reads as the current decision.
+Even a squash commit with one checkpoint does not settle the line, since a commit made without Entire may have added it.
 
 Where the commit only reworded or moved the line, the decision lies further back: blame again from its parent, `git blame -L <line>,<line> <commit>^ -- <file>`, after finding the line's number there.
 
@@ -56,7 +49,11 @@ Both list the commits that added and removed it, newest first, which is the reve
 `-S` lists a commit that changes how many times the string occurs, and `-G` one whose diff has a line matching the regex, which also catches a line edited in place.
 Read the checkpoint off the trailer of the commit that removed it, and of the one that added it for the side that lost.
 
-Where that commit is a squash merge carrying several checkpoints, or none, run the same search over the pull request's own commits:
+```shell
+git log -1 --format='%(trailers:key=Entire-Checkpoint,valueonly)' <commit>
+```
+
+Where that commit is a squash merge, whose subject ends in `(#<N>)`, run the same search over the pull request's own commits, for the same reasons as for a line still there:
 
 ```shell
 git fetch origin pull/<N>/head
