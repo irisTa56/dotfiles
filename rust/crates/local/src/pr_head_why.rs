@@ -83,7 +83,7 @@ impl Target {
         };
         report.pr = Some(pr);
         let head = fetch_head(pr)?;
-        let Some(head_line) = head_line(&blame, &head)? else {
+        let Some(head_line) = blame.head_line(&head)? else {
             report.checkpoints = checkpoints(&blame.commit)?;
             report.head = Some(head);
             report.result = Some("the line is not at the pull request's head");
@@ -137,28 +137,28 @@ impl Blame {
             .to_owned();
         Ok(Blame { commit, line, path })
     }
-}
 
-/// The number the line `blame` found has in its file at `head`, where the diff between
-/// the file at the blamed commit and at `head` leaves the line unchanged.
-fn head_line(blame: &Blame, head: &str) -> Result<Option<u32>, Failure> {
-    let old = read(&["show", &format!("{}:{}", blame.commit, blame.path)])?;
-    let new = read(&["show", &format!("{head}:{}", blame.path)])?;
-    let old_index = usize::try_from(blame.line - 1).unwrap_or(usize::MAX);
-    let mapped = TextDiff::from_lines(&old, &new)
-        .ops()
-        .iter()
-        .find_map(|op| match *op {
-            DiffOp::Equal {
-                old_index: start,
-                new_index,
-                len,
-            } if (start..start + len).contains(&old_index) => {
-                u32::try_from(new_index + (old_index - start) + 1).ok()
-            }
-            _ => None,
-        });
-    Ok(mapped)
+    /// The number the line has in its file at `head`, where the diff between the file
+    /// at the blamed commit and at `head` leaves the line unchanged.
+    fn head_line(&self, head: &str) -> Result<Option<u32>, Failure> {
+        let old = read(&["show", &format!("{}:{}", self.commit, self.path)])?;
+        let new = read(&["show", &format!("{head}:{}", self.path)])?;
+        let old_index = usize::try_from(self.line - 1).unwrap_or(usize::MAX);
+        let mapped = TextDiff::from_lines(&old, &new)
+            .ops()
+            .iter()
+            .find_map(|op| match *op {
+                DiffOp::Equal {
+                    old_index: start,
+                    new_index,
+                    len,
+                } if (start..start + len).contains(&old_index) => {
+                    u32::try_from(new_index + (old_index - start) + 1).ok()
+                }
+                _ => None,
+            });
+        Ok(mapped)
+    }
 }
 
 /// The number of the pull request `commit` squash-merged, read off the `(#<N>)` that
