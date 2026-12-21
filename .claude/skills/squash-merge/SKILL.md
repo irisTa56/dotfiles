@@ -40,8 +40,8 @@ These are what a squash would otherwise lose: co-authors, and the `Entire-Checkp
 ## Merging
 
 Show the user the subject in the reply and the body in full.
-Merge without asking where every check passed, the message is in English, and its body says nothing the pull request's body does not: it only leaves out, shortens or reformats what that body says, or changes the trailers.
-Otherwise, such as where the message carries a correction the pull request's body lacks, merge only on the user's yes, since the message then says something they have not yet read.
+Merge without asking where every check passed, the message is in English, no claim in the pull request's body was found wrong, and its body says nothing the pull request's body does not: it only leaves out, shortens or reformats what that body says, or changes the trailers.
+Otherwise, such as where the message carries a correction the pull request's body lacks, or the pull request's body needs the correction above, merge only on the user's yes, asked together with that correction, since what reaches the base branch then differs from what they read.
 Then write the subject and the body to files in the scratchpad, since a title can hold a quote the shell would read, and run:
 
 ```shell
