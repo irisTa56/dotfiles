@@ -1,0 +1,81 @@
+---
+name: entire-trace
+description: Trace why a line reads as it does, or when and why a decision was reversed, back to the agent conversation behind it, in a repository that uses Entire (one with an `.entire/` directory). Use whenever asked where a line, setting or rule came from, what it was for, why it changed, or what was tried and rejected before it, in such a repository, including after a squash merge and for a line that has since been removed.
+allowed-tools: Bash(~/.local/bin/dotfiles-local pr-head-why *)
+---
+
+# Tracing a line to its conversation with Entire
+
+[Entire](https://github.com/entireio/cli) records agent sessions as checkpoints and adds an `Entire-Checkpoint: <id>` trailer to each commit a session makes, so a commit leads to the conversation that made it.
+The work is to find the commit that matters, read its checkpoint, and read that checkpoint's whole session.
+
+Leave out `entire search`, which needs a login and Entire's cloud.
+
+## Finding the commit
+
+### A line that is still there
+
+Blame the line, and read the checkpoints its commit carries:
+
+```shell
+git blame -L <line>,<line> -- <file>
+git log -1 --format='%(trailers:key=Entire-Checkpoint,valueonly)' <commit>
+```
+
+Where the commit carries one checkpoint, that is the one.
+Where it is a squash merge carrying several, or none, as one merged without the trailers does, do not run `entire why` on the base branch.
+With several, it picks the first checkpoint that touched the file, whichever commit added the line ([`attribution.go`](https://github.com/entireio/cli/blob/main/cmd/entire/cli/attribution.go)), so it can return the checkpoint of an approach the pull request later rejected, which then reads as the current decision.
+
+Lead the line to the pull request's own commit instead:
+
+```shell
+~/.local/bin/dotfiles-local pr-head-why <file>:<line>
+```
+
+It blames the line, fetches the head of the pull request the squash subject's `(#<N>)` names (`git fetch origin pull/<N>/head`, which GitHub keeps after the branch is deleted), finds the line there through a diff, since later commits on the base branch move its number, and blames it again.
+It prints one JSON object a line:
+
+- `branch_commit` is the pull request's commit that added the line, and `checkpoints` the ones it carries.
+- `result` appears where it stopped short, with `checkpoints` those of the last commit it reached:
+  - The commit's subject names no pull request: the line came from a commit pushed straight to the base branch, and its own trailer is the answer.
+  - The line is not at the pull request's head: the squash commit holds a version of the line the head does not, as after resolving a conflict, so search for its text at the head as for a removed line below.
+
+Where the commit only reworded or moved the line, the decision lies further back: blame again from its parent, `git blame -L <line>,<line> <commit>^ -- <file>`, after finding the line's number there.
+
+### A line that is gone
+
+A line that was removed has no line to blame, so search the history for its text:
+
+```shell
+git log -S'<string>' -- <file>
+git log -G'<regex>' -- <file>
+```
+
+Both list the commits that added and removed it, newest first, which is the reversal itself as a list.
+`-S` lists a commit that changes how many times the string occurs, and `-G` one whose diff has a line matching the regex, which also catches a line edited in place.
+Read the checkpoint off the trailer of the commit that removed it, and of the one that added it for the side that lost.
+
+Where that commit is a squash merge carrying several checkpoints, or none, run the same search over the pull request's own commits:
+
+```shell
+git fetch origin pull/<N>/head
+git log -S'<string>' FETCH_HEAD --not <squash commit>^ -- <file>
+```
+
+## Reading the checkpoint
+
+```shell
+entire checkpoint explain <id> --full
+```
+
+Read the whole session with `--full`.
+Without it, the view covers only the checkpoint's own span, whose `Intent` can read `no prompt recorded` with nothing of how the decision was reached.
+The transcript can run long, so write it to a file in your scratchpad and search that for the line's text and the alternatives it names.
+
+A session that another session started holds only the background its starting agent wrote into its first message.
+The discussion with the user that led to the decision lies in the starting session, so say so where the trail ends there rather than presenting the background as the user's reasoning.
+
+## Reporting
+
+Name the commit and checkpoint the answer rests on, and tell apart what the transcript adds from what the pull request's body and commit messages already say, such as a reason the user gave or an alternative weighed and dropped.
+Where a checkpoint's session describes an approach the code no longer has, say which side of the reversal it is on.
