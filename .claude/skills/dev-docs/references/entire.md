@@ -14,12 +14,9 @@ These points decide whether the research behind a decision can be found again.
 
 A subagent's final report reaches the parent transcript, so notes that carry each conclusion and its source keep what a decision rests on even when a checkpoint lacks that subagent's own transcript.
 
-## Finding the conversation after a squash merge
+## Finding the conversation again
 
-- A squash merge gathers every commit's trailer into one commit, and `entire why` on the main branch then picks the first checkpoint that touched the file, whichever commit added the line ([`attribution.go`](https://github.com/entireio/cli/blob/main/cmd/entire/cli/attribution.go)).
-  - It is therefore reliable only down to the file.
-- To reach the right conversation, fetch the pull request's head (`git fetch origin pull/<N>/head`), check it out in a temporary worktree, and run `entire why` there on the matching line.
-  - GitHub keeps `refs/pull/<N>/head` after the branch is deleted.
+The `entire-trace` skill leads from a line, or from one since removed, to the checkpoint behind it, including through a squash merge, where `entire why` on the base branch can return the wrong one.
 
 ## Visibility
 

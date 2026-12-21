@@ -12,6 +12,7 @@ mod git;
 mod git_sweep_branches;
 mod git_sync_base;
 mod mise_multi_upgrade;
+mod pr_head_why;
 mod pre_tool_use;
 mod program;
 mod reply_language_stop;
@@ -45,6 +46,7 @@ enum Command {
     GitSweepBranches(git_sweep_branches::Request),
     GitSyncBase(git_sync_base::Request),
     MiseMultiUpgrade(mise_multi_upgrade::Request),
+    PrHeadWhy(pr_head_why::Request),
     ReplyLanguageStop(reply_language_stop::Request),
     ReviewLoopRecordPaths(review_loop_record::paths::Request),
     ReviewLoopRecordSelectorInput(review_loop_record::selector_input::Request),
@@ -67,6 +69,7 @@ fn main() -> ExitCode {
         Command::GitSweepBranches(request) => request.run(),
         Command::GitSyncBase(request) => request.run(),
         Command::MiseMultiUpgrade(request) => request.run(),
+        Command::PrHeadWhy(request) => request.run(),
         Command::ReplyLanguageStop(request) => request.run(),
         Command::ReviewLoopRecordPaths(request) => request.run(),
         Command::ReviewLoopRecordSelectorInput(request) => request.run(),
