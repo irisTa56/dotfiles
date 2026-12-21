@@ -110,11 +110,17 @@ impl Fixture {
     /// commit carries, and pushes its head to `refs/pull/<number>/head`. Leaves `main`
     /// checked out, and returns the branch commits.
     fn open(&self, number: u32, commits: &[(&str, &str)]) -> Vec<String> {
+        self.open_on("notes.txt", number, commits)
+    }
+
+    /// Opens pull request `number` as [`Fixture::open`] does, with each of `commits`
+    /// writing `path` rather than `notes.txt`.
+    fn open_on(&self, path: &str, number: u32, commits: &[(&str, &str)]) -> Vec<String> {
         self.upstream(&["switch", "--quiet", "--create", "topic"]);
         let branch = commits
             .iter()
             .map(|(content, checkpoint)| {
-                self.write("notes.txt", content);
+                self.write(path, content);
                 self.commit("wip", &[checkpoint])
             })
             .collect();
@@ -168,7 +174,12 @@ impl Fixture {
 
     /// Runs `pr-head-why` with `args` in the work clone.
     fn run(&self, args: &[&str]) -> Output {
-        self.command(DOTFILES_LOCAL, &self.root().join("work"))
+        self.run_in("", args)
+    }
+
+    /// Runs `pr-head-why` with `args` in `dir` of the work clone.
+    fn run_in(&self, dir: &str, args: &[&str]) -> Output {
+        self.command(DOTFILES_LOCAL, &self.root().join("work").join(dir))
             .arg("pr-head-why")
             .args(args)
             .output()
@@ -285,5 +296,30 @@ fn a_line_the_squash_changed_from_the_head_is_reported_as_not_there() {
     assert!(
         report.get("branch_commit").is_none(),
         "the report names no branch commit"
+    );
+    assert_eq!(
+        report["checkpoints"],
+        json!(["aaa111"]),
+        "the report gives the squash commit's checkpoints, the last commit it reached"
+    );
+}
+
+#[test]
+fn a_path_is_read_relative_to_a_subdirectory_it_runs_in() {
+    let fixture = Fixture::new("subdirectory");
+    fs::create_dir(fixture.root().join("upstream/sub")).expect("the directory is created");
+    fixture.write("sub/more.txt", "a\nb\n");
+    fixture.commit("feat: more (#5)", &[]);
+    fixture.upstream(&["push", "--quiet", "origin", "main"]);
+    let branch = fixture.open_on("sub/more.txt", 7, &[("a\nB\n", "aaa111")]);
+    fixture.merge(7, &[("", "aaa111")]);
+    fixture.clone();
+
+    let output = fixture.run_in("sub", &["more.txt:2"]);
+
+    assert_eq!(
+        reports(&output)[0]["branch_commit"],
+        branch[0],
+        "the line is blamed at the head from the repository's root"
     );
 }

@@ -70,7 +70,7 @@ impl FromStr for Target {
 impl Target {
     /// Follows the line from HEAD to the commit that added it.
     fn explain(&self) -> Result<Report, Failure> {
-        let blame = Blame::read("HEAD", &self.path, self.line)?;
+        let blame = Blame::read(".", "HEAD", &self.path, self.line)?;
         let mut report = Report {
             target: self.spec.clone(),
             commit: blame.commit.clone(),
@@ -84,11 +84,13 @@ impl Target {
         report.pr = Some(pr);
         let head = fetch_head(pr)?;
         let Some(head_line) = head_line(&blame, &head)? else {
+            report.checkpoints = checkpoints(&blame.commit)?;
             report.head = Some(head);
             report.result = Some("the line is not at the pull request's head");
             return Ok(report);
         };
-        let branch = Blame::read(&head, &blame.path, head_line)?;
+        let root = read(&["rev-parse", "--show-toplevel"])?;
+        let branch = Blame::read(&root, &head, &blame.path, head_line)?;
         report.checkpoints = checkpoints(&branch.commit)?;
         report.head = Some(head);
         report.head_line = Some(head_line);
@@ -108,10 +110,20 @@ struct Blame {
 }
 
 impl Blame {
-    /// Blames line `line` of `path` at `rev`.
-    fn read(rev: &str, path: &str, line: u32) -> Result<Self, Failure> {
+    /// Blames line `line` of `path` at `rev`, the path relative to `dir`.
+    fn read(dir: &str, rev: &str, path: &str, line: u32) -> Result<Self, Failure> {
         let range = format!("{line},{line}");
-        let porcelain = read(&["blame", "--porcelain", "-L", &range, rev, "--", path])?;
+        let porcelain = read(&[
+            "-C",
+            dir,
+            "blame",
+            "--porcelain",
+            "-L",
+            &range,
+            rev,
+            "--",
+            path,
+        ])?;
         let mut header = porcelain.split_whitespace();
         let commit = header.next().unwrap_or_default().to_owned();
         let line = header
