@@ -39,6 +39,7 @@ It prints one JSON object a line:
 - `result` appears where it stopped short, with `checkpoints` those of the last commit it reached:
   - The commit's subject names no pull request: the line came from a commit pushed straight to the base branch, and its own trailer is the answer.
   - The line is not at the pull request's head: the squash commit holds a version of the line the head does not, as after resolving a conflict, so search for its text at the head as for a removed line below.
+- An empty `checkpoints` means the commit it reached was made without Entire, by hand or before Entire was enabled, so no conversation is recorded for that line: say so rather than reading a neighbouring commit's checkpoint as its own.
 
 Where the commit only reworded or moved the line, the decision lies further back: blame again from its parent, `git blame -L <line>,<line> <commit>^ -- <file>`, after finding the line's number there.
 
