@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.14.0](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.13.4...dotfiles-tasks-v0.14.0) (2026-12-21)
+
+
+### Features
+
+* **skills:** add entire-trace, for tracing a line to its Entire conversation ([#613](https://github.com/irisTa56/dotfiles/issues/613)) ([fb3d01d](https://github.com/irisTa56/dotfiles/commit/fb3d01d892e41d547c94495131d1fb0fbb48c5d0))
+
 ## [0.13.4](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.13.3...dotfiles-tasks-v0.13.4) (2026-12-20)
 
 
