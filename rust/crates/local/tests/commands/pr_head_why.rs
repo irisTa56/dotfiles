@@ -323,3 +323,21 @@ fn a_path_is_read_relative_to_a_subdirectory_it_runs_in() {
         "the line is blamed at the head from the repository's root"
     );
 }
+
+#[test]
+fn a_line_is_blamed_from_the_revision_given() {
+    let fixture = Fixture::new("revision");
+    let branch = fixture.squash_merge(7, &[("one\ntwo\nthree\nFOUR\nfive\n", "aaa111")]);
+    fixture.write("notes.txt", "one\ntwo\nthree\nFour\nfive\n");
+    let reword = fixture.commit("docs: reword four", &["bbb222"]);
+    fixture.upstream(&["push", "--quiet", "origin", "main"]);
+    fixture.clone();
+
+    let output = fixture.run(&["--rev", &format!("{reword}^"), "notes.txt:4"]);
+
+    assert_eq!(
+        reports(&output)[0]["branch_commit"],
+        branch[0],
+        "the line is blamed from the reword's parent, past the reword to the pull request"
+    );
+}

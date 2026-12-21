@@ -1,5 +1,6 @@
-//! `pr-head-why`: leads a line on the checked-out branch to the branch commit of the
-//! pull request that added it, and the `Entire-Checkpoint` trailers that commit carries.
+//! `pr-head-why`: leads a line on the checked-out branch, or at a revision, to the
+//! branch commit of the pull request that added it, and the `Entire-Checkpoint`
+//! trailers that commit carries.
 
 use std::io::{self, Write};
 use std::str::FromStr;
@@ -14,15 +15,19 @@ use crate::git::read;
 
 /// Lead each line to the pull request commit that added it, and that commit's checkpoints.
 ///
-/// For each `<path>:<line>`, it blames the line at HEAD. A squash merge gathers every
-/// commit's `Entire-Checkpoint` trailer into one commit, from which `entire why` on the
-/// base branch picks the first checkpoint that touched the file, whichever commit added
-/// the line. So where the blamed commit's subject ends in `(#<N>)`, it fetches that pull
+/// For each `<path>:<line>`, it blames the line at HEAD, or at `--rev`. A squash merge
+/// gathers every commit's `Entire-Checkpoint` trailer into one commit, from which
+/// `entire why` on the base branch picks the first checkpoint that touched the file,
+/// whichever commit added the line. So where the blamed commit's subject ends in `(#<N>)`, it fetches that pull
 /// request's head from origin, finds the line there, and blames it again, which leads
 /// to the branch commit that added it. It prints one JSON object a line, naming the
 /// commits and the checkpoints the last of them carries.
 #[derive(Debug, Args)]
 pub(crate) struct Request {
+    /// The revision to blame each line at, such as the parent of a commit that only
+    /// reworded it; each line's number is its number there.
+    #[arg(long, value_name = "REV", default_value = "HEAD")]
+    rev: String,
     /// A line as `<path>:<line>`, the path relative to the working directory.
     #[arg(required = true, value_name = "PATH:LINE")]
     targets: Vec<Target>,
@@ -32,7 +37,7 @@ impl Request {
     /// Prints a report for each target, one JSON object a line.
     pub(crate) fn run(self) -> Result<(), Failure> {
         for target in &self.targets {
-            let report = target.explain()?;
+            let report = target.explain(&self.rev)?;
             report.write().map_err(|error| failure::writing(&error))?;
         }
         Ok(())
@@ -68,9 +73,9 @@ impl FromStr for Target {
 }
 
 impl Target {
-    /// Follows the line from HEAD to the commit that added it.
-    fn explain(&self) -> Result<Report, Failure> {
-        let blame = Blame::read(".", "HEAD", &self.path, self.line)?;
+    /// Follows the line from `rev` to the commit that added it.
+    fn explain(&self, rev: &str) -> Result<Report, Failure> {
+        let blame = Blame::read(".", rev, &self.path, self.line)?;
         let mut report = Report {
             target: self.spec.clone(),
             commit: blame.commit.clone(),
@@ -198,7 +203,7 @@ fn checkpoints(commit: &str) -> Result<Vec<String>, Failure> {
 #[derive(Debug, Default, Serialize)]
 struct Report {
     target: String,
-    /// The commit that last touched the line at HEAD.
+    /// The commit that last touched the line at the revision blamed.
     commit: String,
     #[serde(skip_serializing_if = "Option::is_none")]
     pr: Option<u32>,

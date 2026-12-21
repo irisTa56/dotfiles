@@ -35,7 +35,7 @@ Do not run `entire why` on a squash-merged line instead.
 Of the checkpoints a squash commit gathers from the pull request's commits, it picks the first that touched the file, whichever commit added the line ([`attribution.go`](https://github.com/entireio/cli/blob/main/cmd/entire/cli/attribution.go)), so it can return the checkpoint of an approach the pull request later rejected, which then reads as the current decision.
 Even a squash commit with one checkpoint does not settle the line, since a commit made without Entire may have added it.
 
-Where the commit only reworded or moved the line, the decision lies further back: blame again from its parent, `git blame -L <line>,<line> <commit>^ -- <file>`, after finding the line's number there.
+Where the commit only reworded or moved the line, the decision lies further back: run the command again from that commit's parent, `--rev <commit>^ <file>:<line>`, with the line's number in `git show <commit>^:<file>`.
 
 ### A line that is gone
 
