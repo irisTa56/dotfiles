@@ -18,8 +18,8 @@ So the report opens with a story the reader can follow, and the details come aft
 
 - Build the story around the questions the requester wants answered.
   - Give each question its answer and a link to the record behind it, in a table where there are several, and say so where one is left unanswered.
-  - Where a question had a criterion set before the results were seen, such as a threshold, give the criterion as its source states it and whether it was met, and say where it was changed and why.
-  - Where it had none, answer it without a verdict rather than setting a criterion while writing, since one chosen with the result in view can be made to fit it.
+    - Where a question had a criterion set before the results were seen, such as a threshold, give the criterion as its source states it and whether it was met, and say where it was changed and why.
+    - Where it had none, answer it without a verdict rather than setting a criterion while writing, since one chosen with the result in view can be made to fit it.
 - Give the story one message, running from those questions to the conclusion.
 - Do not flatten the facts to fit that message; they are rarely simple, and where their complexity is itself informative, show it and say how it bears on the message.
 - Keep the story abstract, bringing in identifiers, numbers, and source links only where the message needs them.
