@@ -26,7 +26,7 @@ Hand them what it takes: the question, your answer with the general-knowledge pa
 ## Procedure
 
 Basic Memory's tools are built for resuming recent work, which is a different job from this skill's.
-Several of their defaults, and their behaviour when a call finds nothing, are wrong for asking timeless questions of a matured base.
+Several of their defaults, and what some of them return when they find nothing, are wrong for asking timeless questions of a matured base.
 Each is called out below at the point where it bites.
 
 Pass `project="k-boat-knowledge"` on **every** call: a default project set elsewhere must never answer in its place.
@@ -37,67 +37,74 @@ Build the query from the concepts in the question, **in English**.
 The concept notes are written in English whatever language the user asks in, so a question about paged attention has to be searched as `PagedAttention KV cache paging`.
 
 ```text
-search_notes(query="<English concept terms>", project="k-boat-knowledge")
+bm_search(query="<English concept terms>", project="k-boat-knowledge")
 ```
 
-Semantic search is on by default, so **this call never comes back empty**.
-A nonsense string still returns a full page of notes.
-Hits are therefore not evidence of coverage on their own, and a page of uniformly weak matches is what silence actually looks like here.
+The default mode is hybrid, which adds text matches to semantic ones, so **a full page of notes is not evidence of coverage**.
+A subject the base has nothing about still returns one:
+
+- The semantic side drops only what falls under a floor set below the noise.
+- The text side lifts a note that matches a single word of the query, even as a prefix.
+  - `bread` matching "breadth" is enough to put an unrelated note at 1.0, among the scores of genuine hits.
 
 Dressing those notes up as "what your base says" is **the failure this skill is built to prevent**: it leaves the base looking as though it covers ground it does not.
 It is also the easy mistake, because the results arrive looking like an answer.
 
-Two things tell the cases apart:
-
-- **Judge relevance by reading, not by rank.** Ask whether the note is about the question at all. This is what settles it, and it is what gets skipped when the ranking looks confident.
-- **Read the shape of the distribution, never a threshold.** A genuine hit stands clear of the tail behind it, while unrelated results arrive as a flat cluster with nothing rising above it. Do not turn that into a cutoff: the on-topic tail sits only a little above the noise, and both bands move with the embedding model.
+**Judge relevance by reading, not by rank or score.**
+Ask whether the note is about the question at all.
+This is what settles it, and it is what gets skipped when the ranking looks confident.
+No score does it instead, in either mode: under `mode="semantic"` a subject the base covers can peak below one it does not.
 
 Before concluding the base is silent, work at it.
 Try the obvious alternates — the expanded form and the acronym, the vendor or library name, the adjacent concept.
 Concept notes are titled by the concept, so a title-shaped query usually beats a sentence-shaped one.
+Re-run the query with `mode="semantic"` too, and read what comes top, since text matches can push down a note that is near only in meaning.
 
-Then cross-check lexically with `search_type="text"`, **one term per call**.
-Unlike the semantic default it does return nothing for a term the base does not contain, which is what makes absence observable rather than inferred.
-Hand it the phrase from the search above instead, and it fails in whichever direction you are not braced for.
-At two terms it ANDs, so it reports silence on concepts the base covers in depth whenever the terms never co-occur in one note.
-At three or more terms — none quoted, none a bare number — it retries the empty result as an OR, so what comes back may share a single term with the query and reads as coverage the base does not have.
-Only a single-term miss is evidence of absence.
+Then cross-check lexically, **one plain word per call**:
 
-The semantic side offers an independent confirmation: re-run the original query with `min_similarity=0.7`, which does come back empty when everything sits at the noise floor.
-Keep it as corroboration rather than a verdict.
-The number is calibrated to this base and its embedding model — noise tops out just under 0.70, and on-topic matches start around 0.74 — so it drifts with either, and it drifts toward wrongly declaring silence.
-Leave the retrieval search unfiltered and use this only to check an absence you already suspect.
+```text
+bm_search(query="<word>", project="k-boat-knowledge", mode="text", page_size=100)
+```
 
-Declare the base silent when both checks come back empty *and* nothing you read looked relevant.
-Any one of the three alone is too weak to carry it.
+For a term of several words, or a hyphenated one, search its most distinctive word alone: `election` for "leader election".
+A longer query misleads both ways: it can miss notes that hold its words apart, and from three words on it can fall back to notes that share only one of them.
+
+Unlike the default it does return nothing for a word the base does not contain, which is what makes absence observable rather than inferred.
+It matches word prefixes, so `tax` also finds the notes that say "taxonomy".
+Add `lines=0` to see what each hit matched, and count a word found only inside longer, unrelated ones as a miss.
+
+Declare the base silent when the lexical check finds nothing *and* nothing you read looked relevant.
+Either alone is too weak to carry it.
 
 ### 2. Read
 
 Read the notes that actually bear on the question, not everything that matched.
 
 ```text
-read_note(identifier="<permalink>", project="k-boat-knowledge")
+bm_read(identifier="<path from the search result>", project="k-boat-knowledge")
 ```
 
 The `## Relations` section lists neighbours as wikilinks.
 Follow one when the question needs it, because a question about a trade-off usually lives in the relation between two concepts rather than inside either note.
-`build_context` pulls a whole neighbourhood in one call:
+`bm_context` pulls a whole neighbourhood in one call:
 
 ```text
-build_context(url="memory://<the permalink step 1 returned>",
-              project="k-boat-knowledge", timeframe="1 year ago")
+bm_context(identifier="<path from the search result>",
+           project="k-boat-knowledge", since="365d", max_related=100,
+           compact=True, output_format="text")
 ```
 
-Paste the permalink from the search result verbatim; never compose the path from the concept's name.
-Notes sit under both `concepts/` and `meta/`, so a composed path is a guess, and `build_context` does not reject a URL that resolves to nothing.
-It falls back to something near it and reports success: a nonexistent slug comes back as an unrelated note with a full set of relations, which then reads as a confident answer about a concept the reader never asked after.
-Check that the primary in the response carries the permalink you asked for before you use it.
+Paste the path from the search result verbatim, `.md` included; never compose one from the concept's name.
+Notes sit under both `concepts/` and `meta/`, so a composed path is a guess, and `bm_context` does not report an identifier that resolves to nothing as an error.
+It returns an empty result with no primary note, which says that the identifier is wrong and nothing about whether the base holds the concept.
 
-Set `timeframe` even though it has a default, because the default is the one that breaks this.
+Set `since` even though it has a default, because the default is the one that breaks this.
 It is `7d`, which filters neighbours by recency — right for resuming recent work, wrong here, where the neighbours worth having are precisely the older notes.
 Left alone the call returns `0 related` for a note whose `## Relations` lists several, and reports success while doing it.
 A year is the widest the tool accepts, so this narrows the filter rather than removing it: as the base ages past that, neighbours will start dropping out the same silent way.
-When the count looks short against the note's own `## Relations` list, fall back to `read_note` on the wikilinks.
+Set `max_related` for the same reason: it defaults to 10, relation rows and neighbour notes share it, and nothing in the response says that more were left out.
+The `related` count therefore does not show a shortfall.
+Compare the notes under `### Related` with the note's own `## Relations` list, and fall back to `bm_read` on the wikilinks that are missing.
 
 ### 3. Answer, and say what the base earned
 
@@ -111,7 +118,7 @@ Read observation tags as evidence strength, because they record where a claim ca
 Only those two speak to evidence.
 An observation may carry further tags on the same line, and a note's frontmatter carries its own set, but those categorise the subject and say nothing about how well-supported the claim is.
 
-Cite the notes you used by title, with the permalink when the user may want to open one.
+Cite the notes you used by title, with the path when the user may want to open one.
 The reader wants to know *which* of their notes answered, so they can go back to it.
 
 Then state how much of the answer actually came from the base, following the section below.
@@ -123,8 +130,8 @@ The reader cannot tell your general knowledge from their base unless you separat
 Keep the boundary visible.
 
 First, a state that is not a coverage answer at all: if a Basic Memory call **errors**, the base was never consulted, and nothing about its contents follows.
-This is worth naming because the error does not identify itself.
-An unregistered project currently surfaces as `Cloud routing requested but no credentials found`, which mentions neither the project nor registration, so the nearest sensible-looking reading of it is "nothing came back".
+`bm_read` answering `NOT_FOUND` is the exception: the base was reached, and the identifier is wrong, so go back to the search result for it.
+An unregistered project surfaces as `Project not found: '<name>'`, which is about the project and not about a note.
 Report that the base is unreachable, name the likely cause — the `k-boat-knowledge` project is not registered here, and `basic-memory project list` shows what is — and stop.
 Falling through to the silent branch would tell the reader their base lacks a topic it may in fact cover completely.
 
@@ -139,13 +146,18 @@ Where the notes are richer or sharper than the generic answer — a concrete num
 
 ## Tool behaviour this skill relies on
 
-The claims above about how the tools behave were checked against Basic Memory 0.22.1 on 2026-07-22:
+The claims above about how the tools behave were checked against Basic Memory 1.1.0 on 2026-12-23:
 
-- semantic search being the default;
-- `search_type="text"` being a case-insensitive prefix match, conjunctive across terms, and its relaxed-OR retry at three or more terms (re-checked 2026-08-09);
-- the `min_similarity=0.7` noise floor;
-- `build_context`'s `7d` window, its one-year ceiling, and its fallback on an unresolvable URL;
-- the wording of the unregistered-project error;
+- hybrid search being the default, and neither its scores nor the semantic ones separating an unrelated subject from a covered one;
+- `mode="text"`:
+  - a case-insensitive prefix match;
+  - conjunctive across words, with a relaxed-OR retry at three or more;
+- the default similarity floor sitting below the noise;
+- `bm_context`:
+  - its `7d` window and one-year ceiling;
+  - its default of 10 relation rows and notes together;
+  - its empty result on an unresolvable identifier;
+- the wording of the unregistered-project error, and `bm_read`'s `NOT_FOUND`;
 - the call signatures in the code blocks.
 
 They are the parts of this skill that can rot without anything failing loudly, so re-test them after an upgrade rather than trusting this section.
