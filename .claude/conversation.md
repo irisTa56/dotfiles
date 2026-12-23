@@ -1,6 +1,6 @@
 # Conversation
 
-These rules assume nothing beyond a conversation with the user.
+These rules hold whatever tool the model runs in.
 
 ## Core Principles
 
