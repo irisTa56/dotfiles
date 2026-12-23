@@ -5,7 +5,7 @@ No `paths`: these rules hold in every session, so they load at its start.
 They are kept out of CLAUDE.md, which other chat assistants and programs take as it is.
 -->
 
-These rules add to the ones in `~/.claude/CLAUDE.md` for work done through Claude Code's tools — files, commands, sessions, memory, external writes.
+These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done through Claude Code's tools — files, commands, sessions, memory, external writes.
 
 ## Drafts for review
 
