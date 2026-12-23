@@ -44,7 +44,8 @@ The default mode is hybrid, which adds text matches to semantic ones, so **a ful
 A subject the base has nothing about still returns one:
 
 - The semantic side drops only what falls under a floor set below the noise.
-- The text side lifts a note that matches a single word of the query, even as a prefix. `bread` matching "breadth" is enough to put an unrelated note at 1.0, among the scores of genuine hits.
+- The text side lifts a note that matches a single word of the query, even as a prefix.
+  - `bread` matching "breadth" is enough to put an unrelated note at 1.0, among the scores of genuine hits.
 
 Dressing those notes up as "what your base says" is **the failure this skill is built to prevent**: it leaves the base looking as though it covers ground it does not.
 It is also the easy mistake, because the results arrive looking like an answer.
@@ -59,20 +60,18 @@ Try the obvious alternates — the expanded form and the acronym, the vendor or 
 Concept notes are titled by the concept, so a title-shaped query usually beats a sentence-shaped one.
 Re-run the query with `mode="semantic"` too, and read what comes top, since text matches can push down a note that is near only in meaning.
 
-Then cross-check lexically, **one term per call**, in double quotes:
+Then cross-check lexically, **one plain word per call**:
 
 ```text
-bm_search(query='"<term>"', project="k-boat-knowledge", mode="text", page_size=100)
+bm_search(query="<word>", project="k-boat-knowledge", mode="text", page_size=100)
 ```
 
-Unlike the default it does return nothing for a term the base does not contain, which is what makes absence observable rather than inferred.
-Only a single-term miss is evidence of absence, and these are the ways to misread one:
+For a term of several words, or a hyphenated one, search its most distinctive word alone: `election` for "leader election".
+A longer query misleads both ways: it can miss notes that hold its words apart, and from three words on it can fall back to notes that share only one of them.
 
-- It matches word prefixes, so `tax` also finds the notes that say "taxonomy". A term found only inside such longer, unrelated words is a miss.
-- Adding `lines=0` shows what each hit matched, but drops a hit that spells the term differently, as "leader election" for `leader-election`. A hit it drops still counts.
-- Unquoted, a hyphenated term is searched as its separate parts.
-- Two terms are ANDed, so the call reports silence on concepts the base covers in depth whenever the terms never co-occur in one note.
-- Three or more unquoted terms are retried as an OR when nothing matches, so what comes back may share a single term with the query and reads as coverage the base does not have.
+Unlike the default it does return nothing for a word the base does not contain, which is what makes absence observable rather than inferred.
+It matches word prefixes, so `tax` also finds the notes that say "taxonomy".
+Add `lines=0` to see what each hit matched, and count a word found only inside longer, unrelated ones as a miss.
 
 Declare the base silent when the lexical check finds nothing *and* nothing you read looked relevant.
 Either alone is too weak to carry it.
@@ -150,10 +149,14 @@ Where the notes are richer or sharper than the generic answer — a concrete num
 The claims above about how the tools behave were checked against Basic Memory 1.1.0 on 2026-12-23:
 
 - hybrid search being the default, and neither its scores nor the semantic ones separating an unrelated subject from a covered one;
-- `mode="text"` being a case-insensitive prefix match, conjunctive across terms, and its relaxed-OR retry at three or more unquoted terms;
+- `mode="text"`:
+  - a case-insensitive prefix match;
+  - conjunctive across words, with a relaxed-OR retry at three or more;
 - the default similarity floor sitting below the noise;
-- `lines` dropping a hit that spells the term differently;
-- `bm_context`'s `7d` window, its one-year ceiling, its default of 10 relation rows and notes together, and its empty result on an unresolvable identifier;
+- `bm_context`:
+  - its `7d` window and one-year ceiling;
+  - its default of 10 relation rows and notes together;
+  - its empty result on an unresolvable identifier;
 - the wording of the unregistered-project error, and `bm_read`'s `NOT_FOUND`;
 - the call signatures in the code blocks.
 
