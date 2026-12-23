@@ -49,36 +49,33 @@ A subject the base has nothing about still returns one:
 Dressing those notes up as "what your base says" is **the failure this skill is built to prevent**: it leaves the base looking as though it covers ground it does not.
 It is also the easy mistake, because the results arrive looking like an answer.
 
-Two things tell the cases apart:
-
-- **Judge relevance by reading, not by rank.** Ask whether the note is about the question at all. This is what settles it, and it is what gets skipped when the ranking looks confident.
-- **Read the shape of the distribution under `mode="semantic"`, never a threshold.** Re-run the query with that mode, since the hybrid scores do not separate the cases.
-  - A genuine hit stands clear of the tail behind it.
-  - Unrelated results arrive as a flat cluster, often a short one, with nothing rising above it.
-  - Do not turn that into a cutoff: the on-topic tail sits only a little above the noise, and both bands move with the embedding model.
+**Judge relevance by reading, not by rank or score.**
+Ask whether the note is about the question at all.
+This is what settles it, and it is what gets skipped when the ranking looks confident.
+No score does it instead, in either mode: under `mode="semantic"` a subject the base covers can peak below one it does not.
 
 Before concluding the base is silent, work at it.
 Try the obvious alternates — the expanded form and the acronym, the vendor or library name, the adjacent concept.
 Concept notes are titled by the concept, so a title-shaped query usually beats a sentence-shaped one.
+Re-run the query with `mode="semantic"` too, and read what comes top, since text matches can push down a note that is near only in meaning.
 
-Then cross-check lexically with `mode="text"`, **one term per call**.
+Then cross-check lexically, **one term per call**, in double quotes:
+
+```text
+bm_search(query='"<term>"', project="k-boat-knowledge", mode="text", page_size=100)
+```
+
 Unlike the default it does return nothing for a term the base does not contain, which is what makes absence observable rather than inferred.
-It matches word prefixes, so `tax` also finds the notes that say "taxonomy".
-Read what a hit matched, which `lines=0` shows, and count a term found only inside such longer, unrelated words as a miss.
-Hand it the phrase from the search above instead, and it fails in whichever direction you are not braced for.
-At two terms it ANDs, so it reports silence on concepts the base covers in depth whenever the terms never co-occur in one note.
-At three or more terms — none quoted, none a bare number — it retries the empty result as an OR, so what comes back may share a single term with the query and reads as coverage the base does not have.
-Only a single-term miss is evidence of absence.
+Only a single-term miss is evidence of absence, and these are the ways to misread one:
 
-The semantic side offers an independent confirmation: re-run the original query with `mode="semantic"` and `min_similarity=0.7`, which does come back empty when everything sits at the noise floor.
-The mode is part of the check: under the default, one shared word carries an unrelated note past the same floor.
-Keep it as corroboration rather than a verdict.
-The number is calibrated to this base and its embedding model, so it drifts with either, and it drifts toward wrongly declaring silence.
-In the queries tried, subjects the base does not cover topped out at 0.69, and the best match for a covered one scored 0.79 or more.
-Leave the retrieval search unfiltered and use this only to check an absence you already suspect.
+- It matches word prefixes, so `tax` also finds the notes that say "taxonomy". A term found only inside such longer, unrelated words is a miss.
+- Adding `lines=0` shows what each hit matched, but drops a hit that spells the term differently, as "leader election" for `leader-election`. A hit it drops still counts.
+- Unquoted, a hyphenated term is searched as its separate parts.
+- Two terms are ANDed, so the call reports silence on concepts the base covers in depth whenever the terms never co-occur in one note.
+- Three or more unquoted terms are retried as an OR when nothing matches, so what comes back may share a single term with the query and reads as coverage the base does not have.
 
-Declare the base silent when both checks come back empty *and* nothing you read looked relevant.
-Any one of the three alone is too weak to carry it.
+Declare the base silent when the lexical check finds nothing *and* nothing you read looked relevant.
+Either alone is too weak to carry it.
 
 ### 2. Read
 
@@ -106,8 +103,9 @@ Set `since` even though it has a default, because the default is the one that br
 It is `7d`, which filters neighbours by recency — right for resuming recent work, wrong here, where the neighbours worth having are precisely the older notes.
 Left alone the call returns `0 related` for a note whose `## Relations` lists several, and reports success while doing it.
 A year is the widest the tool accepts, so this narrows the filter rather than removing it: as the base ages past that, neighbours will start dropping out the same silent way.
-Set `max_related` for the same reason: it defaults to 10, and nothing in the response says that more were left out.
-When the count looks short against the note's own `## Relations` list, fall back to `bm_read` on the wikilinks.
+Set `max_related` for the same reason: it defaults to 10, relation rows and neighbour notes share it, and nothing in the response says that more were left out.
+The `related` count therefore does not show a shortfall.
+Compare the notes under `### Related` with the note's own `## Relations` list, and fall back to `bm_read` on the wikilinks that are missing.
 
 ### 3. Answer, and say what the base earned
 
@@ -151,10 +149,11 @@ Where the notes are richer or sharper than the generic answer — a concrete num
 
 The claims above about how the tools behave were checked against Basic Memory 1.1.0 on 2026-12-23:
 
-- hybrid search being the default, and its scores not separating an unrelated subject from a covered one;
-- `mode="text"` being a case-insensitive prefix match, conjunctive across terms, and its relaxed-OR retry at three or more terms;
-- the default similarity floor sitting below the noise (0.55 here), and `min_similarity=0.7` sitting above it under `mode="semantic"`;
-- `bm_context`'s `7d` window, its one-year ceiling, its default of 10 related notes, and its empty result on an unresolvable identifier;
+- hybrid search being the default, and neither its scores nor the semantic ones separating an unrelated subject from a covered one;
+- `mode="text"` being a case-insensitive prefix match, conjunctive across terms, and its relaxed-OR retry at three or more unquoted terms;
+- the default similarity floor sitting below the noise;
+- `lines` dropping a hit that spells the term differently;
+- `bm_context`'s `7d` window, its one-year ceiling, its default of 10 relation rows and notes together, and its empty result on an unresolvable identifier;
 - the wording of the unregistered-project error, and `bm_read`'s `NOT_FOUND`;
 - the call signatures in the code blocks.
 
