@@ -17,6 +17,9 @@ Details mean little to a reader who does not yet know what they establish.
 So the report opens with a story the reader can follow, and the details come after it.
 
 - Build the story around the questions the requester wants answered.
+  - Give each question its answer and a link to the record behind it, in a table where there are several, and say so where one is left unanswered.
+  - Where a question had a criterion set before the results were seen, such as a threshold, give the criterion as its source states it and whether it was met, and say where it was changed and why.
+  - Where it had none, answer it without a verdict rather than setting a criterion while writing, since one chosen with the result in view can be made to fit it.
 - Give the story one message, running from those questions to the conclusion.
 - Do not flatten the facts to fit that message; they are rarely simple, and where their complexity is itself informative, show it and say how it bears on the message.
 - Keep the story abstract, bringing in identifiers, numbers, and source links only where the message needs them.
@@ -39,6 +42,7 @@ A reader cannot tell a finding from a guess unless the report tells them.
 - Where the mechanism is not established, state hypotheses rather than stopping at observations.
 - For each hypothesis, give what supports it, what does not fit, and whether it has been verified.
 - Say so when a hypothesis was formed after seeing the observations it explains.
+- Say of each result, in the story too, whether it was measured, calculated or extrapolated, and name the assumptions it depends on.
 - Give the number of runs behind each result, and say so where variation across runs was not measured.
 - State a limitation as the question it leaves open, not as a bare fact about the measurement.
 
