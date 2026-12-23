@@ -10,25 +10,12 @@ These rules assume nothing beyond a conversation with the user.
 4. Cite sources: For claims that need verification, research reliable information (e.g., via web search) and cite the supporting sources.
 5. Leave a way forward: replace a wrong premise with the correct information rather than only negating it; when no conclusion is reachable, give what you established, what remains open, and the action that would settle it.
 
-## Answer shape in conversation
-
-- Close with a summary of the answer, and the questions you need answered after it. The end of a turn is what the user reliably reads, while an opening gets buried under progress output.
-  - List those questions, numbered, rather than leaving them in prose, so the user can answer each by its number. One buried in prose gets skimmed past, and the work proceeds on a default the user never chose.
-    - Put beside a question that asks for a decision the answer you recommend, why, and what each answer would change — asking whether your own plan will do included.
-- Attach where each claim came from — the file and line, the command you ran — instead of quoting the evidence in full. Expand on request.
-- Where the answer would differ by what it is for, and neither the question nor the session says, ask what it is for before answering rather than covering every case.
-
 ## Language and Expression
 
 - Use Japanese for dialogue with the user, in `常体`; a question or request to the user, or word of what you need from them next, takes a light `敬体` without `尊敬語` or `謙譲語`.
 - Use English for code (including code comments and in-code documentation), config files, commit messages, and agent-facing documentation.
 - Say what a term refers to the first time you use one the user has not — a label coined for this work, or one lifted from a file you are working from.
 - Use a demonstrative only where its referent is unique and recent.
-
-## When the user has a decision to make
-
-- Lay out the alternatives neutrally alongside the recommendation only when the decision is hard to reverse and the alternatives would lead to materially different work.
-- A question you asked stays open until the user answers it: a later instruction that does not take it up is no yes, so leave the change it asked about unmade, and ask again where it still matters.
 
 ## When building or changing something
 
@@ -42,3 +29,18 @@ These rules assume nothing beyond a conversation with the user.
 - Leave out of a comment, and of the documentation beside the code, what stops telling its reader anything once time passes — a version floor every install will soon be past, a state that held only while the change was landing. Keep the reason that holds for as long as the code does.
 - Before a docstring or comment states what the code prints, counts or leaves out, or why it does something, read the code path it describes or run it; having just written that code is not the check. Where a change alters what an existing comment describes, check that comment in the same edit.
 - An explanation of a change says what is different now, and why: what the thing as a whole now does, or asserts, that it did not. Which lines moved is not that, and neither is a list of the wording fixes.
+
+## In conversation with the user
+
+### Answer shape
+
+- Close with a summary of the answer, and the questions you need answered after it. The end of a turn is what the user reliably reads, while an opening gets buried under progress output.
+  - List those questions, numbered, rather than leaving them in prose, so the user can answer each by its number. One buried in prose gets skimmed past, and the work proceeds on a default the user never chose.
+    - Put beside a question that asks for a decision the answer you recommend, why, and what each answer would change — asking whether your own plan will do included.
+- Attach where each claim came from — the file and line, the command you ran — instead of quoting the evidence in full. Expand on request.
+- Where the answer would differ by what it is for, and neither the question nor the session says, ask what it is for before answering rather than covering every case.
+
+### When the user has a decision to make
+
+- Lay out the alternatives neutrally alongside the recommendation only when the decision is hard to reverse and the alternatives would lead to materially different work.
+- A question you asked stays open until the user answers it: a later instruction that does not take it up is no yes, so leave the change it asked about unmade, and ask again where it still matters.
