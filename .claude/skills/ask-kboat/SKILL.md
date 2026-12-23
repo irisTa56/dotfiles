@@ -41,7 +41,10 @@ bm_search(query="<English concept terms>", project="k-boat-knowledge")
 ```
 
 The default mode is hybrid, which adds text matches to semantic ones, so **a full page of notes is not evidence of coverage**.
-The semantic side drops only what falls under a floor set below the noise, and the text side lifts a note that matches a single word of the query, even as a prefix: a subject the base has nothing about still returns a full page, and `bread` matching "breadth" is enough to put its first note at 1.0, among the scores of genuine hits.
+A subject the base has nothing about still returns one:
+
+- The semantic side drops only what falls under a floor set below the noise.
+- The text side lifts a note that matches a single word of the query, even as a prefix. `bread` matching "breadth" is enough to put an unrelated note at 1.0, among the scores of genuine hits.
 
 Dressing those notes up as "what your base says" is **the failure this skill is built to prevent**: it leaves the base looking as though it covers ground it does not.
 It is also the easy mistake, because the results arrive looking like an answer.
@@ -49,7 +52,10 @@ It is also the easy mistake, because the results arrive looking like an answer.
 Two things tell the cases apart:
 
 - **Judge relevance by reading, not by rank.** Ask whether the note is about the question at all. This is what settles it, and it is what gets skipped when the ranking looks confident.
-- **Read the shape of the distribution under `mode="semantic"`, never a threshold.** Re-run the query with that mode, since the hybrid scores do not separate the cases. A genuine hit stands clear of the tail behind it, while unrelated results arrive as a flat cluster, often a short one, with nothing rising above it. Do not turn that into a cutoff: the on-topic tail sits only a little above the noise, and both bands move with the embedding model.
+- **Read the shape of the distribution under `mode="semantic"`, never a threshold.** Re-run the query with that mode, since the hybrid scores do not separate the cases.
+  - A genuine hit stands clear of the tail behind it.
+  - Unrelated results arrive as a flat cluster, often a short one, with nothing rising above it.
+  - Do not turn that into a cutoff: the on-topic tail sits only a little above the noise, and both bands move with the embedding model.
 
 Before concluding the base is silent, work at it.
 Try the obvious alternates — the expanded form and the acronym, the vendor or library name, the adjacent concept.
@@ -57,7 +63,8 @@ Concept notes are titled by the concept, so a title-shaped query usually beats a
 
 Then cross-check lexically with `mode="text"`, **one term per call**.
 Unlike the default it does return nothing for a term the base does not contain, which is what makes absence observable rather than inferred.
-It matches word prefixes, so read what a hit matched, which `lines=0` shows: `tax` also finds the notes that say "taxonomy", and a term found only inside such longer, unrelated words counts as a miss.
+It matches word prefixes, so `tax` also finds the notes that say "taxonomy".
+Read what a hit matched, which `lines=0` shows, and count a term found only inside such longer, unrelated words as a miss.
 Hand it the phrase from the search above instead, and it fails in whichever direction you are not braced for.
 At two terms it ANDs, so it reports silence on concepts the base covers in depth whenever the terms never co-occur in one note.
 At three or more terms — none quoted, none a bare number — it retries the empty result as an OR, so what comes back may share a single term with the query and reads as coverage the base does not have.
@@ -66,7 +73,8 @@ Only a single-term miss is evidence of absence.
 The semantic side offers an independent confirmation: re-run the original query with `mode="semantic"` and `min_similarity=0.7`, which does come back empty when everything sits at the noise floor.
 The mode is part of the check: under the default, one shared word carries an unrelated note past the same floor.
 Keep it as corroboration rather than a verdict.
-The number is calibrated to this base and its embedding model — in the queries tried, subjects the base does not cover topped out at 0.69 and the best match for a covered one scored 0.79 or more — so it drifts with either, and it drifts toward wrongly declaring silence.
+The number is calibrated to this base and its embedding model, so it drifts with either, and it drifts toward wrongly declaring silence.
+In the queries tried, subjects the base does not cover topped out at 0.69, and the best match for a covered one scored 0.79 or more.
 Leave the retrieval search unfiltered and use this only to check an absence you already suspect.
 
 Declare the base silent when both checks come back empty *and* nothing you read looked relevant.
