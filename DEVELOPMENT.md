@@ -6,13 +6,11 @@ Using it, from setting a Mac up to the routine commands and what each changes, i
 ## Agent Instructions
 
 - `CLAUDE.md` — this repository's own project instructions, loaded only for sessions working inside it.
-- `.claude/CLAUDE.md` — user-scoped principles (shareable), symlinked to `~/.claude/CLAUDE.md`.
-  - It imports `.claude/INSTRUCTIONS.md`, the rules that hold whatever tool the model runs in, which other chat assistants and programs take as they are.
-  - It is not named `AGENTS.md`: in a project under the home directory with no `CLAUDE.md`, Claude Code also reads `~/.claude/AGENTS.md` as a project instruction, so the rules would load twice.
-  - Claude Code resolves the import from the symlink's target, so it needs no link of its own; `~/.claude/INSTRUCTIONS.md` is linked to give those programs a path that does not depend on where this checkout is.
+- `.claude/CLAUDE.md` — user-scoped rules that hold whatever tool the model runs in, symlinked to `~/.claude/CLAUDE.md`. Other chat assistants and programs take the file as it is, so it holds nothing specific to Claude Code.
 - `.claude/rules/` — path-scoped rules, loaded when Claude works with files matching each rule's `paths`, symlinked to `~/.claude/rules`.
+  - `agentic-work.md`, the user-scoped rules for work done through Claude Code's tools, is the exception: it has no `paths`, so it loads in every session, after `CLAUDE.md`.
 
-A session in a worktree of this repository also finds the worktree's own copies of `.claude/CLAUDE.md` and `.claude/rules/` as project instructions, which `.claude/settings.json` excludes through `claudeMdExcludes`, so the main checkout's, reached through those links, are the ones that load there.
+A session in a worktree of this repository also finds the worktree's own copies of both as project instructions, which `.claude/settings.json` excludes through `claudeMdExcludes`, so the main checkout's, reached through those links, are the ones that load there.
 
 ## Shell startup: `.zshenv`, `.zprofile` and `.zshrc`
 
@@ -167,7 +165,7 @@ Beside the module, `hooks/hooks.json` registers two command hooks, subcommands o
 
 ### Subagent models and compaction
 
-The Delegation rule in `.claude/CLAUDE.md` has an agent pass a subagent no model unless it wants Haiku or one the user or a skill names, so the cap on the rest is `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` from `.config/claude/settings.json` together with that Explore hook; without the variable, those subagents run on the session's model.
+The Delegation rule in `.claude/rules/agentic-work.md` has an agent pass a subagent no model unless it wants Haiku or one the user or a skill names, so the cap on the rest is `CLAUDE_CODE_SUBAGENT_MODEL=sonnet` from `.config/claude/settings.json` together with that Explore hook; without the variable, those subagents run on the session's model.
 
 - Plan, a fork, and an agent whose definition names its own model are outside that cap: Plan and a fork run on the session's model, and a definition's model outranks the variable.
 - A session `start_session` starts is outside it too, unless the call or the saved environment it names brings a cheaper model: the same rule has an agent pass a session its own model where the tool takes one, and that hook fills it in where the agent passed none.

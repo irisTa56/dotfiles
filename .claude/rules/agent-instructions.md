@@ -4,7 +4,6 @@ paths:
   - "**/AGENTS.md"
   - "**/CLAUDE.md"
   - "**/CLAUDE.local.md"
-  - "**/.claude/INSTRUCTIONS.md"
   - "**/.claude/rules/*.md"
 ---
 

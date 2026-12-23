@@ -6,8 +6,8 @@ paths:
 
 # Writing Prose
 
-These rules apply to prose you write, and to substantial prose in conversation; the precise trigger lives in [~/.claude/CLAUDE.md](../CLAUDE.md#writing-prose).
-Behavioral principles (honesty, grounding claims) live there; this file covers prose-authoring specifics.
+These rules apply to prose you write, and to substantial prose in conversation; the precise trigger lives in [~/.claude/rules/agentic-work.md](agentic-work.md#writing-prose).
+Behavioral principles (honesty, grounding claims) live in [~/.claude/CLAUDE.md](../CLAUDE.md#core-principles); this file covers prose-authoring specifics.
 
 Apply them only to what you wrote.
 Do not sweep unrelated existing passages into the rewrite.
