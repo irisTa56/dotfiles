@@ -2,7 +2,7 @@
 
 ## Project Guidelines
 
-- This file loads only for sessions working inside this repository, so a rule that should hold in every project goes elsewhere: in a file of its own in `.claude/rules/` when it is path-scoped, and otherwise in `.claude/CLAUDE.md`, or in `.claude/rules/agentic-work.md` when it is about work done through Claude Code's tools.
+- This file loads only for sessions working inside this repository, so a rule that should hold in every project goes in `.claude/CLAUDE.md`, or in `.claude/rules/` when it is path-scoped or holds only in Claude Code.
 - `~/.claude/skills`, `~/.claude/rules`, and `~/.claude/CLAUDE.md` are symlinks into this repository, so editing what they point at changes agent behavior in every project rather than only here.
   - A worktree of this repository is not what those symlinks point at, so a skill, rule or the user-scoped instructions edited there are not what runs, even in that worktree's session.
 - `tasks/` is published: other repositories clone it through `task_config.includes` and run what is in it, so a file added there reaches them. What may go in it, and what happens to a file that should not, is in [tasks/README.md](tasks/README.md#writing-one).

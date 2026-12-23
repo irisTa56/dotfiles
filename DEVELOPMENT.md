@@ -6,7 +6,8 @@ Using it, from setting a Mac up to the routine commands and what each changes, i
 ## Agent Instructions
 
 - `CLAUDE.md` — this repository's own project instructions, loaded only for sessions working inside it.
-- `.claude/CLAUDE.md` — user-scoped rules that hold whatever tool the model runs in, symlinked to `~/.claude/CLAUDE.md`. Other chat assistants and programs take the file as it is, so it holds nothing specific to Claude Code.
+- `.claude/CLAUDE.md` — user-scoped rules that hold whatever tool the model runs in, symlinked to `~/.claude/CLAUDE.md`.
+  - Other chat assistants and programs take the file as it is, so a rule that holds only in Claude Code stays out of it.
 - `.claude/rules/` — path-scoped rules, loaded when Claude works with files matching each rule's `paths`, symlinked to `~/.claude/rules`.
   - `agentic-work.md`, the user-scoped rules for work done through Claude Code's tools, is the exception: it has no `paths`, so it loads in every session, after `CLAUDE.md`.
 
