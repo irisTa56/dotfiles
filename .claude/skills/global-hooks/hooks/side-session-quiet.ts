@@ -32,7 +32,7 @@ const quietEvent = ($: EngineInterface, text: string): string => {
 
 // Keeps a parent session from narrating its side sessions' progress, which the
 // user already reads in those sessions. The app's ask sits at the end of every
-// such prompt, where it outweighs the user-scoped CLAUDE.md rule saying the
+// such prompt, where it outweighs the agentic-work.md rule saying the
 // same. The turn still starts, so a step their results unblock goes on.
 export const register: Register = (on) => {
   on(
