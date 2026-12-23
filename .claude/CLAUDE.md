@@ -1,11 +1,10 @@
 # Instructions
 
 <!--
-The file imported here is also pasted as is into other chat assistants and handed to other programs' models, so it must stand on its own: keep maintainer notes about it here, and nothing in it that depends on this file.
-Claude Code loads it after this file rather than in place of the import line, so refer to its rules by name, not as "above".
+Claude Code loads the imported file after this one rather than in place of the import, so refer to its rules by name, not as "above".
 -->
 
-@conversation.md
+The rules in @conversation.md apply to all work, its Core Principles before anything in this file.
 
 ## Agentic work
 
