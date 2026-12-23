@@ -7,8 +7,9 @@ Using it, from setting a Mac up to the routine commands and what each changes, i
 
 - `CLAUDE.md` — this repository's own project instructions, loaded only for sessions working inside it.
 - `.claude/CLAUDE.md` — user-scoped principles (shareable), symlinked to `~/.claude/CLAUDE.md`.
-  - It imports `.claude/conversation.md`, the rules that assume nothing beyond a conversation, which other chat assistants and programs take as they are.
-  - Claude Code resolves the import from the symlink's target, so it needs no link of its own; `~/.claude/conversation.md` is linked to give those programs a path that does not depend on where this checkout is.
+  - It imports `.claude/INSTRUCTIONS.md`, the rules that hold whatever tool the model runs in, which other chat assistants and programs take as they are.
+  - It is not named `AGENTS.md`: in a project under the home directory with no `CLAUDE.md`, Claude Code also reads `~/.claude/AGENTS.md` as a project instruction, so the rules would load twice.
+  - Claude Code resolves the import from the symlink's target, so it needs no link of its own; `~/.claude/INSTRUCTIONS.md` is linked to give those programs a path that does not depend on where this checkout is.
 - `.claude/rules/` — path-scoped rules, loaded when Claude works with files matching each rule's `paths`, symlinked to `~/.claude/rules`.
 
 A session in a worktree of this repository also finds the worktree's own copies of `.claude/CLAUDE.md` and `.claude/rules/` as project instructions, which `.claude/settings.json` excludes through `claudeMdExcludes`, so the main checkout's, reached through those links, are the ones that load there.

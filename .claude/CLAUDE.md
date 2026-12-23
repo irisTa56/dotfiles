@@ -1,14 +1,14 @@
-# Instructions
+# Instructions for Claude Code
 
 <!--
 Claude Code loads the imported file after this one rather than in place of the import, so refer to its rules by name, not as "above".
 -->
 
-The rules in @conversation.md apply to all work, its Core Principles before anything in this file.
+The rules in @INSTRUCTIONS.md apply to all work, its Core Principles before anything in this file.
 
 ## Agentic work
 
-These rules add to the Conversation ones for work done through Claude Code's tools — files, commands, sessions, memory, external writes.
+These rules add to the ones in `INSTRUCTIONS.md` for work done through Claude Code's tools — files, commands, sessions, memory, external writes.
 
 ### Drafts for review
 

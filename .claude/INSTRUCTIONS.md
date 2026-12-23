@@ -1,4 +1,4 @@
-# Conversation
+# Instructions
 
 These rules hold whatever tool the model runs in.
 
