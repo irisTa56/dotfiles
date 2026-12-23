@@ -90,7 +90,7 @@ Follow one when the question needs it, because a question about a trade-off usua
 
 ```text
 bm_context(identifier="<path from the search result>",
-           project="k-boat-knowledge", since="1 year ago", max_related=100,
+           project="k-boat-knowledge", since="365d", max_related=100,
            compact=True, output_format="text")
 ```
 
