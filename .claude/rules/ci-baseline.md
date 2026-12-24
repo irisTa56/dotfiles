@@ -37,8 +37,12 @@ Secrets are scanned in three layers, each covering what the one before it cannot
 ## Code scanning
 
 - A repository with workflows, or with code in another language CodeQL supports, runs CodeQL through either default or advanced setup.
-  - Advanced setup is for a repository with a language slow to analyze. [Default setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types#about-default-setup) cannot skip a language by changed paths, so a pull request that touches none of that language still waits for its analysis.
-    - Dotfiles gives the slow language a workflow with a path filter, [codeql-rust.yml](../../.github/workflows/codeql-rust.yml), and the workflows one without, [codeql-actions.yml](../../.github/workflows/codeql-actions.yml).
+  - Advanced setup is for a repository with either of these:
+    - A language slow to analyze. [Default setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types#about-default-setup) cannot skip a language by changed paths, so a pull request that touches none of that language still waits for its analysis.
+      - Dotfiles gives the slow language a workflow with a path filter, [codeql-rust.yml](../../.github/workflows/codeql-rust.yml), and the workflows one without, [codeql-actions.yml](../../.github/workflows/codeql-actions.yml).
+    - JavaScript or TypeScript in a hidden directory other than `.github`. CodeQL [skips such a directory](https://github.com/github/codeql/blob/codeql-cli/v2.27.7/javascript/extractor/src/com/semmle/js/extractor/AutoBuild.java#L1183-L1189) unless the `paths` of its configuration names it, and default setup takes a configuration file only through [a repository property that an organization defines](https://docs.github.com/en/code-security/concepts/code-scanning/repository-properties), which a personal account's repository cannot have.
+      - Default setup drops a language it finds no code for and goes on passing, so compare the languages it analyzes with those the repository holds.
+      - Dotfiles names the directory in [codeql-javascript.yml](../../.github/workflows/codeql-javascript.yml).
 
 ## Scheduled runs
 
