@@ -63,5 +63,5 @@ Secrets are scanned in three layers, each covering what the one before it cannot
 
 ## Releases
 
-- A repository that publishes releases has [immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases) on, so a published release's tag and assets cannot be changed.
+- A repository that publishes releases has [immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases) on, so the tag and assets of a release published while the setting is on cannot be changed.
   - Its workflow attaches the assets to a draft release and only then publishes it, as [release.yml](../../.github/workflows/release.yml) in dotfiles does.
