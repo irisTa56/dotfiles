@@ -34,6 +34,12 @@ Secrets are scanned in three layers, each covering what the one before it cannot
   - `gitleaks/gitleaks-action` with `GITLEAKS_VERSION: latest` and `GITLEAKS_ENABLE_COMMENTS: "false"`. Its upstream limits are named in a comment, not worked around: a PR scan covers only the first 30 commits ([gitleaks-action#187](https://github.com/gitleaks/gitleaks-action/issues/187)) and skips what a merge commit brings in ([#236](https://github.com/gitleaks/gitleaks-action/issues/236)).
   - `trufflesecurity/trufflehog` with `--results=verified,unknown --fail-on-scan-errors`: the upstream-recommended results, plus failing when a commit could not be read rather than passing having scanned nothing.
 
+## Code scanning
+
+- A repository with workflows, or with code in another language CodeQL supports, runs CodeQL through either default or advanced setup.
+  - Advanced setup is for a repository with a language slow to analyze. [Default setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types#about-default-setup) cannot skip a language by changed paths, so a pull request that touches none of that language still waits for its analysis.
+    - Dotfiles gives the slow language a workflow with a path filter, [codeql-rust.yml](../../.github/workflows/codeql-rust.yml), and the workflows one without, [codeql-actions.yml](../../.github/workflows/codeql-actions.yml).
+
 ## Scheduled runs
 
 - `ci.yml` also runs weekly. Every job then meets the current release of its tools even when no pull request comes in, and both secret scans cover the whole history with their current rules.
@@ -43,6 +49,8 @@ Secrets are scanned in three layers, each covering what the one before it cannot
 ## Actions
 
 - Every action is pinned to a full commit SHA with its version in a trailing comment, as [GitHub's guidance](https://docs.github.com/en/actions/reference/security/secure-use) recommends, and Dependabot's `github-actions` entry moves the pins.
+  - The repository setting ["Require actions to be pinned to a full-length commit SHA"](https://docs.github.com/en/repositories/managing-your-repositorys-settings-and-features/enabling-features-for-your-repository/managing-github-actions-settings-for-a-repository) (`sha_pinning_required` in the API) is on, and enforces this. Without it, a change that references an action by tag still merges and runs once the required checks pass.
+    - It does not cover reusable workflows, which can still be referenced by tag.
 - Workflows grant `contents: read` and nothing more unless a job needs it.
 
 ## Dependency updates
@@ -52,3 +60,8 @@ Secrets are scanned in three layers, each covering what the one before it cannot
 - A group that takes every dependency of an ecosystem with a lockfile sets `update-types: ["minor", "patch"]`, so each major [arrives in a pull request of its own](https://docs.github.com/en/code-security/reference/supply-chain-security/dependabot-options-reference#groups--) and one that cannot land yet holds back only itself.
   - For Cargo, Dependabot [counts a 0.x crate's `y` bump as a major](https://github.com/dependabot/dependabot-core/blob/main/cargo/lib/dependabot/cargo/version.rb); for uv it [counts it as a minor](https://github.com/dependabot/dependabot-core/blob/main/updater/lib/dependabot/updater/semver_grouping_rules.rb), which stays in the group.
   - A `github-actions` group leaves majors in: auto-merge runs on `GITHUB_TOKEN`, which [cannot merge a second pull request](https://github.com/irisTa56/dotfiles/pull/301) that touches a workflow file another has just changed.
+
+## Releases
+
+- A repository that publishes releases has [immutable releases](https://docs.github.com/en/code-security/concepts/supply-chain-security/immutable-releases) on, so the tag and assets of a release published while the setting is on cannot be changed.
+  - Its workflow attaches the assets to a draft release and only then publishes it, as [release.yml](../../.github/workflows/release.yml) in dotfiles does.
