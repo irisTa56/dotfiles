@@ -37,7 +37,7 @@ Secrets are scanned in three layers, each covering what the one before it cannot
 ## Code scanning
 
 - A repository with workflows, or with code in another language CodeQL supports, runs CodeQL through either default or advanced setup.
-  - Advanced setup is for a repository with a language slow to analyze. Default setup [scans the pull requests](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types#about-default-setup) made against the default branch and cannot skip a language by changed paths, so one that touches none of that language still waits for its analysis.
+  - Advanced setup is for a repository with a language slow to analyze. [Default setup](https://docs.github.com/en/code-security/concepts/code-scanning/setup-types#about-default-setup) cannot skip a language by changed paths, so a pull request that touches none of that language still waits for its analysis.
     - Dotfiles gives the slow language a workflow with a path filter, [codeql-rust.yml](../../.github/workflows/codeql-rust.yml), and the workflows one without, [codeql-actions.yml](../../.github/workflows/codeql-actions.yml).
 
 ## Scheduled runs
