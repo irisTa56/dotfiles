@@ -1,9 +1,9 @@
 name: CodeQL (Actions)
 
-# Advanced setup in place of CodeQL default setup, split from codeql-rust.yml so that
-# only the Rust analysis carries a path filter. This one is quick and runs on every
-# pull request and push to main, as default setup did, plus weekly so main meets
-# this week's CodeQL queries.
+# Advanced setup in place of CodeQL default setup, split from codeql-rust.yml and
+# codeql-javascript.yml so that each of those carries a path filter of its own. This one
+# is quick and runs on every pull request and push to main, as default setup did, plus
+# weekly so main meets this week's CodeQL queries.
 
 on:
   pull_request:
