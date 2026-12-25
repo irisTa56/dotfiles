@@ -40,9 +40,11 @@ describe("a side-sessions event", () => {
   });
 
   // An empty reply is sent back by Claude Code with a request for output.
-  test("asks for a reply of one character rather than an empty one", async ($, on) => {
+  test("asks for a fixed line rather than an empty reply", async ($, on) => {
     const text = await submit($, on, EVENT);
-    expect(text).toContain("reply with exactly `。` and nothing else");
+    expect(text).toContain(
+      "reply with exactly `子セッションの通知を受信。` and nothing else",
+    );
     expect(text).not.toContain("no text");
   });
 

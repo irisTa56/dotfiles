@@ -14,10 +14,10 @@ const NOTE_ASK =
 const EVENT_ASK =
   /Otherwise tell the user the outcome in one or two lines \(with PR links if any\)\./g;
 
-// Asks for one character rather than none: Claude Code sends an empty reply
+// Asks for a fixed line rather than none: Claude Code sends an empty reply
 // back with a request for visible output, and the relay returns with it.
 const EVENT_REPLACEMENT =
-  "Otherwise, unless a note asks this session for something, reply with exactly `。` and nothing else: the user reads each session's report in that session, and an empty reply is sent back with a request for output.";
+  "Otherwise, unless a note asks this session for something, reply with exactly `子セッションの通知を受信。` and nothing else: the user reads each session's report in that session, and an empty reply is sent back with a request for output.";
 
 const EVENT = /<side-sessions-event>/;
 
