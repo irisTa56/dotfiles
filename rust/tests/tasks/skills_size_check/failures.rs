@@ -83,7 +83,7 @@ fn names_each_skill_past_the_limit_and_exits_1() {
 /// The line of a skill at `path` whose body is one code unit past the limit.
 fn past(path: &str) -> String {
     format!(
-        "{path}: {} UTF-16 code units, past the {LIMIT} a compaction re-attaches; shorten it, or move into references/ only what it reads at one moment, keeping in the body what a step needs before the body points there\n",
+        "{path}: {} UTF-16 code units, past the limit of {LIMIT}; shorten it, or move into references/ only what it reads at one moment, keeping in the body what a step needs before the body points there; where that would cost a rule or the reason for one, ask the user whether to raise the limit instead\n",
         LIMIT + 1
     )
 }

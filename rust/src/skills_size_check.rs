@@ -1,13 +1,21 @@
 //! `skills:size-check`: whether the body of each skill git tracks, its frontmatter left
-//! out, fits in what Claude Code re-attaches of an invoked skill after a compaction.
+//! out, is within the length limit.
 //!
 //! After a compaction, Claude Code re-attaches each skill the session invoked, cut
-//! short: its docs say to the first 5,000 tokens, and session transcripts show the cut
-//! at 20,000 characters. A rule past the cut is gone from the re-attached copy. Length
-//! is counted in UTF-16 code units, as JavaScript counts a string's, which is never
-//! fewer than its characters. The re-attached copy opens with a line naming the skill's
-//! directory, whose length depends on where the skill was loaded from, so the limit
-//! leaves room for it.
+//! short, and a rule past the cut is gone from the re-attached copy. The limit follows
+//! the cut [the docs state][docs], the first 5,000 tokens, taken as 20,000 UTF-16 code
+//! units because transcripts up to Claude Code 2.1.326 show different skills cut at
+//! exactly that length. It also keeps down the context a skill takes each time it is
+//! loaded or re-attached. It can be raised for a skill that cannot be shortened without
+//! losing a rule or the reason for one, on what transcripts show rather than what the
+//! docs promise: 2.1.354 kept a personal skill of 29,199 units whole, and 2.1.355 cut a
+//! bundled one at 60,000.
+//!
+//! Length is counted in UTF-16 code units, as JavaScript counts a string's. The
+//! re-attached copy opens with a line naming the skill's directory, whose length depends
+//! on where the skill was loaded from, so the limit leaves room for it.
+//!
+//! [docs]: https://code.claude.com/docs/en/skills#skill-content-lifecycle
 
 use std::ffi::OsStr;
 use std::fmt;
@@ -124,7 +132,7 @@ impl Request {
         match skill.length() {
             Ok(length) if length > LIMIT => {
                 Stream::Stderr.line(format_args!(
-                    "{shown}: {length} UTF-16 code units, past the {LIMIT} a compaction re-attaches; shorten it, or move into references/ only what it reads at one moment, keeping in the body what a step needs before the body points there"
+                    "{shown}: {length} UTF-16 code units, past the limit of {LIMIT}; shorten it, or move into references/ only what it reads at one moment, keeping in the body what a step needs before the body points there; where that would cost a rule or the reason for one, ask the user whether to raise the limit instead"
                 ));
                 false
             }

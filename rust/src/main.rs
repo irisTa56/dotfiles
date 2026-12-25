@@ -30,8 +30,7 @@ enum Task {
     /// Scan the commits a push is about to send for secrets with trufflehog, as a
     /// pre-push hook.
     SecretsPushScan(secrets_push_scan::Hook),
-    /// Check that the body of each skill git tracks fits in what a compaction
-    /// re-attaches.
+    /// Check that the body of each skill git tracks is within the length limit.
     SkillsSizeCheck(skills_size_check::Request),
     /// Check whether the upstream paths this repository pins have changed on their
     /// default branches.
