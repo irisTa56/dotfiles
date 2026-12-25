@@ -39,9 +39,13 @@ describe("a side-sessions event", () => {
     expect(text).not.toContain("mention the outcome to the user");
   });
 
-  test("asks for the turn to end without text", async ($, on) => {
+  // An empty reply is sent back by Claude Code with a request for output.
+  test("asks for a fixed line rather than an empty reply", async ($, on) => {
     const text = await submit($, on, EVENT);
-    expect(text).toContain("end the turn with no text");
+    expect(text).toContain(
+      "reply with exactly `子セッションの通知を受信。` and nothing else",
+    );
+    expect(text).not.toContain("no text");
   });
 
   test("still lets a note that asks this session for something be acted on", async ($, on) => {
