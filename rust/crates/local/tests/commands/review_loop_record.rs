@@ -185,19 +185,29 @@ fn selector_input_writes_the_brief_background_record_and_finding_bar_whole_into_
     );
 }
 
-// An empty or missing part would reach the selector as nothing to weigh, which it would
-// answer as though the record held nothing open; so the command stops, naming the part,
-// and leaves no file for a spawn to be handed.
+// Without its brief the selector has nothing to do, and an empty or missing record would
+// reach it as nothing to weigh, which it would answer as though nothing were open; so the
+// command stops, naming the part, and leaves no file for a spawn to be handed.
 #[test]
 fn selector_input_fails_naming_an_empty_or_missing_part_and_writes_nothing() {
-    for (test, empty) in [("empty-background", true), ("missing-background", false)] {
+    let brief: fn(&Fixture) -> PathBuf = Fixture::brief;
+    for (test, part, empty) in [
+        ("empty-brief", brief, true),
+        ("missing-brief", brief, false),
+        ("empty-background", Fixture::background, true),
+        ("missing-background", Fixture::background, false),
+    ] {
         let fixture = Fixture::new(test);
         Fixture::write(&fixture.brief(), "select\n");
-        if empty {
-            Fixture::write(&fixture.background(), "");
-        }
+        Fixture::write(&fixture.background(), "background\n");
         Fixture::write(&fixture.record(), "## Verdicts\n");
         Fixture::write(&fixture.finding_bar(), "bar\n");
+        let part = part(&fixture);
+        if empty {
+            Fixture::write(&part, "");
+        } else {
+            fs::remove_file(&part).expect("the part is removed");
+        }
 
         let run = fixture.run("review-loop-record-selector-input");
 
@@ -208,7 +218,7 @@ fn selector_input_fails_naming_an_empty_or_missing_part_and_writes_nothing() {
             "{test}: {stderr}"
         );
         assert!(
-            stderr.contains(&fixture.background().display().to_string()),
+            stderr.contains(&part.display().to_string()),
             "{test}: {stderr}"
         );
         assert_eq!(
