@@ -1,5 +1,5 @@
 //! `skills:size-check`: whether the body of each skill git tracks, its frontmatter left
-//! out, fits in what Claude Code's docs say a compaction re-attaches of an invoked skill.
+//! out, is within the length limit.
 //!
 //! After a compaction, Claude Code re-attaches each skill the session invoked, cut
 //! short, and a rule past the cut is gone from the re-attached copy. The limit follows

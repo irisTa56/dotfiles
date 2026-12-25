@@ -202,7 +202,7 @@ run = [
 # pins: a release pull request, and main until that release is published, pin one that
 # is not out yet, and this check gates both.
 [tasks."qa:rust:skills"]
-description = "Check that each tracked skill's body fits in what the docs say a compaction re-attaches"
+description = "Check that each tracked skill's body is within the length limit"
 run = "cargo run --manifest-path rust/Cargo.toml --locked --quiet -- skills-size-check"
 
 # The shared task, run by the subcommand built from the working tree for the reason

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-#MISE description="Fail where a tracked skill's body is past what the docs say a compaction re-attaches; --verbose prints each passing skill's length too"
+#MISE description="Fail where a tracked skill's body is past the length limit; --verbose prints each passing skill's length too"
 # What it checks, and what each exit code means, is in tasks/README.md under
 # "skills:size-check". The check itself is the dotfiles-tasks binary, built from rust/
 # and released from this repository; how the limit is set and counted is in
