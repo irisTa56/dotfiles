@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.15.0](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.14.0...dotfiles-tasks-v0.15.0) (2026-12-25)
+
+
+### Features
+
+* **skills-size-check:** offer raising the limit where shortening costs a rule ([#630](https://github.com/irisTa56/dotfiles/issues/630)) ([9a45c0f](https://github.com/irisTa56/dotfiles/commit/9a45c0fc4d2252234d8177a9fc9e57635bf36fa5))
+
 ## [0.14.0](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.13.4...dotfiles-tasks-v0.14.0) (2026-12-21)
 
 
