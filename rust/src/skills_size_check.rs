@@ -3,15 +3,14 @@
 //!
 //! After a compaction, Claude Code re-attaches each skill the session invoked, cut
 //! short, and a rule past the cut is gone from the re-attached copy. The limit follows
-//! the cut the docs state, the first 5,000 tokens, taken as 20,000 characters, where
-//! transcripts once showed it. They have since shown it at 60,000, which the docs do not
-//! state, so the limit stays at what is documented; that also keeps down the context a
-//! skill takes each time it is loaded or re-attached. Raising it, for a skill that cannot
-//! be shortened without losing a rule, has room up to the observed cut, on no documented
-//! guarantee. Length is counted in UTF-16 code units, as JavaScript counts a string's,
-//! which is never fewer than its characters. The re-attached copy opens with a line
-//! naming the skill's directory, whose length depends on where the skill was loaded from,
-//! so the limit leaves room for it.
+//! the cut the docs state, the first 5,000 tokens, taken as 20,000 characters, which also
+//! keeps down the context a skill takes each time it is loaded or re-attached. Raising
+//! it, for a skill that cannot be shortened without losing a rule, has room on no
+//! documented guarantee: transcripts of Claude Code 2.1.355 show the cut at 60,000.
+//! Length is counted in UTF-16 code units, as JavaScript counts a string's, which is
+//! never fewer than its characters. The re-attached copy opens with a line naming the
+//! skill's directory, whose length depends on where the skill was loaded from, so the
+//! limit leaves room for it.
 
 use std::ffi::OsStr;
 use std::fmt;
