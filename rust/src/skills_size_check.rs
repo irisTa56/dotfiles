@@ -7,8 +7,9 @@
 //! units because transcripts up to Claude Code 2.1.326 show different skills cut at
 //! exactly that length. It also keeps down the context a skill takes each time it is
 //! loaded or re-attached. It can be raised for a skill that cannot be shortened without
-//! losing a rule: transcripts of 2.1.355 show the cut at 60,000, though the docs do not
-//! promise more than the 5,000 tokens.
+//! losing a rule or the reason for one, on what transcripts show rather than what the
+//! docs promise: 2.1.354 kept a personal skill of 29,199 units whole, and 2.1.355 cut a
+//! bundled one at 60,000.
 //!
 //! Length is counted in UTF-16 code units, as JavaScript counts a string's. The
 //! re-attached copy opens with a line naming the skill's directory, whose length depends
