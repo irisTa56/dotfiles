@@ -25,7 +25,7 @@
   - the diff against that baseline, read as a whole.
 - **State it as an outcome**, the one the change is for; where the background also names the files the change touches, that describes the change and does not narrow the bound.
   - Where it holds several outcomes that could each land and be tested alone, such as running, notifying and reporting, put a split to the user before the first round, naming the parts, and wait for the answer, even where this change is itself one part of an earlier split: every round reads the whole change, so findings on one part keep the others open.
-    - Give each part a loop of its own, and run at the same time those that do not wait on another's fixes.
+    - Give each part a loop of its own; run at the same time those that do not depend on one another, and start one that depends on another once that one's loop has closed.
 - **Write the title the change would go up under** from the pinned purpose, in the form this repository's convention takes.
   - The record holds a title written from the purpose currently pinned and stated to the user; a resumed record's stands where that is the one it was written from.
   - Note it in the verdict section rather than the background: it is the loop's own bookkeeping, and nothing a reviewer does turns on it.
