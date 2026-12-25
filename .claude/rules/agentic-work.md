@@ -51,6 +51,7 @@ These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done
 
 ## Showing a change
 
+- Where work splits into branches the user will review at the same time, propose a session with its own worktree for each when proposing the split, before any of them is edited: the app's Changes pane shows a session only the branch its own folder is on.
 - Where the work is in a repository, commit each step — a review round, or the work of one instruction — so the step has a diff of its own and a state to return to.
 - Fix the comparison baseline first. Confirm with the user only when it is ambiguous whether they mean changes made within the session or changes from a baseline such as the main branch.
 - Restate a comment the user leaves on a line of a file before acting on it, with its text and `<sha> <path>:<line>` read off the commit the tree is then at, since your own edits land between the comment and the answer.
