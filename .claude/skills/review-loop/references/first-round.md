@@ -24,11 +24,13 @@
   - the workflow that invoked this loop;
   - the diff against that baseline, read as a whole.
 - **State it as an outcome**, the one the change is for; where the background also names the files the change touches, that describes the change and does not narrow the bound.
+  - Where it holds several outcomes that could each land and be tested alone, such as running, notifying and reporting, put a split to the user before the first round, naming the parts, and wait for the answer, even where this change is itself one part of an earlier split: every round reads the whole change, so findings on one part keep the others open.
+    - Give each part a loop of its own; run at the same time those that do not depend on one another, and start one that depends on another once that one's loop has closed.
 - **Write the title the change would go up under** from the pinned purpose, in the form this repository's convention takes.
   - The record holds a title written from the purpose currently pinned and stated to the user; a resumed record's stands where that is the one it was written from.
   - Note it in the verdict section rather than the background: it is the loop's own bookkeeping, and nothing a reviewer does turns on it.
   - It names what the change does at the grain the purpose does, since one that would equally name a change the purpose does not reach never stops fitting.
-- **Do not wait for a reply.** State the purpose and the title, with the background you composed, and carry on.
+- **Do not wait for a reply**, except on a split put to the user. State the purpose and the title, with the background you composed, and carry on.
 - **Fill the background** before the first round.
   - Enter a user's decision in their own words, quoted — an option they picked counts as the option's text — and anything you composed beyond them as the loop's inference: a paraphrase dressed as a user decision misleads every reviewer and would be shielded from re-judging.
   - Where the change is to follow a source elsewhere, as a port of another repository's change does, enter how closely it follows that source as a constraint: in the user's own words where they said how closely, and otherwise as the loop's inference that it matches the source except where this repository forces a difference, such as a name, path or reference it lacks, or a convention it holds throughout, and that any other difference is the user's to decide.
