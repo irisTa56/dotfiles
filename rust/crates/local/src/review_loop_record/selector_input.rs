@@ -13,11 +13,11 @@ use crate::failure;
 
 /// Write what the review-loop close's selector reads into a new file, and print its path.
 ///
-/// Writes the background, the verdict section and the finding-bar skill whole, each
-/// under a `===== <path> =====` line naming the file it came from, into a new file in the
-/// temporary directory, outside the record's directories, and prints that file's path.
-/// Fails, writing nothing, where any of the three is missing or empty. Run it in the
-/// checkout the loop reviews, just before spawning the selector.
+/// Writes the selector's brief, the background, the verdict section and the finding-bar
+/// skill whole, each under a `===== <path> =====` line naming the file it came from, into
+/// a new file in the temporary directory, outside the record's directories, and prints
+/// that file's path. Fails, writing nothing, where any of the four is missing or empty.
+/// Run it in the checkout the loop reviews, just before spawning the selector.
 #[derive(Debug, Args)]
 pub(crate) struct Request {}
 
@@ -40,16 +40,27 @@ impl Request {
 }
 
 impl Record {
+    /// The selector's brief, which the review-loop skill keeps as a reference of its own.
+    fn selector_brief(&self) -> PathBuf {
+        self.home
+            .join(".claude/skills/review-loop/references/selector-brief.md")
+    }
+
     /// The finding-bar skill, which the selector weighs each item against.
     fn finding_bar(&self) -> PathBuf {
         self.home.join(".claude/skills/finding-bar/SKILL.md")
     }
 
-    /// The background, the verdict section and finding-bar, each under a line naming
-    /// its path.
+    /// The brief, the background, the verdict section and finding-bar, each under a line
+    /// naming its path.
     fn selector_input(&self) -> Result<Vec<u8>, Failure> {
         let mut input = Vec::new();
-        for path in [self.background(), self.record(), self.finding_bar()] {
+        for path in [
+            self.selector_brief(),
+            self.background(),
+            self.record(),
+            self.finding_bar(),
+        ] {
             input.extend_from_slice(format!("===== {} =====\n\n", path.display()).as_bytes());
             input.extend(read(&path)?);
             input.push(b'\n');

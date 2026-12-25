@@ -137,14 +137,20 @@ impl Fixture {
     fn finding_bar(&self) -> PathBuf {
         self.home().join(".claude/skills/finding-bar/SKILL.md")
     }
+
+    fn brief(&self) -> PathBuf {
+        self.home()
+            .join(".claude/skills/review-loop/references/selector-brief.md")
+    }
 }
 
-// The selector gets the three files whole, each under the path it came from, in a file
-// outside both directories, since finding a record reads every file under them. What a
-// shell would expand reaches it as written.
+// The selector gets the four files whole, its brief first, each under the path it came
+// from, in a file outside the record's directories, since finding a record reads every
+// file under them. What a shell would expand reaches it as written.
 #[test]
-fn selector_input_writes_the_background_record_and_finding_bar_whole_into_a_new_file() {
+fn selector_input_writes_the_brief_background_record_and_finding_bar_whole_into_a_new_file() {
     let fixture = Fixture::new("selector-input");
+    Fixture::write(&fixture.brief(), "# Brief\n\nselect\n");
     Fixture::write(&fixture.background(), "background $0.00 \\v\n");
     Fixture::write(&fixture.record(), "## Verdicts\n\n$(cat x)\n");
     Fixture::write(&fixture.finding_bar(), "---\nname: finding-bar\n---\nbar\n");
@@ -167,9 +173,11 @@ fn selector_input_writes_the_background_record_and_finding_bar_whole_into_a_new_
     assert_eq!(
         fs::read_to_string(&written).expect("the input is written"),
         format!(
-            "===== {} =====\n\nbackground $0.00 \\v\n\n\
+            "===== {} =====\n\n# Brief\n\nselect\n\n\
+             ===== {} =====\n\nbackground $0.00 \\v\n\n\
              ===== {} =====\n\n## Verdicts\n\n$(cat x)\n\n\
              ===== {} =====\n\n---\nname: finding-bar\n---\nbar\n\n",
+            fixture.brief().display(),
             fixture.background().display(),
             fixture.record().display(),
             fixture.finding_bar().display(),
@@ -177,18 +185,29 @@ fn selector_input_writes_the_background_record_and_finding_bar_whole_into_a_new_
     );
 }
 
-// An empty or missing part would reach the selector as nothing to weigh, which it would
-// answer as though the record held nothing open; so the command stops, naming the part,
-// and leaves no file for a spawn to be handed.
+// Without its brief the selector has nothing to do, and an empty or missing record would
+// reach it as nothing to weigh, which it would answer as though nothing were open; so the
+// command stops, naming the part, and leaves no file for a spawn to be handed.
 #[test]
 fn selector_input_fails_naming_an_empty_or_missing_part_and_writes_nothing() {
-    for (test, empty) in [("empty-background", true), ("missing-background", false)] {
+    let brief: fn(&Fixture) -> PathBuf = Fixture::brief;
+    for (test, part, empty) in [
+        ("empty-brief", brief, true),
+        ("missing-brief", brief, false),
+        ("empty-background", Fixture::background, true),
+        ("missing-background", Fixture::background, false),
+    ] {
         let fixture = Fixture::new(test);
-        if empty {
-            Fixture::write(&fixture.background(), "");
-        }
+        Fixture::write(&fixture.brief(), "select\n");
+        Fixture::write(&fixture.background(), "background\n");
         Fixture::write(&fixture.record(), "## Verdicts\n");
         Fixture::write(&fixture.finding_bar(), "bar\n");
+        let part = part(&fixture);
+        if empty {
+            Fixture::write(&part, "");
+        } else {
+            fs::remove_file(&part).expect("the part is removed");
+        }
 
         let run = fixture.run("review-loop-record-selector-input");
 
@@ -199,7 +218,7 @@ fn selector_input_fails_naming_an_empty_or_missing_part_and_writes_nothing() {
             "{test}: {stderr}"
         );
         assert!(
-            stderr.contains(&fixture.background().display().to_string()),
+            stderr.contains(&part.display().to_string()),
             "{test}: {stderr}"
         );
         assert_eq!(
