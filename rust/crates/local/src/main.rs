@@ -13,7 +13,6 @@ mod git_sweep_branches;
 mod git_sync_base;
 mod mise_multi_upgrade;
 mod pr_head_why;
-mod pre_tool_use;
 mod program;
 mod reply_language_stop;
 mod review_loop_record;
@@ -37,7 +36,6 @@ struct Cli {
 /// One subcommand per command, each described by the doc comment of its request.
 #[derive(Debug, Subcommand)]
 enum Command {
-    AskEmailInRequest(pre_tool_use::ask_email_in_request::Request),
     Ccusage(ccusage::Request),
     DotfilesSetup(dotfiles_setup::Request),
     FindKboatRepoExportCatalog(find_kboat_repo::export_catalog::Request),
@@ -60,7 +58,6 @@ fn main() -> ExitCode {
     // A usage error exits 2 on stderr, and --help 0 on stdout, as clap's `Error::exit`
     // does; a write it cannot make there, as to a closed pipe, is dropped.
     let outcome = match Cli::parse().command {
-        Command::AskEmailInRequest(request) => request.run(),
         Command::Ccusage(request) => request.run(),
         Command::DotfilesSetup(request) => request.run(),
         Command::FindKboatRepoExportCatalog(request) => request.run(),
