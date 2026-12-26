@@ -49,7 +49,8 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 
 - Fix what each outcome leads to, the threshold a difference must clear, and what has to clear it: the interval of the difference for a stated statistic, built in a stated way, not the point estimate alone.
 - Fix what makes a run unusable, such as the load generator reaching its own limit or a service restarting mid-run, and have the check that runs after each run decide it, record it with its cause, and exit non-zero, so nobody judges a printed verdict; the next scheduled run goes ahead.
-  - Where a run hands a model material, such as a document or a tool result, have that check confirm from the run's record that all of it arrived: a harness can cut an oversized tool result to a preview, and the run still finishes with an answer.
+  - Where a run hands a model material, such as a document or a tool result, have that check confirm from the run's record that all of it arrived: a harness can [replace an oversized tool result with a file path](https://code.claude.com/docs/en/mcp#mcp-output-limits-and-warnings), and the run still finishes with an answer.
+    - Such a cut falls on the largest inputs, so the runs it spared cover only the smaller ones: fix the delivery in a revision rather than deciding from them.
 - A check that compares a run with an earlier value, such as a baseline step time, takes its limit from the run-to-run spread of that condition's earlier runs.
   - A percentage over one earlier run is not that spread.
   - Nor is a spread that leaves out what differs between the earlier value and this run, such as that of the iterations within a run, or that of runs from one session where the earlier value comes from another.
