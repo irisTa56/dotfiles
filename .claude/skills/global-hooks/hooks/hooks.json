@@ -1,17 +1,6 @@
 {
   "modules": ["./index.ts"],
   "hooks": {
-    "PreToolUse": [
-      {
-        "matcher": "Bash",
-        "hooks": [
-          {
-            "type": "command",
-            "command": "\"$HOME/.local/bin/dotfiles-local\" ask-email-in-request"
-          }
-        ]
-      }
-    ],
     "Stop": [
       {
         "hooks": [
