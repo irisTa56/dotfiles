@@ -243,9 +243,12 @@ run = [
   "apm install",
   # Read from the file Claude Code keeps user-scoped servers in: `claude mcp get`
   # starts the server to check it, and `add-json` fails on one already there.
+  # Claude Code starts the server without the uvx function in .zshenv that adds the
+  # release window, so the registered command carries the flag itself.
   '''
 jq -e '.mcpServers["basic-memory"]' ~/.claude.json >/dev/null 2>&1 \
-  || claude mcp add-json -s user basic-memory '{"command":"uvx","args":["basic-memory","mcp"]}'
+  || claude mcp add-json -s user basic-memory \
+    '{"command":"uvx","args":["--exclude-newer","1 day","basic-memory","mcp"]}'
 ''',
 ]
 
