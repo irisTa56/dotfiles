@@ -168,10 +168,7 @@ The same `hooks/hooks.json` names one function-hooks module under `modules`, `ho
 - `hooks/side-session-quiet.ts` replaces the desktop app's ask, in its note on a side session's turn, to report that session's outcome to the user.
 - `hooks/subagent-model.ts` runs the built-in Explore on Sonnet where the spawn names no model, asks the user before a subagent is passed a model above Sonnet, and passes a session `start_session` starts with no model the session's own.
 
-Beside the module, `hooks/hooks.json` registers two command hooks, subcommands of `dotfiles-local` under `rust/crates/local/src/`, each where a module's hook would not do:
-
-- `ask-email-in-request`, a PreToolUse hook, asks before a curl or wget call that carries the user's email address, heading the call's description with that cause.
-- `reply-language-stop`, a Stop hook, sends a final reply of the main conversation that is mostly English prose back once to be rewritten in Japanese.
+Beside the module, `hooks/hooks.json` registers one command hook, `reply-language-stop`, a subcommand of `dotfiles-local` under `rust/crates/local/src/`, where a module's hook would not do: a Stop hook that sends a final reply of the main conversation that is mostly English prose back once to be rewritten in Japanese.
 
 ### Subagent models and compaction
 
