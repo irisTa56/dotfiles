@@ -107,6 +107,8 @@ To take a fix released within the day, override the window for that command.
 - npm: `npm install --min-release-age=0`.
 - uv: `UV_EXCLUDE_NEWER=false uvx …`.
 - cargo: `CARGO_REGISTRY_GLOBAL_MIN_PUBLISH_AGE="0 seconds" cargo update -p <crate>`.
+- cargo-binstall: `BINSTALL_MIN_PUBLISH_AGE=0 cargo binstall <crate>`.
+  - For a `cargo:` tool in mise, which has a window of its own: `BINSTALL_MIN_PUBLISH_AGE=0 mise install --minimum-release-age 0s cargo:<crate>@latest`.
 - Hex, in a project: `HEX_COOLDOWN=0d mix deps.update <dep>`.
 - Hex, in a `Mix.install` script: `HEX_COOLDOWN=0d MIX_INSTALL_FORCE=1 elixir <script>`; without `MIX_INSTALL_FORCE` the script loads what it cached and resolves nothing.
 

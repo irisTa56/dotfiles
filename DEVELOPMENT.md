@@ -32,7 +32,7 @@ See [Homebrew discussion #1127](https://github.com/orgs/Homebrew/discussions/112
   - `dotfiles:setup` stores a random password where the command reads it, and [encrypts the config](https://rclone.org/docs/#configuration-encryption) with it, before any remote exists if need be; a remote added later with [`rclone config`](https://rclone.org/drive/) is saved encrypted.
   - What happens to a config encrypted with another password, and how to recover it, is in [README.md](README.md#rclone-remotes).
   - pitchfork daemons get the export only under a `general.shell` setting that the fragment's comment names.
-- It also defines the `uvx` and `uv` shell functions that give uv the [release window](#release-window).
+- It also gives uv, through the `uvx` and `uv` shell functions, and cargo-binstall, through an exported variable, the [release window](#release-window).
 
 ## Release window
 
@@ -50,6 +50,9 @@ A day is the default [mise](https://mise.jdx.dev/configuration/settings.html#min
   - It [applies when cargo resolves a project's dependencies](https://doc.rust-lang.org/cargo/reference/resolver.html#publish-age), as `cargo update`, `cargo add` and `cargo generate-lockfile` do.
   - `cargo install` ignores it for the crate it installs, taking that crate's newest release whatever the key says.
   - Only cargo 1.100 and later enforce it; an older one does not, and only some releases warn that they ignore the key.
+- cargo-binstall: `.zshenv` exports [`BINSTALL_MIN_PUBLISH_AGE`](https://github.com/cargo-bins/cargo-binstall/blob/main/HELP.md), since [`binstall.toml` has no key for it](https://github.com/cargo-bins/cargo-binstall/blob/main/crates/binstalk-manifests/src/binstall_settings.rs).
+  - It covers the crate being installed, but not one given by `--git` or `--manifest-path`, nor the dependencies built when cargo-binstall falls back to `cargo install`.
+  - mise runs cargo-binstall for a `cargo:` tool with the exact version it picked, so the two windows agree on `latest`, while a version under a day old that mise lets through, as one pinned exactly or in `mise.lock`, fails to install.
 - uv: [`exclude-newer`](https://docs.astral.sh/uv/reference/settings/#exclude-newer) covers only `uvx` and `uv tool`, through shell functions in `.zshenv`: uv writes a user-wide window into each project's `uv.lock`, which then fails `uv lock --check` for anyone locking without it ([astral-sh/uv#18775](https://github.com/astral-sh/uv/issues/18775)).
   - A project gets the window by setting `[tool.uv] exclude-newer = "1 day"` in its own `pyproject.toml`, which every checkout then shares.
   - Other uv commands get none, including a one-off `uv run --with <pkg>` and a script's inline dependencies, so run a one-off through `uvx --with <pkg>` instead.

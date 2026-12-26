@@ -39,6 +39,12 @@ export RCLONE_PASSWORD_COMMAND="/usr/bin/security find-generic-password -a rclon
 # mise, which runs this command again, and each level waits on the next.
 export MISE_GITHUB_CREDENTIAL_COMMAND="${HOMEBREW_PREFIX}/bin/gh auth token"
 
+# cargo-binstall's release window (DEVELOPMENT.md, "Release window"),
+# exported because its binstall.toml has no key for it.
+# A value already set stays, so an override given to one command
+# survives a zsh that command starts.
+export BINSTALL_MIN_PUBLISH_AGE="${BINSTALL_MIN_PUBLISH_AGE:-1 day}"
+
 # uv's release window (DEVELOPMENT.md, "Release window"),
 # given only where no project lock is written:
 # a user-wide one is baked into each project's uv.lock
