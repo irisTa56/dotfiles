@@ -56,6 +56,7 @@ A day is the default [mise](https://mise.jdx.dev/configuration/settings.html#min
 - uv: [`exclude-newer`](https://docs.astral.sh/uv/reference/settings/#exclude-newer) covers only `uvx` and `uv tool`, through shell functions in `.zshenv`: uv writes a user-wide window into each project's `uv.lock`, which then fails `uv lock --check` for anyone locking without it ([astral-sh/uv#18775](https://github.com/astral-sh/uv/issues/18775)).
   - A project gets the window by setting `[tool.uv] exclude-newer = "1 day"` in its own `pyproject.toml`, which every checkout then shares.
   - Other uv commands get none, including a one-off `uv run --with <pkg>` and a script's inline dependencies, so run a one-off through `uvx --with <pkg>` instead.
+  - A program that starts `uvx` itself, as an MCP client does, bypasses those functions, so its command passes `--exclude-newer "1 day"` itself, as the `basic-memory` registration in `mise.toml` does.
 - APM has none of its own, so [`skills:update`](#agent-skills) holds back a skill changed under a day ago.
 
 Overriding the window for one command is in [README.md](README.md#taking-a-release-under-a-day-old).

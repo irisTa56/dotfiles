@@ -86,7 +86,7 @@ Several of its steps write over what is there, so a hand edit to the files they 
     - Updates Hex and sets its release window in `~/.hex/hex.config`.
     - Encrypts rclone's config with a password it keeps in the login keychain.
   - `apm install` restores every skill to its pinned copy in `apm.lock.yaml`, [a gist-sourced skill's unpushed edit included](#agent-skills).
-  - It registers the `basic-memory` MCP server in Claude Code's user scope with `claude mcp add-json -s user basic-memory '{"command":"uvx","args":["basic-memory","mcp"]}'` when it is not there yet; another client is wired by hand.
+  - It registers the `basic-memory` MCP server in Claude Code's user scope with `claude mcp add-json -s user basic-memory '{"command":"uvx","args":["--exclude-newer","1 day","basic-memory","mcp"]}'` when it is not there yet; another client is wired by hand.
 
 ### Agent skills
 
