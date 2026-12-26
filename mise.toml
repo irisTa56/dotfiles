@@ -340,9 +340,6 @@ run = '~/.local/bin/dotfiles-local skills-push "$usage_name"'
 
 [tasks."skills:remove"]
 description = "Uninstall apm skill(s) from apm.yml, apm.lock.yaml, and .claude/skills/"
-# No cleanup step: the singular `target: claude` pin (not plural `targets:`) confines
-# `apm uninstall` to .claude/skills/, so it never leaves a stray .agents/skills/ to prune.
-# Keep the pin singular and don't re-add `rm -rf`.
 run = "apm uninstall"
 
 [tasks."skills:unmanaged"]

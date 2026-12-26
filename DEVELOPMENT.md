@@ -134,7 +134,7 @@ Most skills live under `.claude/skills/`, managed by [APM](https://github.com/mi
 
 - GitHub Copilot [also reads `.claude/skills/`](https://docs.github.com/en/copilot/how-tos/copilot-cli/customize-copilot/add-skills), so this single directory serves both the primary Claude setup and Copilot as a secondary client.
 - `apm.yml` declares the packages and `apm.lock.yaml` pins the resolved commits and content hashes.
-- `apm.yml` sets the singular `target:` key and an empty `executables.allow`, and its comments say why each matters.
+- `apm.yml` sets an empty `executables.allow`, and its comment says why.
 - APM has no release window, so `skills:update` gives skills the one the other package managers have here ([Release window](#release-window)).
   - It holds back a skill whose path last changed in a pull request merged under a day ago, going by GitHub's merge time since a commit's own date is whatever its author set.
   - It also holds one when GitHub lists no such pull request for its last commit, though the list can miss one, so that hold is for checking by hand.
