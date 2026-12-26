@@ -1,6 +1,6 @@
 lockfile_version: '4'
-generated_at: '2026-12-18T09:41:45.724636+00:00'
-apm_version: 0.41.0
+generated_at: '2026-12-26T05:02:19.933145+00:00'
+apm_version: 1.0.0
 manifest_targets:
 - claude
 dependencies:
@@ -55,50 +55,81 @@ dependencies:
 - repo_url: basicmachines-co/basic-memory
   name: memory-curate
   host: github.com
-  resolved_commit: 27e6a155dc6b4149f53dfc921d5df46b8d198db2
-  version: unknown
+  resolved_commit: 51036fbadc850dc1686dcb9c22df76885d153201
+  resolved_ref: v1.1.0
+  version: 1.1.0
   virtual_path: skills/memory-curate
   is_virtual: true
   package_type: claude_skill
   deployed_files:
   - .claude/skills/memory-curate
+  - .claude/skills/memory-curate/LICENSE
   - .claude/skills/memory-curate/SKILL.md
   deployed_file_hashes:
-    .claude/skills/memory-curate/SKILL.md: sha256:9983b502ab0dccbe583ec4c0eb4a8506dc613e7cdd24001ae051ec6901ff1da0
-  content_hash: sha256:0225c06fceed91d57faffdc9cd9c2a06affc92d93d3ebec176d1036bf5c7438f
+    .claude/skills/memory-curate/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+    .claude/skills/memory-curate/SKILL.md: sha256:6f52cbe22340ea1c0c591bca7d698c9107cb7a116f4e236a0035eaad43495c2c
+  content_hash: sha256:e865ae2fd5818905c37625567c27132841f814b3e0f78c2ea9cec12dbef02531
+  constraint: ^1.0.0
+  resolved_tag: v1.1.0
+  resolved_at: '2026-12-26T05:02:18+00:00'
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
 - repo_url: basicmachines-co/basic-memory
   name: memory-defrag
   host: github.com
-  resolved_commit: 27e6a155dc6b4149f53dfc921d5df46b8d198db2
-  version: unknown
+  resolved_commit: 51036fbadc850dc1686dcb9c22df76885d153201
+  resolved_ref: v1.1.0
+  version: 1.1.0
   virtual_path: skills/memory-defrag
   is_virtual: true
   package_type: claude_skill
   deployed_files:
   - .claude/skills/memory-defrag
+  - .claude/skills/memory-defrag/LICENSE
   - .claude/skills/memory-defrag/SKILL.md
   deployed_file_hashes:
-    .claude/skills/memory-defrag/SKILL.md: sha256:ce5b06350c6ad187f58a278530cf98b1217f37d233acf00f3328d93e151fbc9c
-  content_hash: sha256:816cb995bd264ca322e75b2e2301dd03366d76b5371500060d3a594448d336cf
+    .claude/skills/memory-defrag/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+    .claude/skills/memory-defrag/SKILL.md: sha256:daa33ea2d5b3c64928e4383e2a6db884953599de1ef3d6cf0d2c90b4044f2fb0
+  content_hash: sha256:88db31ed624e81c3639e520b14682387863bbe927ec2480b57acd53ff9e1cfd1
+  constraint: ^1.0.0
+  resolved_tag: v1.1.0
+  resolved_at: '2026-12-26T05:02:18+00:00'
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
 - repo_url: basicmachines-co/basic-memory
   name: memory-ingest
   host: github.com
-  resolved_commit: 27e6a155dc6b4149f53dfc921d5df46b8d198db2
-  version: unknown
+  resolved_commit: 51036fbadc850dc1686dcb9c22df76885d153201
+  resolved_ref: v1.1.0
+  version: 1.1.0
   virtual_path: skills/memory-ingest
   is_virtual: true
   package_type: claude_skill
   deployed_files:
   - .claude/skills/memory-ingest
+  - .claude/skills/memory-ingest/LICENSE
   - .claude/skills/memory-ingest/SKILL.md
   deployed_file_hashes:
-    .claude/skills/memory-ingest/SKILL.md: sha256:e82c150d7dafe2988603d0a43e5ab2a4d63f5be7b0c86b339b84caf8b1be5d58
-  content_hash: sha256:315475ffd5aaefce0942026285709b1e0dd33f36558b64c839af79c891635beb
+    .claude/skills/memory-ingest/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+    .claude/skills/memory-ingest/SKILL.md: sha256:9685572e259a413a85043382add46ab24491b92842cbc2e8ab3d82afbc7e9824
+  content_hash: sha256:6b49cf20b35721d919a722148e5797bd5369fb9241d00163df30cb494f733853
+  constraint: ^1.0.0
+  resolved_tag: v1.1.0
+  resolved_at: '2026-12-26T05:02:18+00:00'
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
 - repo_url: basicmachines-co/basic-memory
   name: memory-notes
   host: github.com
-  resolved_commit: ecc61d9fc8044215f2a39232abdf3586ff79eb40
-  version: unknown
+  resolved_commit: 51036fbadc850dc1686dcb9c22df76885d153201
+  resolved_ref: v1.1.0
+  version: 1.1.0
   virtual_path: skills/memory-notes
   is_virtual: true
   package_type: claude_skill
@@ -108,8 +139,11 @@ dependencies:
   - .claude/skills/memory-notes/SKILL.md
   deployed_file_hashes:
     .claude/skills/memory-notes/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
-    .claude/skills/memory-notes/SKILL.md: sha256:8ea028a47567e601ed17aef5da68b6e006fbc08c32df28357db05c810ec7b598
-  content_hash: sha256:8266920250f35d0ec8f5c44824c82a0c1610d463e480fdd0e6f0e39cbcde131a
+    .claude/skills/memory-notes/SKILL.md: sha256:5316b251d7ab910ca31b3ca067a81eca709ad05bf70bf10e155398a4c7330449
+  content_hash: sha256:4afd114efcf9bdbd27a8012f56f5fcc5180f6cd8d3c515e7302bff41746778c4
+  constraint: ^1.0.0
+  resolved_tag: v1.1.0
+  resolved_at: '2026-12-26T05:02:18+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -124,6 +158,7 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .claude/skills/draw-io-diagram-generator
+  - .claude/skills/draw-io-diagram-generator/LICENSE
   - .claude/skills/draw-io-diagram-generator/SKILL.md
   - .claude/skills/draw-io-diagram-generator/assets/templates/architecture.drawio
   - .claude/skills/draw-io-diagram-generator/assets/templates/er-diagram.drawio
@@ -138,6 +173,7 @@ dependencies:
   - .claude/skills/draw-io-diagram-generator/scripts/add-shape.py
   - .claude/skills/draw-io-diagram-generator/scripts/validate-drawio.py
   deployed_file_hashes:
+    .claude/skills/draw-io-diagram-generator/LICENSE: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
     .claude/skills/draw-io-diagram-generator/SKILL.md: sha256:0d5d86c1fe7dc596f9bb7058291469cf5671ab55fcfeabce8451eb513a705868
     .claude/skills/draw-io-diagram-generator/assets/templates/architecture.drawio: sha256:b75427c47b381887650d60c9be74269b305e68bc418c349535e0b9c8311583ed
     .claude/skills/draw-io-diagram-generator/assets/templates/er-diagram.drawio: sha256:87916374e712c64bce81187ec58ef990a8f55e7f656614debf3e375089159575
@@ -152,6 +188,10 @@ dependencies:
     .claude/skills/draw-io-diagram-generator/scripts/add-shape.py: sha256:7b841276a0801fa3016e2058c1fb03cd57126f7675fc617f6b931de34b9bd8b0
     .claude/skills/draw-io-diagram-generator/scripts/validate-drawio.py: sha256:797cffe7564935a15889b278f8cab7e1a242a8af68cb029c65599260962804e9
   content_hash: sha256:e8308035799f8198e2a7245ff987c6911d8e042828ecbe63f93f21a5719179b1
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
 - repo_url: github/awesome-copilot
   name: drawio
   host: github.com
@@ -162,14 +202,20 @@ dependencies:
   package_type: claude_skill
   deployed_files:
   - .claude/skills/drawio
+  - .claude/skills/drawio/LICENSE
   - .claude/skills/drawio/SKILL.md
   - .claude/skills/drawio/scripts/drawio-to-png.mjs
   - .claude/skills/drawio/scripts/package.json
   deployed_file_hashes:
+    .claude/skills/drawio/LICENSE: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
     .claude/skills/drawio/SKILL.md: sha256:b7ea3e77d64adb6ae4ab5f08c0f7dbe9b238f7033486523e8cc324f80e649256
     .claude/skills/drawio/scripts/drawio-to-png.mjs: sha256:ddf888061284c38fe7c4f6838c62dd342f16d26beb3f666c54287f5a2f362461
     .claude/skills/drawio/scripts/package.json: sha256:4f0671a98161a586df441fbe4de3bdb6c52797b71a9810752c27699f18991525
   content_hash: sha256:61a8ef4f0805f44a5fd06b809dd7342da7c6f579eca52583cc8f549a7aa8dd71
+  carried_licenses:
+  - path: LICENSE
+    source: LICENSE
+    hash: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
 - repo_url: irisTa56/4f4492cc558997fae5692cb3b5137f6a
   alias: japanese-tech-writing
   name: japanese-tech-writing
@@ -360,6 +406,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/draw-io-diagram-generator/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - github/awesome-copilot/skills/draw-io-diagram-generator
+  active_owner: github/awesome-copilot/skills/draw-io-diagram-generator
+  content_hash: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
+- kind: project-relative
+  target: claude
   value: .claude/skills/draw-io-diagram-generator/SKILL.md
   runtime: null
   scope: project
@@ -486,6 +541,15 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/drawio/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - github/awesome-copilot/skills/drawio
+  active_owner: github/awesome-copilot/skills/drawio
+  content_hash: sha256:e32449d23085399adc1222f7a17408b730550258e51627c153cb108ca9955823
+- kind: project-relative
+  target: claude
   value: .claude/skills/drawio/SKILL.md
   runtime: null
   scope: project
@@ -576,13 +640,22 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/memory-curate/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - basicmachines-co/basic-memory/skills/memory-curate
+  active_owner: basicmachines-co/basic-memory/skills/memory-curate
+  content_hash: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+- kind: project-relative
+  target: claude
   value: .claude/skills/memory-curate/SKILL.md
   runtime: null
   scope: project
   owners:
   - basicmachines-co/basic-memory/skills/memory-curate
   active_owner: basicmachines-co/basic-memory/skills/memory-curate
-  content_hash: sha256:9983b502ab0dccbe583ec4c0eb4a8506dc613e7cdd24001ae051ec6901ff1da0
+  content_hash: sha256:6f52cbe22340ea1c0c591bca7d698c9107cb7a116f4e236a0035eaad43495c2c
 - kind: project-relative
   target: claude
   value: .claude/skills/memory-defrag
@@ -594,13 +667,22 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/memory-defrag/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - basicmachines-co/basic-memory/skills/memory-defrag
+  active_owner: basicmachines-co/basic-memory/skills/memory-defrag
+  content_hash: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+- kind: project-relative
+  target: claude
   value: .claude/skills/memory-defrag/SKILL.md
   runtime: null
   scope: project
   owners:
   - basicmachines-co/basic-memory/skills/memory-defrag
   active_owner: basicmachines-co/basic-memory/skills/memory-defrag
-  content_hash: sha256:ce5b06350c6ad187f58a278530cf98b1217f37d233acf00f3328d93e151fbc9c
+  content_hash: sha256:daa33ea2d5b3c64928e4383e2a6db884953599de1ef3d6cf0d2c90b4044f2fb0
 - kind: project-relative
   target: claude
   value: .claude/skills/memory-ingest
@@ -612,13 +694,22 @@ deployments:
   content_hash: null
 - kind: project-relative
   target: claude
+  value: .claude/skills/memory-ingest/LICENSE
+  runtime: null
+  scope: project
+  owners:
+  - basicmachines-co/basic-memory/skills/memory-ingest
+  active_owner: basicmachines-co/basic-memory/skills/memory-ingest
+  content_hash: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
+- kind: project-relative
+  target: claude
   value: .claude/skills/memory-ingest/SKILL.md
   runtime: null
   scope: project
   owners:
   - basicmachines-co/basic-memory/skills/memory-ingest
   active_owner: basicmachines-co/basic-memory/skills/memory-ingest
-  content_hash: sha256:e82c150d7dafe2988603d0a43e5ab2a4d63f5be7b0c86b339b84caf8b1be5d58
+  content_hash: sha256:9685572e259a413a85043382add46ab24491b92842cbc2e8ab3d82afbc7e9824
 - kind: project-relative
   target: claude
   value: .claude/skills/memory-notes
@@ -645,7 +736,7 @@ deployments:
   owners:
   - basicmachines-co/basic-memory/skills/memory-notes
   active_owner: basicmachines-co/basic-memory/skills/memory-notes
-  content_hash: sha256:8ea028a47567e601ed17aef5da68b6e006fbc08c32df28357db05c810ec7b598
+  content_hash: sha256:5316b251d7ab910ca31b3ca067a81eca709ad05bf70bf10e155398a4c7330449
 - kind: project-relative
   target: claude
   value: .claude/skills/rust-best-practices

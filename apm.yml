@@ -15,10 +15,12 @@ executables:
 dependencies:
   apm:
   - anthropics/skills/skills/skill-creator
-  - basicmachines-co/basic-memory/skills/memory-curate
-  - basicmachines-co/basic-memory/skills/memory-defrag
-  - basicmachines-co/basic-memory/skills/memory-ingest
-  - basicmachines-co/basic-memory/skills/memory-notes
+  # A release range, not the default branch: these name the tools of the basic-memory MCP
+  # server, which runs the latest release, and upstream documents unreleased tools on main.
+  - basicmachines-co/basic-memory/skills/memory-curate#^1.0.0
+  - basicmachines-co/basic-memory/skills/memory-defrag#^1.0.0
+  - basicmachines-co/basic-memory/skills/memory-ingest#^1.0.0
+  - basicmachines-co/basic-memory/skills/memory-notes#^1.0.0
   - github/awesome-copilot/skills/draw-io-diagram-generator
   - github/awesome-copilot/skills/drawio
   - mattpocock/skills/skills/productivity/handoff
