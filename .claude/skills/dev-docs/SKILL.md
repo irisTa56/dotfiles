@@ -137,7 +137,6 @@ If you notice it in plan mode, say so rather than presenting a plan that routes 
 
 Revise the phase plan and commit the revision, so the diff shows what changed.
 If the direction itself changes, research again and settle the new direction with the person as [Starting a phase](#starting-a-phase) does, then write a new ADR that supersedes the old one.
-The old one's status line is the only part of it that changes.
 
 The revision lands on the main branch in a pull request of its own, as the plan did, whether or not implementation has started.
 It merges before any pull request whose code rests on it, including code already written when the revision turned out to be needed.
