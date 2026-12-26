@@ -23,11 +23,10 @@ A defect a change introduces often shows at a line the diff leaves untouched, wh
 ## Built-in reviews, where asked
 
 Where the invoking side asks for the built-in reviews, run Claude Code's own review skills through the Skill tool before raising anything, so the angles they carry, which Claude Code keeps current, underlie what follows here.
-Neither takes the baseline you were given; each reads a range of its own.
 
 - `code-review`, with `${CLAUDE_EFFORT}` as its first argument: the effort this review runs at, passed so the skill neither falls back to a level someone last typed nor reaches past this one.
-  - In your working directory's work tree it reads the branch against its upstream, else `main`, else only the last commit, adding uncommitted changes.
-  - Where the change sits in another work tree, as when it lives in another worktree or repository, pass that work tree's path after the effort, and it reads the branch there instead.
+  - After the effort, pass `<baseline>...HEAD plus uncommitted changes`, with the baseline you were given filled in, so it reads your range rather than one of its own.
+  - Where the change sits in another work tree, as when it lives in another worktree or repository, pass that work tree's path between the effort and that range.
 - `security-review`, where the change reaches anything besides prose, since it reads no documentation, and sits in your working directory's work tree, since it is given no path and reads only the commits ahead of `origin/HEAD` there.
 
 What they return are candidates, not findings: hold each to the bar below and check it as you would your own before raising it, and raise one they share with you once.
