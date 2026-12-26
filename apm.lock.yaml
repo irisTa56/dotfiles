@@ -1,5 +1,5 @@
 lockfile_version: '4'
-generated_at: '2026-12-26T05:02:19.933145+00:00'
+generated_at: '2026-12-26T05:17:39.230542+00:00'
 apm_version: 1.0.0
 manifest_targets:
 - claude
@@ -69,9 +69,9 @@ dependencies:
     .claude/skills/memory-curate/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
     .claude/skills/memory-curate/SKILL.md: sha256:6f52cbe22340ea1c0c591bca7d698c9107cb7a116f4e236a0035eaad43495c2c
   content_hash: sha256:e865ae2fd5818905c37625567c27132841f814b3e0f78c2ea9cec12dbef02531
-  constraint: ^1.0.0
+  constraint: '>=1.0.0'
   resolved_tag: v1.1.0
-  resolved_at: '2026-12-26T05:02:18+00:00'
+  resolved_at: '2026-12-26T05:17:37+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -93,9 +93,9 @@ dependencies:
     .claude/skills/memory-defrag/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
     .claude/skills/memory-defrag/SKILL.md: sha256:daa33ea2d5b3c64928e4383e2a6db884953599de1ef3d6cf0d2c90b4044f2fb0
   content_hash: sha256:88db31ed624e81c3639e520b14682387863bbe927ec2480b57acd53ff9e1cfd1
-  constraint: ^1.0.0
+  constraint: '>=1.0.0'
   resolved_tag: v1.1.0
-  resolved_at: '2026-12-26T05:02:18+00:00'
+  resolved_at: '2026-12-26T05:17:37+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -117,9 +117,9 @@ dependencies:
     .claude/skills/memory-ingest/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
     .claude/skills/memory-ingest/SKILL.md: sha256:9685572e259a413a85043382add46ab24491b92842cbc2e8ab3d82afbc7e9824
   content_hash: sha256:6b49cf20b35721d919a722148e5797bd5369fb9241d00163df30cb494f733853
-  constraint: ^1.0.0
+  constraint: '>=1.0.0'
   resolved_tag: v1.1.0
-  resolved_at: '2026-12-26T05:02:18+00:00'
+  resolved_at: '2026-12-26T05:17:37+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
@@ -141,9 +141,9 @@ dependencies:
     .claude/skills/memory-notes/LICENSE: sha256:8486a10c4393cee1c25392769ddd3b2d6c242d6ec7928e1414efff7dfb2f07ef
     .claude/skills/memory-notes/SKILL.md: sha256:5316b251d7ab910ca31b3ca067a81eca709ad05bf70bf10e155398a4c7330449
   content_hash: sha256:4afd114efcf9bdbd27a8012f56f5fcc5180f6cd8d3c515e7302bff41746778c4
-  constraint: ^1.0.0
+  constraint: '>=1.0.0'
   resolved_tag: v1.1.0
-  resolved_at: '2026-12-26T05:02:18+00:00'
+  resolved_at: '2026-12-26T05:17:37+00:00'
   carried_licenses:
   - path: LICENSE
     source: LICENSE
