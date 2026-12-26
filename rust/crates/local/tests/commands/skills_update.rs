@@ -33,8 +33,8 @@ dependencies:
   repo_url: me/abc
 ";
 
-/// A lockfile with a skill pinned to a version range, which apm installs from the
-/// repository's latest release rather than from its default branch.
+/// A lockfile with a skill given a version range, which apm installs from a version tag
+/// rather than from the default branch.
 const RELEASE_LOCK: &str = "\
 dependencies:
 - name: old

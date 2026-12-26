@@ -26,9 +26,9 @@ use crate::program::{self, Program};
 /// default branch, which GitHub records, since a commit's own date is whatever its
 /// author set. A commit GitHub lists no such pull request for is held too, though the
 /// list can miss one, so that hold is for checking by hand. A skill apm.yml gives a
-/// version range comes from a release instead, so its time is when the repository's
-/// latest release was published. `apm update <package>` followed by `apm install` is the
-/// way past a hold.
+/// version range is installed from a version tag instead, so its time is when the
+/// repository's latest release was published. `apm update <package>` followed by
+/// `apm install` is the way past a hold.
 #[derive(Debug, Args)]
 pub(crate) struct Request {
     /// The skills to update, as `apm update` names them [default: every one]. Every
@@ -178,8 +178,9 @@ struct Dependency {
     source: Source,
     /// The path to it within its repository, absent for a whole repository.
     virtual_path: Option<String>,
-    /// Whether apm.yml gives it a version range, which apm resolves to a release.
-    released: bool,
+    /// Whether apm.yml gives it a version range, which apm resolves to a version tag
+    /// rather than the default branch.
+    ranged: bool,
 }
 
 enum Source {
@@ -217,7 +218,7 @@ impl Dependency {
             name,
             source,
             virtual_path: entry.virtual_path().map(str::to_owned),
-            released: entry.constraint().is_some(),
+            ranged: entry.constraint().is_some(),
         })
     }
 
@@ -238,7 +239,7 @@ impl Dependency {
         let Source::Repository { repo_url } = &self.source else {
             return Ok(None);
         };
-        let (event, held_for, answer) = if self.released {
+        let (event, held_for, answer) = if self.ranged {
             (
                 "latest release",
                 "latest release published",
@@ -290,8 +291,8 @@ impl Dependency {
     }
 }
 
-/// When the latest release of `repo_url` was published, or the reason to hold a skill that
-/// comes from it where GitHub does not say.
+/// When the latest release of `repo_url` was published, or the reason to hold a skill
+/// installed from its version tags where GitHub does not say.
 fn latest_release(repo_url: &str) -> Result<Result<String, String>, Failure> {
     GithubQuery {
         path: format!("repos/{repo_url}/releases/latest"),

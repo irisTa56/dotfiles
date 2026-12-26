@@ -135,7 +135,7 @@ Most skills live under `.claude/skills/`, managed by [APM](https://github.com/mi
 - APM has no release window, so `skills:update` gives skills the one the other package managers have here ([Release window](#release-window)).
   - It holds back a skill whose path last changed in a pull request merged under a day ago, going by GitHub's merge time since a commit's own date is whatever its author set.
   - It also holds one when GitHub lists no such pull request for its last commit, though the list can miss one, so that hold is for checking by hand.
-  - A skill that `apm.yml` gives a version range comes from a release rather than the default branch, so it is held by when the repository's latest release was published.
+  - A skill that `apm.yml` gives a version range is installed from the newest version tag in that range rather than the default branch, so it is held by when the repository's latest release was published, which misses a newer tag that has no release.
 - A skill only some repositories want is installed here all the same and turned off for every project: `.config/claude/settings.json` sets it to `"off"` under [`skillOverrides`](https://code.claude.com/docs/en/skills#override-skill-visibility-from-settings), which hides it from Claude and from the `/` menu, and a repository that wants it sets it to `"on"` in its own `.claude/settings.json`.
   - `rust-best-practices` is one, since its advice is for Rust code alone.
 
