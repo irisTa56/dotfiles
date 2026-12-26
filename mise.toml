@@ -240,6 +240,10 @@ run = [
   # the steps after it do not run.
   { task = "local:install" },
   { task = "dotfiles:setup" },
+  # `targets:` in apm.yml does not stop `apm install` from also deploying for the tools it
+  # finds in the home directory: it copies the APM skills to .agents/skills/, which git does
+  # not show. This opts the clone out.
+  "apm targets remove --local copilot cursor gemini",
   # Restores every skill to its pinned copy, over a gist skill's edit not yet pushed too.
   "apm install",
   # Read from the file Claude Code keeps user-scoped servers in: `claude mcp get`
@@ -340,9 +344,6 @@ run = '~/.local/bin/dotfiles-local skills-push "$usage_name"'
 
 [tasks."skills:remove"]
 description = "Uninstall apm skill(s) from apm.yml, apm.lock.yaml, and .claude/skills/"
-# No cleanup step: the singular `target: claude` pin (not plural `targets:`) confines
-# `apm uninstall` to .claude/skills/, so it never leaves a stray .agents/skills/ to prune.
-# Keep the pin singular and don't re-add `rm -rf`.
 run = "apm uninstall"
 
 [tasks."skills:unmanaged"]
