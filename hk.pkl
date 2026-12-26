@@ -1,5 +1,5 @@
-amends "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Config.pkl"
-import "package://github.com/jdx/hk/releases/download/v2.13.0/hk@2.13.0#/Builtins.pkl"
+amends "hk:/Config.pkl"
+import "hk:/Builtins.pkl"
 
 // Every check lives here. A file that a check's result depends on, its config and the
 // mise.toml that pins its tool included, selects that check, so a commit that changes
