@@ -240,10 +240,6 @@ run = [
   # the steps after it do not run.
   { task = "local:install" },
   { task = "dotfiles:setup" },
-  # `targets:` in apm.yml does not stop `apm install` from also deploying for the tools it
-  # finds in the home directory: it copies the APM skills to .agents/skills/, which git does
-  # not show. This opts this checkout out of the three named here.
-  "apm targets remove --local copilot cursor gemini",
   # Restores every skill to its pinned copy, over a gist skill's edit not yet pushed too.
   "apm install",
   # Read from the file Claude Code keeps user-scoped servers in: `claude mcp get`
