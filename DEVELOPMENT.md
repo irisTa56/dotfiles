@@ -91,7 +91,9 @@ A command that runs unattended, or whose caller does not start zsh, is one in `~
 - The shell checks in `hk.pkl` reach only `.sh` files, so they do not reach a script written out as `content`, and an edit to one reaches `~/.local/bin` only at the next `mise dot apply` or `mise bootstrap`.
 
 The shared tasks under `tasks/`, which other repositories run, follow [their own rules](tasks/README.md#writing-one) instead.
-So do Claude Code's PreToolUse hooks: each goes in the `global-hooks` module with TypeScript tests, asking in `tool.check` and rewriting the call's input in `tool.call`, unless one hook has to rewrite the input and ask together, which auto mode refuses from a module; that one is a command hook, a subcommand of `dotfiles-local`, as the header of [`ask_email_in_request.rs`](rust/crates/local/src/pre_tool_use/ask_email_in_request.rs) explains.
+So do Claude Code's PreToolUse hooks: each goes in the `global-hooks` module with TypeScript tests, asking in `tool.check` and rewriting the call's input in `tool.call`.
+Auto mode [can refuse a call whose input the module changed](https://github.com/irisTa56/dotfiles/pull/473) after it reviewed the call, which `hooks/subagent-model.ts` accepts.
+A hook that has to rewrite the input and ask together, and cannot accept that refusal, is a command hook instead, a subcommand of `dotfiles-local`, which returns both in one response.
 
 A command for this machine alone that is written in Rust is a subcommand of `dotfiles-local`, the binary of the `rust/crates/local` package, so that it is compiled with warnings as errors and tested in CI, a dependency it takes is pinned in `rust/Cargo.lock`, and every such command shares one name on `PATH`.
 

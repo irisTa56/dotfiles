@@ -6,8 +6,7 @@ use std::process::{Command, Output};
 use crate::support::DOTFILES_LOCAL;
 
 /// Every command, as `--help` lists them.
-const COMMANDS: [&str; 17] = [
-    "ask-email-in-request",
+const COMMANDS: [&str; 16] = [
     "ccusage",
     "dotfiles-setup",
     "find-kboat-repo-export-catalog",
