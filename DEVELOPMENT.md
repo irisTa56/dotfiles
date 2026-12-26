@@ -153,7 +153,10 @@ The same `hooks/hooks.json` names one function-hooks module under `modules`, `ho
 
 - `hooks/block-bash.ts` blocks a Bash call that would not do what it reads as, over any rule that would allow it, and tells Claude what to write instead:
   - `hooks/block-piped-git-push.ts`: a `git push` chained with `&&` after a piped git merge, rebase, pull or commit;
-  - `hooks/block-bsd-sed-inplace.ts` and `hooks/block-bsd-stat-format.ts`: BSD's `sed -i ''` and `stat -f <format>` while the tool on `PATH` is GNU's.
+  - a BSD form, while the tool on `PATH` is GNU's:
+    - `hooks/block-bsd-sed-inplace.ts`: `sed -i ''`;
+    - `hooks/block-bsd-stat-format.ts`: `stat -f <format>`;
+    - `hooks/block-bsd-date.ts`: `date -v`, `-j` or `-r <seconds>`.
 - `hooks/connector-ask.ts` has a connector tool, and the Desktop app's `run_in_terminal`, ask the user even in auto mode, unless a connector's server declares the call a read.
 - `hooks/one-time-title.ts` starts the title of a one-time scheduled task with 🔔.
 - `hooks/reply-language.ts` adds the reply-language context in `context/reply-language.md` to every prompt.
