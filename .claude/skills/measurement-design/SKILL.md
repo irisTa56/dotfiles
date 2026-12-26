@@ -35,6 +35,7 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 - [Interleave the conditions](https://research.spec.org/icpe_proceedings/2017/proceedings/p287.pdf) in a shuffled order each round rather than running each as one block, and write the order for every round into the design before the first run.
 - Decide how [warm-up is handled](https://dri.es/files/oopsla07-georges.pdf), and handle it the same way in every condition.
 - In a replay or backtest of a stage against its past production decisions, give the stage each input from where production took it, and ask of each stored value whether that stage produced it: an earlier output of the stage fed back as its input moves agreement for a reason production never had.
+- Where a condition was adjusted on some inputs, such as a prompt reworded until three articles passed, decide on inputs it was not adjusted on: a pass on the inputs it was fitted to does not show that it holds for others.
 
 ### How many runs
 
@@ -48,6 +49,8 @@ Write the prose of a plan by [document-writing.md](../../rules/document-writing.
 
 - Fix what each outcome leads to, the threshold a difference must clear, and what has to clear it: the interval of the difference for a stated statistic, built in a stated way, not the point estimate alone.
 - Fix what makes a run unusable, such as the load generator reaching its own limit or a service restarting mid-run, and have the check that runs after each run decide it, record it with its cause, and exit non-zero, so nobody judges a printed verdict; the next scheduled run goes ahead.
+  - Where a run hands a model material, such as a document or a tool result, have that check confirm from the run's record that all of it arrived: a harness can [replace an oversized tool result with a file path](https://code.claude.com/docs/en/mcp#mcp-output-limits-and-warnings), and the run still finishes with an answer.
+    - Such a cut falls on the largest inputs, so the runs it spared cover only the smaller ones: fix the delivery in a revision rather than deciding from them.
 - A check that compares a run with an earlier value, such as a baseline step time, takes its limit from the run-to-run spread of that condition's earlier runs.
   - A percentage over one earlier run is not that spread.
   - Nor is a spread that leaves out what differs between the earlier value and this run, such as that of the iterations within a run, or that of runs from one session where the earlier value comes from another.
