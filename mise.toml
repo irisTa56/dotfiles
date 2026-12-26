@@ -351,7 +351,7 @@ run = "~/.local/bin/dotfiles-local skills-unmanaged"
 # dotfiles-local updates the apm.yml and apm.lock.yaml of the directory it runs in, which
 # a task with no `dir` leaves as this checkout's root, wherever `mise run` was called from.
 [tasks."skills:update"]
-description = "Update apm skill(s), holding back any whose upstream change merged under a day ago"
+description = "Update apm skill(s), holding back any changed or released upstream under a day ago"
 run = "~/.local/bin/dotfiles-local skills-update"
 
 # Writes the installed CLI's type declarations, which global-hooks/tsconfig.json extends,
