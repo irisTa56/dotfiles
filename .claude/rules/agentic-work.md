@@ -15,7 +15,7 @@ These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done
   - An external write sends that file as it stands when the user approves, since they may have edited it: send it from the file, or read it again first.
   - What the user left unedited in such a file is still your proposal, not their request: infer neither their intent nor the scope of the work from it, and keep what they did edit as they wrote it.
   - Put the file in your scratchpad directory, since inside a working tree it would show as a change to commit.
-  - A change to a file in a repository, new or existing, is not such a draft: make it as an uncommitted edit, which the user reviews as its diff.
+  - A change to a file in a repository, new or existing, is not such a draft: make it in the file itself, and the user reviews the diff.
 
 ## Language of sessions and repositories
 
