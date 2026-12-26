@@ -93,7 +93,7 @@ Several of its steps write over what is there, so a hand edit to the files they 
 - A package for `apm install` is `owner/repo` for a single-skill repo, and `owner/repo/path/to/skill` for a monorepo entry.
   - A gist-sourced skill is declared in `apm.yml` by hand instead, or it deploys under the gist's hash ([how](DEVELOPMENT.md#gist-sourced-skills)).
 - `skills:remove` also strips the packages from `apm.yml` and `apm.lock.yaml`.
-- `skills:update` holds back a skill whose upstream change merged under a day ago ([why](DEVELOPMENT.md#agent-skills)).
+- `skills:update` holds back a skill whose upstream change merged, or whose release came out, under a day ago ([why](DEVELOPMENT.md#agent-skills)).
   - `apm update <package>` followed by `apm install` takes a held skill anyway.
 - The gist is the only durable copy of a gist-sourced skill's content, and `apm install`, which `mise bootstrap` runs, restores the pinned copy over a local edit, so push the edit back to the gist with `skills:push` first.
   - Until the pin change `skills:push` makes reaches `main`, an `apm install` from `main` restores the old copy, and a push from it is refused ([how it pushes](DEVELOPMENT.md#gist-sourced-skills)).

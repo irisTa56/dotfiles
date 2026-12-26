@@ -58,7 +58,7 @@ A day is the default [mise](https://mise.jdx.dev/configuration/settings.html#min
   - A project gets the window by setting `[tool.uv] exclude-newer = "1 day"` in its own `pyproject.toml`, which every checkout then shares.
   - Other uv commands get none, including a one-off `uv run --with <pkg>` and a script's inline dependencies, so run a one-off through `uvx --with <pkg>` instead.
   - A program that starts `uvx` itself, as an MCP client does, bypasses those functions, so its command passes `--exclude-newer "1 day"` itself, as the `basic-memory` registration in `mise.toml` does.
-- APM has none of its own, so [`skills:update`](#agent-skills) holds back a skill changed under a day ago.
+- APM has none of its own, so [`skills:update`](#agent-skills) holds back a skill changed or released under a day ago.
 
 Overriding the window for one command is in [README.md](README.md#taking-a-release-under-a-day-old).
 
@@ -136,6 +136,7 @@ Most skills live under `.claude/skills/`, managed by [APM](https://github.com/mi
 - APM has no release window, so `skills:update` gives skills the one the other package managers have here ([Release window](#release-window)).
   - It holds back a skill whose path last changed in a pull request merged under a day ago, going by GitHub's merge time since a commit's own date is whatever its author set.
   - It also holds one when GitHub lists no such pull request for its last commit, though the list can miss one, so that hold is for checking by hand.
+  - A skill that `apm.yml` gives a version range is installed from the newest version tag in that range rather than the default branch, so it is held by when the repository's latest release was published, which misses a newer tag that has no release.
 - A skill only some repositories want is installed here all the same and turned off for every project: `.config/claude/settings.json` sets it to `"off"` under [`skillOverrides`](https://code.claude.com/docs/en/skills#override-skill-visibility-from-settings), which hides it from Claude and from the `/` menu, and a repository that wants it sets it to `"on"` in its own `.claude/settings.json`.
   - `rust-best-practices` is one, since its advice is for Rust code alone.
 

@@ -33,6 +33,22 @@ dependencies:
   repo_url: me/abc
 ";
 
+/// A lockfile with a skill given a version range, which apm installs from a version tag
+/// rather than from the default branch.
+const RELEASE_LOCK: &str = "\
+dependencies:
+- name: old
+  host: github.com
+  repo_url: o/r
+  virtual_path: skills/old
+- name: tagged
+  host: github.com
+  repo_url: o/r
+  virtual_path: skills/tagged
+  constraint: '>=1.0.0'
+  resolved_tag: v1.1.0
+";
+
 /// What GitHub answers about a skill's last commit.
 enum Answer<'a> {
     /// A pull request merged at this time into the default branch.
@@ -130,6 +146,14 @@ impl Fixture {
     /// Makes GitHub give `answer` about a skill under `skills/` of `o/r`.
     fn skill(&self, name: &str, answer: &Answer<'_>) {
         self.github("o/r", Some(&format!("skills/{name}")), answer);
+    }
+
+    /// Makes GitHub say the latest release of `o/r` was published at `date`.
+    fn release(&self, date: &str) {
+        self.answer(
+            "repos/o/r/releases/latest",
+            &format!(r#"{{"tag_name": "v1.2.0", "published_at": "{date}"}}"#),
+        );
     }
 
     fn answer(&self, path: &str, json: &str) {
@@ -822,4 +846,62 @@ fn gives_apm_no_input() {
         fs::read_to_string(streams).expect("apm recorded its input"),
         "other\nother\nother\n"
     );
+}
+
+#[test]
+fn holds_a_versioned_skill_whose_latest_release_is_under_a_day_old() {
+    let sandbox = Fixture::new("new-release", RELEASE_LOCK);
+    let published = hours_ago(23);
+    sandbox.skill("old", &Answer::Merged(OLD));
+    sandbox.skill("tagged", &Answer::Merged(OLD));
+    sandbox.release(&published);
+
+    let run = sandbox.run(&[]);
+
+    assert_eq!(run.code, Some(0), "{}", run.out);
+    assert!(
+        run.lines()
+            .iter()
+            .any(|line| line.starts_with("tagged: held, ") && line.contains(&published)),
+        "{}",
+        run.out
+    );
+    assert_eq!(sandbox.apm_calls()[0], "update --yes o/r/skills/old");
+}
+
+#[test]
+fn updates_a_versioned_skill_whose_latest_release_is_over_a_day_old_whatever_merged_since() {
+    let sandbox = Fixture::new("old-release", RELEASE_LOCK);
+    sandbox.skill("old", &Answer::Merged(OLD));
+    sandbox.skill("tagged", &Answer::Merged(&hours_ago(1)));
+    sandbox.release(&hours_ago(25));
+
+    let run = sandbox.run(&[]);
+
+    assert_eq!(run.code, Some(0), "{}", run.out);
+    assert_eq!(
+        sandbox.apm_calls().first().map(String::as_str),
+        Some("update --yes o/r/skills/old o/r/skills/tagged"),
+        "{}",
+        run.out
+    );
+}
+
+#[test]
+fn holds_a_versioned_skill_whose_release_request_fails_rather_than_updating_it() {
+    let sandbox = Fixture::new("release-request-fails", RELEASE_LOCK);
+    sandbox.skill("old", &Answer::Merged(OLD));
+    sandbox.skill("tagged", &Answer::Merged(OLD));
+
+    let run = sandbox.run(&[]);
+
+    assert_eq!(run.code, Some(0), "{}", run.out);
+    assert!(
+        run.lines()
+            .iter()
+            .any(|line| line.starts_with("tagged: held, ")),
+        "{}",
+        run.out
+    );
+    assert_eq!(sandbox.apm_calls()[0], "update --yes o/r/skills/old");
 }

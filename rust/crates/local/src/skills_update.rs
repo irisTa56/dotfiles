@@ -1,5 +1,5 @@
 //! `skills-update`: updates APM skills, holding back any whose last change upstream
-//! merged under a day ago.
+//! merged, or whose latest release was published, under a day ago.
 //!
 //! It reads and updates the apm.yml and apm.lock.yaml of the directory it runs in,
 //! which the mise task calling it leaves as the root of the checkout it ran in.
@@ -16,7 +16,7 @@ use serde_json::Value;
 use crate::apm_lock::{ApmLock, LockedDependency};
 use crate::program::{self, Program};
 
-/// Update APM skills, holding back any whose last change upstream merged under a day ago.
+/// Update APM skills, holding back any changed or released upstream under a day ago.
 ///
 /// Updates APM skills, every one or those named, holding back any whose last change
 /// upstream merged less than a day ago, as the release windows set for npm, uv and Hex
@@ -25,8 +25,10 @@ use crate::program::{self, Program};
 /// The time comes from the pull request that merged the skill's last commit into the
 /// default branch, which GitHub records, since a commit's own date is whatever its
 /// author set. A commit GitHub lists no such pull request for is held too, though the
-/// list can miss one, so that hold is for checking by hand. `apm update <package>`
-/// followed by `apm install` is the way past a hold.
+/// list can miss one, so that hold is for checking by hand. A skill apm.yml gives a
+/// version range is installed from a version tag instead, so its time is when the
+/// repository's latest release was published. `apm update <package>` followed by
+/// `apm install` is the way past a hold.
 #[derive(Debug, Args)]
 pub(crate) struct Request {
     /// The skills to update, as `apm update` names them [default: every one]. Every
@@ -35,7 +37,8 @@ pub(crate) struct Request {
     packages: Vec<String>,
 }
 
-/// How long after its last change merged upstream a skill is held back.
+/// How long after its last change merged, or its latest release came out, a skill is held
+/// back.
 const WINDOW: SignedDuration = SignedDuration::from_hours(24);
 
 impl Request {
@@ -175,6 +178,9 @@ struct Dependency {
     source: Source,
     /// The path to it within its repository, absent for a whole repository.
     virtual_path: Option<String>,
+    /// Whether apm.yml gives it a version range, which apm resolves to a version tag
+    /// rather than the default branch.
+    ranged: bool,
 }
 
 enum Source {
@@ -212,6 +218,7 @@ impl Dependency {
             name,
             source,
             virtual_path: entry.virtual_path().map(str::to_owned),
+            ranged: entry.constraint().is_some(),
         })
     }
 
@@ -232,6 +239,35 @@ impl Dependency {
         let Source::Repository { repo_url } = &self.source else {
             return Ok(None);
         };
+        let (event, held_for, answer) = if self.ranged {
+            (
+                "latest release",
+                "latest release published",
+                latest_release(repo_url)?,
+            )
+        } else {
+            (
+                "last merge",
+                "last change merged",
+                self.last_merge(repo_url)?,
+            )
+        };
+        let time = match answer {
+            Ok(time) => time,
+            Err(reason) => return Ok(Some(reason)),
+        };
+        let Ok(timestamp) = time.parse::<Timestamp>() else {
+            return Ok(Some(format!(
+                "GitHub reported its {event} at {time:?}, not a timestamp"
+            )));
+        };
+        Ok((Timestamp::now().duration_since(timestamp) < WINDOW)
+            .then(|| format!("{held_for} {time}")))
+    }
+
+    /// When its last commit merged into the default branch of `repo_url`, or the reason to
+    /// hold it where GitHub does not say.
+    fn last_merge(&self, repo_url: &str) -> Result<Result<String, String>, Failure> {
         let query = self
             .virtual_path
             .as_ref()
@@ -244,26 +280,26 @@ impl Dependency {
         .answer()?
         {
             Ok(sha) => sha,
-            Err(reason) => return Ok(Some(reason)),
+            Err(reason) => return Ok(Err(reason)),
         };
-        let merged = match (GithubQuery {
+        GithubQuery {
             path: format!("repos/{repo_url}/commits/{sha}/pulls"),
             pick: merged_into_default,
             when_empty: "GitHub lists no merge into the default branch for its last commit; check by hand",
-        })
-        .answer()?
-        {
-            Ok(merged) => merged,
-            Err(reason) => return Ok(Some(reason)),
-        };
-        let Ok(time) = merged.parse::<Timestamp>() else {
-            return Ok(Some(format!(
-                "GitHub reported its last merge at {merged:?}, not a timestamp"
-            )));
-        };
-        Ok((Timestamp::now().duration_since(time) < WINDOW)
-            .then(|| format!("last change merged {merged}")))
+        }
+        .answer()
     }
+}
+
+/// When the latest release of `repo_url` was published, or the reason to hold a skill
+/// installed from its version tags where GitHub does not say.
+fn latest_release(repo_url: &str) -> Result<Result<String, String>, Failure> {
+    GithubQuery {
+        path: format!("repos/{repo_url}/releases/latest"),
+        pick: |release| Some(release.get("published_at")?.as_str()?.to_owned()),
+        when_empty: "GitHub gives no publication time for its latest release",
+    }
+    .answer()
 }
 
 /// A request to GitHub's API through gh, what to take from its answer, and what there

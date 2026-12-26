@@ -43,6 +43,8 @@ pub(crate) struct LockedDependency {
     #[serde(skip_serializing_if = "Option::is_none")]
     resolved_commit: Option<String>,
     #[serde(skip_serializing_if = "Option::is_none")]
+    constraint: Option<String>,
+    #[serde(skip_serializing_if = "Option::is_none")]
     deployed_files: Option<Vec<String>>,
 }
 
@@ -113,6 +115,11 @@ impl LockedDependency {
     /// The commit the lockfile pins it at.
     pub(crate) fn resolved_commit(&self) -> Option<&str> {
         self.resolved_commit.as_deref()
+    }
+
+    /// The version range apm.yml gives it, absent for one that follows the default branch.
+    pub(crate) fn constraint(&self) -> Option<&str> {
+        self.constraint.as_deref()
     }
 }
 
