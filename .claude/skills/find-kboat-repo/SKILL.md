@@ -52,7 +52,7 @@ else: do not use what you otherwise know about the repository. If none fit,
 return the single line NONE. Be honest in your response.
 ```
 
-That type can only read files, which is what holds a judge to its task if text from GitHub misleads it.
+That type has no tool but `Read`, which limits what a judge can do if text from GitHub misleads it.
 If it is not available, report that and stop rather than spawn another type, which would have the session's other tools.
 
 Each judge reads its whole chunk rather than a keyword-filtered list, because `summary` is Japanese while `description` and `topics` are English, and a need put in words often shares no term with the repository that meets it.
