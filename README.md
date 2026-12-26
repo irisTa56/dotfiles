@@ -64,7 +64,7 @@ Those hooks run the rest on their own:
 Several of its steps write over what is there, so a hand edit to the files they name is lost at the next run.
 
 - `[dotfiles]` writes the paths its entries in `mise.toml` name, which are the whole set; the notes below cover each one.
-  - It symlinks the global mise config, the [agent instructions](DEVELOPMENT.md#agent-instructions), and `~/.claude/skills`, which carries every skill and the [user-global hooks](DEVELOPMENT.md#user-global-hooks), into place.
+  - It symlinks the global mise config, the [agent instructions and subagent types](DEVELOPMENT.md#agent-instructions), and `~/.claude/skills`, which carries every skill and the [user-global hooks](DEVELOPMENT.md#user-global-hooks), into place.
   - It writes `~/.local/bin/notify_desktop` out from its `content`, over whatever is there.
   - It copies `.config/git/ignore` to `~/.config/git/ignore`, over whatever is there.
   - It writes uv's global Python pin, `~/.config/uv/.python-version`, from its `content`, over whatever is there.
