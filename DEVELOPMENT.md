@@ -179,7 +179,8 @@ The [Delegation rule in `.claude/rules/agentic-work.md`](.claude/rules/agentic-w
 - Plan, a fork, and an agent whose definition names its own model are outside that cap: Plan and a fork run on the session's model, and a definition's model outranks the variable.
 - A session `start_session` starts is outside it too, unless the call or the saved environment it names brings a cheaper model: the same rule has an agent pass a session its own model where the tool takes one, and that hook fills it in where the agent passed none.
 
-`idleCompaction` is off in `.config/claude/settings.json`, since a compaction Claude Code starts on its own carries no instructions, and a good summary depends on saying what comes next.
+`idleCompaction` is off in `.config/claude/settings.json`, since it summarizes a session left idle, with no instructions, and a good summary there depends on saying what comes next.
+Auto-compact carries no instructions either, but stays at its default window: it mostly runs partway through a turn, where the work under way already says what comes next.
 
 ### Gist-sourced skills
 
