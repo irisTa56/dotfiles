@@ -6,6 +6,8 @@
 - `~/.claude/skills`, `~/.claude/rules`, `~/.claude/agents`, and `~/.claude/CLAUDE.md` are symlinks into this repository, so editing what they point at changes agent behavior in every project rather than only here.
   - A worktree of this repository is not what those symlinks point at, so a skill, rule or the user-scoped instructions edited there are not what runs, even in that worktree's session.
     - An agent type is the exception: a session there runs the worktree's own `.claude/agents/`, which outranks `~/.claude/agents`.
+- This repository is public: nothing published here, such as a file, branch name, commit message or pull request, carries content from a private repository or workspace, or refers to one by name, path or link.
+  - Where the reason for a change comes from one, state the reason itself and not where it arose or is recorded.
 - `tasks/` is published: other repositories clone it through `task_config.includes` and run what is in it, so a file added there reaches them. What may go in it, and what happens to a file that should not, is in [tasks/README.md](tasks/README.md#writing-one).
 - Adding a shared script: [Where a script goes](DEVELOPMENT.md#where-a-script-goes) says whether it is a shell fragment or a command.
 - Only the skill directories that `.gitignore` unignores are tracked here, so an edit to any other exists on this machine alone and no clone carries it.
