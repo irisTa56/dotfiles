@@ -47,7 +47,7 @@ An item that does not belong there goes elsewhere:
 
 A finding is written once, inside the reason, requirement or risk that rests on it, and one that none of them rests on is not written.
 
-- Say there what it comes to, in words a reader can weigh without its source, as in `tippecanoe took over twice as long`.
+- Say there what it comes to, in words a reader can weigh without its source, as in `tippecanoe took over twice as long on one regional extract`.
 - Name its source once, under Sources, however many findings rest on it.
 - What else the research learned, such as each figure measured or how the chosen option behaves in a case you ran, stays in the private workspace, in the notes for building where building needs it ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
 
@@ -63,7 +63,8 @@ The parts:
 - **Consequences**: each dependency the decision adds, or "none", and what could go wrong because of it and how that would show.
   - What the decision itself brings, any limit the person accepted included, is part of weighing it against the alternatives, so it belongs here, and what comes only of an item kept out of the ADR goes with that item.
 - **Sources**: what a reader needs to check a finding or start trying it again, which one reading for the reasons can skip.
-  - Each is a page, a path in the repository or a command, with the date it was checked, as in `Geofabrik extracts keep each object's timestamp: [technical notes](https://…), 2026-09-28`.
+  - Label each by its topic and give the date it was checked, as in `Extract timestamps: [technical notes](https://…), 2026-09-28`.
+  - A source can also be a path in the repository, a command you ran, or the person's confirmation of what they themself do.
   - Of something tried, give what starting again takes, such as the tools with their releases and settings and the input, as in `Build times: tippecanoe 2.1.0 and tylertoo 1.4.0, default settings, Geofabrik's Kanto extract, 2026-10-25`, rather than the steps taken or each result.
 
 ## Status and superseding
