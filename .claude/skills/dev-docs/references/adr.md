@@ -38,7 +38,7 @@ Write one when someone changing that part later would need the reason: the decis
   - A finding belongs here when the decision, or the rejection of an alternative, would change if it were false.
     - What else the research learned of the chosen option, such as how it behaves in a case you ran, goes to the notes for building ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
 - **Decision**: what was chosen, in a few sentences.
-  - An ADR for a new decision leaves out how the chosen thing behaves in detail, such as which items a menu offers or what a failure shows, since a change to such a detail would then take a new ADR though the choice still holds.
+  - What an ADR chooses for the first time, a superseding one included, is stated without how it behaves in detail, such as which items a menu offers or what a failure shows, since a change to such a detail would then take a new ADR though the choice still holds.
     - Within a phase, what of that detail the person steers by goes in the [phase plan](phase-plan.md#what-each-section-holds).
 - **Rejected alternatives**: each alternative and why it lost, pointing at the context where it can.
   - Keep an alternative only if it was a real option, since listing strawmen hides the ones that mattered.
