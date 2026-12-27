@@ -41,18 +41,18 @@ An item that does not belong there goes elsewhere:
     - Within a phase, that is the [phase plan](phase-plan.md#what-each-section-holds) where the person steers by it, and otherwise the notes for building ([SKILL.md](../SKILL.md#research)).
     - Outside one, that is where the work is tracked ([SKILL.md](../SKILL.md#work-outside-the-roadmap)).
 
-A finding is written once, inside the reason that rests on it, and one that no reason rests on is not written.
+A finding is written once, inside the reason, requirement or risk that rests on it, and one that none of them rests on is not written.
 
 - Say what it comes to, with its source and the date it was checked, as in `Geofabrik extracts keep each object's timestamp ([technical notes](https://…), checked 2026-09-28)`.
 - A source can also be a path in the repository or a command you ran.
-  - Of something tried, the source is what someone would need to start trying it again, such as the tools with their releases and settings and the input, as in `it took over twice as long (0.8.0 against 2.79.0, on one prefecture, 2026-10-25)`, rather than the steps taken or each result.
-- What else the research learned, such as each figure measured or how the chosen option behaves in a case you ran, goes to the notes for building ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
+  - Of something tried, the source is what someone would need to start trying it again, such as the tools with their releases and settings and the input, as in `it took over twice as long (1.4.0 against 2.1.0, default settings, Geofabrik's Kanto extract, 2026-10-25)`, rather than the steps taken or each result.
+- What else the research learned, such as each figure measured or how the chosen option behaves in a case you ran, stays in the private workspace, in the notes for building where building needs it ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
 
 The parts:
 
 - **Title**: the decision, stated as what was chosen.
 - **Context**: the background, and the question it raises with what an answer has to meet, in a few sentences.
-  - What was found about an option is part of neither, and goes in the reason it supports.
+  - What was found about an option is part of neither, and goes with the reason or risk it supports.
 - **Decision**: what was chosen and why, in a few sentences.
 - **Rejected alternatives**: each alternative and why it lost, in a few sentences.
   - Keep an alternative only if it was a real option, since listing strawmen hides the ones that mattered.
