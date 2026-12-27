@@ -13,7 +13,7 @@ Write one when someone changing that part later would need the reason: the decis
 
 ## Context
 
-<the problem>
+<the background, and the question it raises>
 
 ## Decision
 
@@ -51,10 +51,10 @@ A finding is written once, inside the reason that rests on it, and one that no r
 The parts:
 
 - **Title**: the decision, stated as what was chosen.
-- **Context**: the problem the decision answers and what an answer has to meet, in a few sentences.
-  - What was found about an option is not part of the problem, and goes in the reason it supports.
+- **Context**: the background, and the question it raises with what an answer has to meet, in a few sentences.
+  - What was found about an option is part of neither, and goes in the reason it supports.
 - **Decision**: what was chosen and why, in a few sentences.
-- **Rejected alternatives**: each alternative and why it lost, in a sentence or two.
+- **Rejected alternatives**: each alternative and why it lost, in a few sentences.
   - Keep an alternative only if it was a real option, since listing strawmen hides the ones that mattered.
   - These are what turn a later review into a choice between options rather than a yes or no, so do not drop them to save space.
 - **Consequences**: each dependency the decision adds, or "none", and what could go wrong because of it and how that would show.
