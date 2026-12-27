@@ -53,7 +53,7 @@ The parts:
   - Keep an alternative only if it was a real option, since listing strawmen hides the ones that mattered.
   - These are what turn a later review into a choice between options rather than a yes or no, so do not drop them to save space.
 - **Consequences**: each dependency the decision adds, or "none", and what could go wrong because of it and how that would show.
-  - What the decision itself brings is part of weighing it against the alternatives, so it belongs here, and what comes only of an item kept out of the ADR goes with that item.
+  - What the decision itself brings, any limit the person accepted included, is part of weighing it against the alternatives, so it belongs here, and what comes only of an item kept out of the ADR goes with that item.
 
 ## Status and superseding
 
