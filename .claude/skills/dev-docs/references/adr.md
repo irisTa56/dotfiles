@@ -17,7 +17,7 @@ Write one when someone changing that part later would need the reason: the decis
 
 ## Decision
 
-<decision in full>
+<what was chosen>
 
 ## Rejected alternatives
 
