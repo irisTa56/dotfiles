@@ -33,8 +33,9 @@ Write one when someone changing that part later would need the reason: the decis
 
 An item belongs in an ADR when a change to it would reopen the choice between the decision and its rejected alternatives.
 Ask this of each item in the same way when the ADR supersedes another, however much detail the old one held.
+An item that does not belong there goes elsewhere:
 
-- An item that is a choice of its own, such as which items a menu offers, gets an ADR of its own where step 4 of [Starting a phase](../SKILL.md#starting-a-phase) calls for one.
+- One that is a choice of its own, such as which items a menu offers, gets an ADR of its own where step 4 of [Starting a phase](../SKILL.md#starting-a-phase) calls for one.
 - Any other, such as how a failure is shown, is left to the code and its tests, and to the [phase plan](phase-plan.md#what-each-section-holds) where the person steers a phase by it.
 
 The parts:
@@ -51,6 +52,7 @@ The parts:
   - Keep an alternative only if it was a real option, since listing strawmen hides the ones that mattered.
   - These are what turn a later review into a choice between options rather than a yes or no, so do not drop them to save space.
 - **Consequences**: each dependency the decision adds, or "none", and what could go wrong because of it and how that would show.
+  - What the decision itself brings is part of weighing it against the alternatives, so it belongs here, and what comes only of an item kept out of the ADR goes with that item.
 
 ## Status and superseding
 
@@ -60,11 +62,11 @@ The parts:
   - A decision dropped before its pull request merges is simply not merged.
   - A Proposed decision dropped after it merged, with nothing replacing it, becomes Rejected, with a line in its Context saying why.
   - An Accepted decision that stops holding, with nothing replacing it, becomes Deprecated, with a line in its Context saying why.
-- To change a decision, write a new ADR whose Context begins with `Supersedes [NNNN](NNNN-<slug>.md)` and says what changed.
+- To change anything an ADR in force states, a detail that no longer belongs in one included, write a new ADR whose Context begins with `Supersedes [NNNN](NNNN-<slug>.md)` and says what changed.
   - The new one stands on its own, so that a reader of the decision in force never needs the old one.
     - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, check each against what changed, and write into the new one each that still holds and belongs in an ADR as [What each part holds](#what-each-part-holds) says, with its reason corrected where the change alters it.
     - Write in the same pull request the ADR of any item that gets one of its own.
-    - Put the choice the change replaces under Rejected alternatives, with why it now loses.
+    - Put a choice the change replaces under Rejected alternatives, with why it now loses, in the ADR that now holds that choice, where there is one.
     - Name in its Context each rejection the change reverses, saying why.
     - The `Supersedes` line is the only place it names a superseded ADR: describe what an earlier one chose or found by what it was, not by its number, and never write that the rest of the old one still holds.
     - List in the pull request's body each item left out and each whose reason was corrected, with why, since the diff shows the new one as a new file and not what differs from the old.
