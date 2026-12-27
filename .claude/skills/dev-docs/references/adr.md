@@ -36,7 +36,8 @@ Ask this of each item in the same way when the ADR supersedes another, however m
 An item that does not belong there goes elsewhere:
 
 - One that is a choice of its own, such as which items a menu offers, gets an ADR of its own where step 4 of [Starting a phase](../SKILL.md#starting-a-phase) calls for one.
-- Any other, such as how a failure is shown, is left to the code and its tests, and to the [phase plan](phase-plan.md#what-each-section-holds) where the person steers a phase by it.
+- Any other, such as how a failure is shown, is left to the code and its tests.
+  - Until it is built, it goes in the [phase plan](phase-plan.md#what-each-section-holds) where the person steers by it, and otherwise in the notes for building ([SKILL.md](../SKILL.md#research)).
 
 The parts:
 
