@@ -38,6 +38,8 @@ Write one when someone changing that part later would need the reason: the decis
   - A finding belongs here when the decision, or the rejection of an alternative, would change if it were false.
     - What else the research learned of the chosen option, such as how it behaves in a case you ran, goes to the notes for building ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
 - **Decision**: what was chosen, in a few sentences.
+  - How the chosen thing behaves in detail, such as which items a menu offers or what a failure shows, is not part of it, since a change to such a detail would then take a new ADR though the choice still holds.
+    - Within a phase, a detail the person steers by is a requirement of the [phase plan](phase-plan.md#what-each-section-holds).
 - **Rejected alternatives**: each alternative and why it lost, pointing at the context where it can.
   - Keep an alternative only if it was a real option, since listing strawmen hides the ones that mattered.
   - These are what turn a later review into a choice between options rather than a yes or no, so do not drop them to save space.
@@ -51,9 +53,14 @@ Write one when someone changing that part later would need the reason: the decis
   - A decision dropped before its pull request merges is simply not merged.
   - A Proposed decision dropped after it merged, with nothing replacing it, becomes Rejected, with a line in its Context saying why.
   - An Accepted decision that stops holding, with nothing replacing it, becomes Deprecated, with a line in its Context saying why.
-- To change a decision, write a new ADR whose Context says what changed and begins with `Supersedes [NNNN](NNNN-<slug>.md)`.
-  - Check each alternative the old one rejected against what changed, and name in its Context each one whose rejection the change reverses or whose reason it alters, saying how; a line that the old one's other rejections still hold claims that of every one left unnamed.
-  - Then change the old one's status line and nothing else.
+- To change a decision, write a new ADR whose Context begins with `Supersedes [NNNN](NNNN-<slug>.md)` and says what changed.
+  - The new one stands on its own, so that a reader of the decision in force never needs the old one.
+    - Take the old one's findings, decision, rejected alternatives and consequences one at a time, check each against what changed, and write into the new one each that still holds, with its reason corrected where the change alters it.
+    - Name in its Context each rejection the change reverses, saying why.
+    - The `Supersedes` line is its only reference to the old one: describe what the old one chose by what it was, not by its number, and never write that the rest of the old one still holds.
+  - In the old one, change the status line and nothing else.
+  - In every other Proposed or Accepted ADR that refers to the old one, change the reference to the new one and nothing else.
+    - Where what that ADR says there does not hold of the new one, weigh its decision again with the person rather than changing the reference.
 - A Proposed ADR may be corrected while its decision and every claim in it still hold, such as a reason restated without who decided, a fact given the source it was checked against, or a judgment marked as one, since nothing has been settled on it yet and the commit shows what changed.
   - A claim in it found false takes a new ADR, as a change to the decision does.
 
