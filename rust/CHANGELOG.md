@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.15.1](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.15.0...dotfiles-tasks-v0.15.1) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** bump similar from 2.7.0 to 3.3.0 in /rust ([#653](https://github.com/irisTa56/dotfiles/issues/653)) ([104a51a](https://github.com/irisTa56/dotfiles/commit/104a51a4bc235f4ef1c0574dd84ae9ec08e76433))
+* **deps:** bump the cargo group in /rust with 4 updates ([#652](https://github.com/irisTa56/dotfiles/issues/652)) ([cbb4932](https://github.com/irisTa56/dotfiles/commit/cbb49326341e97eea635943438fb326d29f04a03))
+
 ## [0.15.0](https://github.com/irisTa56/dotfiles/compare/dotfiles-tasks-v0.14.0...dotfiles-tasks-v0.15.0) (2026-12-25)
 
 
