@@ -171,6 +171,8 @@ Keep the process apart from what it found, and a finding a document rests on apa
 - **The process**: its working files, such as notes, code written only to try something out, and downloaded data, stay out of the repository, in the private workspace that [references/private-workspace.md](references/private-workspace.md) describes.
   - No commit to the repository can pick them up there, and removing a worktree does not delete them.
   - What the repository publishes, such as a document, a commit message or a pull request body, does not point to them, since its readers cannot open them; it says what it leaves out, not where that went.
+  - Where the person decides to publish an experiment, so that anyone who can read the repository can try to reproduce it, tidy what it needs into a place of its own there, such as `benches/`, in a pull request apart from these documents.
+    - A document can then give that path as the finding's source.
 - **A finding a decision or an assumption rests on**: goes beside it, with its source and the date you checked it.
   - For what the person themself does, such as how they work, the person's confirmation is the source.
   - Any other fact is checked against a source of its own, by running a probe or a script now where one can settle it, as one can for how a platform or a dependency the phase relies on behaves.
