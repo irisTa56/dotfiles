@@ -176,7 +176,7 @@ Keep the process apart from what it found, and a finding a document rests on apa
   - Any other fact is checked against a source of its own, by running a probe or a script now where one can settle it, as one can for how a platform or a dependency the phase relies on behaves.
   - Only a plan's assumption that nothing run now can settle may wait for its check, marked Unverified.
   - A finding claims no more than was examined: where it speaks of a set, such as every file of a dataset or every library for a job, it names the members read, as in "the two files read hold no such column", and says "none", "every" or a range only where the whole set was read.
-  - Where the decision has an ADR, that is the ADR's context, and otherwise it is the phase plan.
+  - Where the decision has an ADR, that is the ADR, and otherwise it is the phase plan.
   - Which decisions get an ADR is settled in [Starting a phase](#starting-a-phase), and for a choice the roadmap makes in [references/roadmap.md](references/roadmap.md), not by the finding.
 - **A finding only the building session needs**, such as how a tool behaved in a case you ran or which cases a test should hold: goes in the private workspace, in notes for that session that name the plan they are for.
   - It supports no decision, so no document has a place for it, and left among the working files it is found a second time while building.
