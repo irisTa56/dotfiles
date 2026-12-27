@@ -14,7 +14,7 @@ dev/
 ```
 
 - The top level of `dev/` holds the documents that keep being revised.
-- The subdirectories hold records, numbered and frozen once closed or accepted.
+- The subdirectories hold records, numbered and frozen once closed or accepted, except for what [adr.md](adr.md#status-and-superseding) has an accepted ADR change.
 - A slug names its phase or decision in a few lowercase, hyphenated words, as in `phase-01-local-map.md` or `0003-pmtiles-over-geojson.md`.
 - A phase gets its number, two digits, when it starts, so a phase inserted ahead of planned ones takes the next number and the planned ones keep none until they start.
   - The roadmap's list order is the planned order, and a phase not yet started is known by its name.
