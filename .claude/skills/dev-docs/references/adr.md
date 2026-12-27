@@ -27,6 +27,10 @@ Write one when someone changing that part later would need the reason: the decis
 
 - **Dependencies added**: <dependencies>
 - **Risks**: <risks>
+
+## Sources
+
+- <what was read or tried, and when>
 ```
 
 ## What each part holds
@@ -43,9 +47,8 @@ An item that does not belong there goes elsewhere:
 
 A finding is written once, inside the reason, requirement or risk that rests on it, and one that none of them rests on is not written.
 
-- Say what it comes to, with its source and the date it was checked, as in `Geofabrik extracts keep each object's timestamp ([technical notes](https://…), checked 2026-09-28)`.
-- A source can also be a path in the repository or a command you ran.
-  - Of something tried, the source is what someone would need to start trying it again, such as the tools with their releases and settings and the input, as in `it took over twice as long (1.4.0 against 2.1.0, default settings, Geofabrik's Kanto extract, 2026-10-25)`, rather than the steps taken or each result.
+- Say there what it comes to, in words a reader can weigh without its source, as in `tippecanoe took over twice as long`.
+- Name its source once, under Sources, however many findings rest on it.
 - What else the research learned, such as each figure measured or how the chosen option behaves in a case you ran, stays in the private workspace, in the notes for building where building needs it ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
 
 The parts:
@@ -59,6 +62,9 @@ The parts:
   - These are what turn a later review into a choice between options rather than a yes or no, so do not drop them to save space.
 - **Consequences**: each dependency the decision adds, or "none", and what could go wrong because of it and how that would show.
   - What the decision itself brings, any limit the person accepted included, is part of weighing it against the alternatives, so it belongs here, and what comes only of an item kept out of the ADR goes with that item.
+- **Sources**: what a reader needs to check a finding or start trying it again, which one reading for the reasons can skip.
+  - Each is a page, a path in the repository or a command, with the date it was checked, as in `Geofabrik extracts keep each object's timestamp: [technical notes](https://…), 2026-09-28`.
+  - Of something tried, give what starting again takes, such as the tools with their releases and settings and the input, as in `Build times: tippecanoe 2.1.0 and tylertoo 1.4.0, default settings, Geofabrik's Kanto extract, 2026-10-25`, rather than the steps taken or each result.
 
 ## Status and superseding
 
@@ -71,7 +77,7 @@ The parts:
 - To change anything an ADR in force states, a detail that no longer belongs in one included, write a new ADR whose Context begins with `Supersedes [NNNN](NNNN-<slug>.md)` and says what changed.
   - Where the old one holds more than one choice that gets an ADR as [What each part holds](#what-each-part-holds) says, write one such ADR for each in the same pull request.
   - Each new one stands on its own, so that a reader of a decision in force never needs the old one.
-    - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, and check each against what changed.
+    - Take what the old one's Context, Decision, Rejected alternatives, Consequences and Sources hold one at a time, along with anything it leaves to an ADR it superseded, and check each against what changed.
     - Write each that still holds into the new one whose choice it belongs to by the same test, with its reason corrected where the change alters it and its findings written afresh rather than carried over, and leave out what belongs to none.
     - Put a choice the change replaces under Rejected alternatives, with why it now loses, in the new one that holds that choice, where there is one.
     - Name in Context each rejection the change reverses, saying why.
