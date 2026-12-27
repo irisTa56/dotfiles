@@ -49,7 +49,7 @@ A finding is written once, inside the reason, requirement or risk that rests on 
 
 - Say there what it comes to, in words a reader can weigh without its source, as in `tippecanoe took over twice as long on one regional extract`.
 - Name its source once, under Sources, however many findings rest on it.
-- What else the research learned, such as each figure measured or how the chosen option behaves in a case you ran, stays in the private workspace, in the notes for building where building needs it ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
+- What else the research learned, such as how the chosen option behaves in a case you ran, stays in the private workspace, in the notes for building where building needs it ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
 
 The parts:
 
