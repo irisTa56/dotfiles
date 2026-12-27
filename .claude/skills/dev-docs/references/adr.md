@@ -56,23 +56,24 @@ The parts:
 
 ## Status and superseding
 
-- The status is one of `Proposed`, `Accepted`, `Rejected`, `Deprecated`, and `Superseded by [NNNN](NNNN-<slug>.md)`.
+- The status is one of `Proposed`, `Accepted`, `Rejected`, `Deprecated`, and `Superseded by [NNNN](NNNN-<slug>.md)`, which names each ADR that replaces it.
   - An ADR written within a phase, at its start or midway, is Proposed and is settled when the phase closes.
   - One written outside any phase lands Accepted, with the roadmap change that states it or in a pull request of its own merged before the code that implements it.
   - A decision dropped before its pull request merges is simply not merged.
   - A Proposed decision dropped after it merged, with nothing replacing it, becomes Rejected, with a line in its Context saying why.
   - An Accepted decision that stops holding, with nothing replacing it, becomes Deprecated, with a line in its Context saying why.
 - To change anything an ADR in force states, a detail that no longer belongs in one included, write a new ADR whose Context begins with `Supersedes [NNNN](NNNN-<slug>.md)` and says what changed.
-  - The new one stands on its own, so that a reader of the decision in force never needs the old one.
-    - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, check each against what changed, and write into the new one each that still holds and belongs in an ADR as [What each part holds](#what-each-part-holds) says, with its reason corrected where the change alters it.
-    - Write in the same pull request the ADR of any item that gets one of its own.
-    - Put a choice the change replaces under Rejected alternatives, with why it now loses, in the ADR that now holds that choice, where there is one.
-    - Name in its Context each rejection the change reverses, saying why.
-    - The `Supersedes` line is the only place it names a superseded ADR: describe what an earlier one chose or found by what it was, not by its number, and never write that the rest of the old one still holds.
-    - List in the pull request's body each item left out and each whose reason was corrected, with why, since the diff shows the new one as a new file and not what differs from the old.
+  - Where the old one holds more than one choice that gets an ADR as [What each part holds](#what-each-part-holds) says, write one such ADR for each in the same pull request.
+  - Each new one stands on its own, so that a reader of a decision in force never needs the old one.
+    - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, and check each against what changed.
+    - Write each that still holds into the new one whose choice it belongs to by the same test, with its reason corrected where the change alters it, and leave out what belongs to none.
+    - Put a choice the change replaces under Rejected alternatives, with why it now loses, in the new one that holds that choice, where there is one.
+    - Name in Context each rejection the change reverses, saying why.
+    - The `Supersedes` line is the only place a new one names a superseded ADR: describe what an earlier one chose or found by what it was, not by its number, and never write that the rest of the old one still holds.
+    - List in the pull request's body each item left out and each whose reason was corrected, with why, since the diff shows a new one as a new file and not what differs from the old.
   - In the old one, change the status line and nothing else.
-  - In every other Proposed or Accepted ADR that refers to the old one, change the reference to the new one, or to the ADR an item it refers to now has of its own, and nothing else.
-    - Where what that ADR says there holds of neither, such as a point the old one left open, leave the reference as it is and weigh that ADR's decision again.
+  - In every other Proposed or Accepted ADR that refers to the old one, change the reference to the new one that holds what it refers to, and nothing else.
+    - Where what that ADR says there holds of no new one, such as a point the old one left open, leave the reference as it is and weigh that ADR's decision again.
       - Supersede it only where its decision no longer stands, and otherwise say in the pull request's body why it does.
 - A Proposed ADR may be corrected while its decision and every claim in it still hold, such as a reason restated without who decided, a fact given the source it was checked against, or a judgment marked as one, since nothing has been settled on it yet and the commit shows what changed.
   - A claim in it found false takes a new ADR, as a change to the decision does.
@@ -83,5 +84,5 @@ The parts:
 - The roadmap and the architecture overview link an ADR from each statement it supports, so a reader sees which decision a statement rests on.
   - Write the link as a shortcut reference after the statement, `[NNNN]`, and define it at the foot of the file as `[NNNN]: decisions/NNNN-<slug>.md`.
   - A link goes when its statement goes, and its definition goes once the file has no other link to it.
-  - When the ADR is superseded, each link moves to the ADR that now holds what its statement rests on, the successor or one an item now has of its own, and goes where neither holds it.
+  - When the ADR is superseded, each link moves to the new ADR that holds what its statement rests on, and goes where none does.
   - When the ADR is rejected or deprecated, its links go.
