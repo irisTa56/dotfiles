@@ -38,9 +38,8 @@ Write one when someone changing that part later would need the reason: the decis
   - A finding belongs here when the decision, or the rejection of an alternative, would change if it were false.
     - What else the research learned of the chosen option, such as how it behaves in a case you ran, goes to the notes for building ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
 - **Decision**: what was chosen, in a few sentences.
-  - How the chosen thing behaves in detail, such as which items a menu offers or what a failure shows, is not part of it, since a change to such a detail would then take a new ADR though the choice still holds.
-    - A detail chosen over an alternative is a decision of its own, recorded with its reason where step 4 of [Starting a phase](../SKILL.md#starting-a-phase) puts one.
-    - Any other that the person steers by is a requirement of the [phase plan](phase-plan.md#what-each-section-holds) while its phase is open, and afterwards is kept by a test, or, where it has none, by a line in the architecture overview's [outside-visible behavior](architecture.md#what-each-section-holds).
+  - An ADR for a new decision leaves out how the chosen thing behaves in detail, such as which items a menu offers or what a failure shows, since a change to such a detail would then take a new ADR though the choice still holds.
+    - Within a phase, what of that detail the person steers by goes in the [phase plan](phase-plan.md#what-each-section-holds).
 - **Rejected alternatives**: each alternative and why it lost, pointing at the context where it can.
   - Keep an alternative only if it was a real option, since listing strawmen hides the ones that mattered.
   - These are what turn a later review into a choice between options rather than a yes or no, so do not drop them to save space.
@@ -56,8 +55,7 @@ Write one when someone changing that part later would need the reason: the decis
   - An Accepted decision that stops holding, with nothing replacing it, becomes Deprecated, with a line in its Context saying why.
 - To change a decision, write a new ADR whose Context begins with `Supersedes [NNNN](NNNN-<slug>.md)` and says what changed.
   - The new one stands on its own, so that a reader of the decision in force never needs the old one.
-    - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, check each against what changed, and write into the new one each that still holds and still bears on its decision or on a rejection it keeps, with its reason corrected where the change alters it.
-    - Leave out the detail of behavior that a Decision does not hold, and put it, with the findings and rejections that concern it alone, where [What each part holds](#what-each-part-holds) says.
+    - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, check each against what changed, and write into the new one each that still holds, detail of behavior included, with its reason corrected where the change alters it.
     - Put the choice the change replaces under Rejected alternatives, with why it now loses.
     - Name in its Context each rejection the change reverses, saying why.
     - The `Supersedes` line is the only place it names a superseded ADR: describe what an earlier one chose or found by what it was, not by its number, and never write that the rest of the old one still holds.
