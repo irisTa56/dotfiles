@@ -31,15 +31,22 @@ Write one when someone changing that part later would need the reason: the decis
 
 ## What each part holds
 
+An item belongs in an ADR when a change to it would reopen the choice between the decision and its rejected alternatives.
+Ask this of each item in the same way when the ADR supersedes another, however much detail the old one held.
+
+- An item that is a choice of its own, such as which items a menu offers, gets an ADR of its own where step 4 of [Starting a phase](../SKILL.md#starting-a-phase) calls for one.
+- Any other, such as how a failure is shown, is left to the code and its tests, and to the [phase plan](phase-plan.md#what-each-section-holds) where the person steers a phase by it.
+
+The parts:
+
 - **Title**: the decision, stated as what was chosen.
 - **Context**: the problem and the forces on it.
   - Each finding carries its source and the date it was checked, as in `Geofabrik extracts keep each object's timestamp ([technical notes](https://…), checked 2026-09-28)`.
   - A source can also be a path in the repository or a command you ran.
+    - Of something tried, say what was run and what it showed, so that a reader can follow how the finding was reached without the working files behind it.
   - A finding belongs here when the decision, or the rejection of an alternative, would change if it were false.
     - What else the research learned of the chosen option, such as how it behaves in a case you ran, goes to the notes for building ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
 - **Decision**: what was chosen, in a few sentences.
-  - What an ADR chooses for the first time, a superseding one included, is stated without how it behaves in detail, such as which items a menu offers or what a failure shows, since a change to such a detail would then take a new ADR though the choice still holds.
-    - Within a phase, what of that detail the person steers by goes in the [phase plan](phase-plan.md#what-each-section-holds).
 - **Rejected alternatives**: each alternative and why it lost, pointing at the context where it can.
   - Keep an alternative only if it was a real option, since listing strawmen hides the ones that mattered.
   - These are what turn a later review into a choice between options rather than a yes or no, so do not drop them to save space.
@@ -55,14 +62,15 @@ Write one when someone changing that part later would need the reason: the decis
   - An Accepted decision that stops holding, with nothing replacing it, becomes Deprecated, with a line in its Context saying why.
 - To change a decision, write a new ADR whose Context begins with `Supersedes [NNNN](NNNN-<slug>.md)` and says what changed.
   - The new one stands on its own, so that a reader of the decision in force never needs the old one.
-    - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, check each against what changed, and write into the new one each that still holds, detail of behavior included, with its reason corrected where the change alters it.
-    - State what replaces an item at the level of detail the old one gave that item, and put the choice it replaces under Rejected alternatives, with why it now loses.
+    - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, check each against what changed, and write into the new one each that still holds and belongs in an ADR as [What each part holds](#what-each-part-holds) says, with its reason corrected where the change alters it.
+    - Write in the same pull request the ADR of any item that gets one of its own.
+    - Put the choice the change replaces under Rejected alternatives, with why it now loses.
     - Name in its Context each rejection the change reverses, saying why.
     - The `Supersedes` line is the only place it names a superseded ADR: describe what an earlier one chose or found by what it was, not by its number, and never write that the rest of the old one still holds.
     - List in the pull request's body each item left out and each whose reason was corrected, with why, since the diff shows the new one as a new file and not what differs from the old.
   - In the old one, change the status line and nothing else.
-  - In every other Proposed or Accepted ADR that refers to the old one, change the reference to the new one and nothing else.
-    - Where what that ADR says there does not hold of the new one, such as a point the old one left open, leave the reference as it is and weigh that ADR's decision again.
+  - In every other Proposed or Accepted ADR that refers to the old one, change the reference to the new one, or to the ADR an item it refers to now has of its own, and nothing else.
+    - Where what that ADR says there holds of neither, such as a point the old one left open, leave the reference as it is and weigh that ADR's decision again.
       - Supersede it only where its decision no longer stands, and otherwise say in the pull request's body why it does.
 - A Proposed ADR may be corrected while its decision and every claim in it still hold, such as a reason restated without who decided, a fact given the source it was checked against, or a judgment marked as one, since nothing has been settled on it yet and the commit shows what changed.
   - A claim in it found false takes a new ADR, as a change to the decision does.
@@ -73,4 +81,5 @@ Write one when someone changing that part later would need the reason: the decis
 - The roadmap and the architecture overview link an ADR from each statement it supports, so a reader sees which decision a statement rests on.
   - Write the link as a shortcut reference after the statement, `[NNNN]`, and define it at the foot of the file as `[NNNN]: decisions/NNNN-<slug>.md`.
   - A link goes when its statement goes, and its definition goes once the file has no other link to it.
-  - When the ADR is superseded, its links move to the successor, and when it is rejected or deprecated, they go.
+  - When the ADR is superseded, each link moves to the ADR that now holds what its statement rests on, the successor or one an item now has of its own, and goes where neither holds it.
+  - When the ADR is rejected or deprecated, its links go.
