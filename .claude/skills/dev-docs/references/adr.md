@@ -47,7 +47,8 @@ The parts:
 - **Context**: the problem and the forces on it.
   - Each finding carries its source and the date it was checked, as in `Geofabrik extracts keep each object's timestamp ([technical notes](https://…), checked 2026-09-28)`.
   - A source can also be a path in the repository or a command you ran.
-    - Of something tried, say what was run and what it showed, so that a reader can follow how the finding was reached without the working files behind it, leaving out each figure the choice does not turn on and each condition no remaining figure depends on.
+    - Of something tried, say what was run and what it showed, so that a reader can follow how the finding was reached without the working files behind it.
+    - Of its conditions, keep each one that what is kept of the result holds under, such as the release tried or the number of runs, and leave out the rest.
   - A finding, and each figure in it, belongs here when the decision, or the rejection of an alternative, would change if it were false.
     - What else the research learned of the chosen option, such as how it behaves in a case you ran, goes to the notes for building ([SKILL.md](../SKILL.md#research)), since a later record takes an earlier one as its pattern.
 - **Decision**: what was chosen, in a few sentences.
