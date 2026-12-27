@@ -37,7 +37,9 @@ An item that does not belong there goes elsewhere:
 
 - One that is a choice of its own, such as which items a menu offers, gets an ADR of its own where step 4 of [Starting a phase](../SKILL.md#starting-a-phase) calls for one.
 - Any other, such as how a failure is shown, is left to the code and its tests.
-  - Until it is built, it goes in the [phase plan](phase-plan.md#what-each-section-holds) where the person steers by it, and otherwise in the notes for building ([SKILL.md](../SKILL.md#research)).
+  - Until it is built, it goes where the session that builds it will read it.
+    - Within a phase, that is the [phase plan](phase-plan.md#what-each-section-holds) where the person steers by it, and otherwise the notes for building ([SKILL.md](../SKILL.md#research)).
+    - Outside one, that is where the work is tracked ([SKILL.md](../SKILL.md#work-outside-the-roadmap)).
 
 The parts:
 
