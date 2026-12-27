@@ -56,11 +56,12 @@ Write one when someone changing that part later would need the reason: the decis
   - An Accepted decision that stops holding, with nothing replacing it, becomes Deprecated, with a line in its Context saying why.
 - To change a decision, write a new ADR whose Context begins with `Supersedes [NNNN](NNNN-<slug>.md)` and says what changed.
   - The new one stands on its own, so that a reader of the decision in force never needs the old one.
-    - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, check each against what changed, and write into the new one each that still holds, with its reason corrected where the change alters it.
+    - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, check each against what changed, and write into the new one each that still holds and still bears on its decision or on a rejection it keeps, with its reason corrected where the change alters it.
     - Leave out the detail of behavior that a Decision does not hold, and put what of it still matters where [What each part holds](#what-each-part-holds) says.
     - Put the choice the change replaces under Rejected alternatives, with why it now loses.
     - Name in its Context each rejection the change reverses, saying why.
-    - The `Supersedes` line is its only reference to the old one: describe what the old one chose by what it was, not by its number, and never write that the rest of the old one still holds.
+    - The `Supersedes` line is the only place it names a superseded ADR: describe what an earlier one chose or found by what it was, not by its number, and never write that the rest of the old one still holds.
+    - List in the pull request's body each item left out and each whose reason was corrected, with why, since the diff shows the new one as a new file and not what differs from the old.
   - In the old one, change the status line and nothing else.
   - In every other Proposed or Accepted ADR that refers to the old one, change the reference to the new one and nothing else.
     - Where what that ADR says there does not hold of the new one, such as a point the old one left open, leave the reference as it is and weigh that ADR's decision again.
