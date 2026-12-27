@@ -56,12 +56,14 @@ Write one when someone changing that part later would need the reason: the decis
 - To change a decision, write a new ADR whose Context begins with `Supersedes [NNNN](NNNN-<slug>.md)` and says what changed.
   - The new one stands on its own, so that a reader of the decision in force never needs the old one.
     - Take what the old one's Context, Decision, Rejected alternatives and Consequences hold one at a time, along with anything it leaves to an ADR it superseded, check each against what changed, and write into the new one each that still holds, with its reason corrected where the change alters it.
+    - Leave out the detail of behavior that a Decision does not hold, and where such a detail should go on holding but has no test, add a line to the architecture overview's outside-visible behavior.
     - Put the choice the change replaces under Rejected alternatives, with why it now loses.
     - Name in its Context each rejection the change reverses, saying why.
     - The `Supersedes` line is its only reference to the old one: describe what the old one chose by what it was, not by its number, and never write that the rest of the old one still holds.
   - In the old one, change the status line and nothing else.
   - In every other Proposed or Accepted ADR that refers to the old one, change the reference to the new one and nothing else.
-    - Where what that ADR says there does not hold of the new one, weigh its decision again with the person, and supersede that ADR too even where its choice stands, since its text is not corrected in place.
+    - Where what that ADR says there does not hold of the new one, such as a point the old one left open, leave the reference as it is and weigh that ADR's decision again.
+      - Supersede it only where its decision no longer stands.
 - A Proposed ADR may be corrected while its decision and every claim in it still hold, such as a reason restated without who decided, a fact given the source it was checked against, or a judgment marked as one, since nothing has been settled on it yet and the commit shows what changed.
   - A claim in it found false takes a new ADR, as a change to the decision does.
 
