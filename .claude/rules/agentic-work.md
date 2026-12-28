@@ -47,7 +47,7 @@ These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done
   - Where you need an answer from a page, ask a `web-fetch` agent, which returns only the answer.
   - Where you need the original text itself, such as an exact passage or a full listing, save the page with `curl`, find the part with a search and print that part, since a `web-fetch` agent may return only short quotes and gets [only part of a long page](https://code.claude.com/docs/en/tools-reference#fix-missing-or-outdated-page-content) in each fetch.
   - For a PDF, use `curl` whichever of the two you need, since a `web-fetch` agent gets only its undecoded bytes: convert the saved file with `pdftotext`, find the part your task needs with a search, and read that part in full.
-    - Add `-layout` only to read a table: it keeps a table's rows together, but mixes the columns of a two-column page.
+    - Use `-layout` only where the spacing carries meaning, such as a table or indented code, since it puts the two columns of a two-column page side by side on the same lines.
 - Close a prompt to an agent that does not load this file — the built-in Explore and Plan — with "Be honest in your response."
 - Before starting a session, confirm with the user whether to start it, the folder it will run in, and whether it gets a worktree, leaving out what they already specified.
   - Pass a session your own model as `model` where the tool takes one, unless the user names another or a saved environment you pass as `preset` brings one, since one passed none starts on the subagent model rather than yours.
