@@ -63,6 +63,12 @@ These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done
 - A search finds candidates rather than counts. Read each hit and answer from what you read, since the number of lines returned is wrong in both directions.
 - An absence you assert rests on the case you ran, or on reading everything that could hold it — a query bounds the candidates to its own words, so what you looked for may sit there under another name, or reach the mechanism without citing it.
 
+## When a claim rests on a result
+
+- Say whether the result, yours or a source's, was measured, calculated, extrapolated or assumed, where the reader could take it for something firmer.
+- Settle which it was from the record of how it was obtained, such as a report's method section or the command you ran, since the result alone does not show it.
+  - Open that record again if its text has left your context, as it does on compaction.
+
 ## When a conclusion rests on a command's output
 
 - The Bash tool's shell is zsh, which [does not split an unquoted `$var` into words](https://zsh.sourceforge.io/FAQ/zshfaq03.html#l19) as `sh` and `bash` do. A command built from a variable holding several arguments receives them as one, and may error or may return a result that reads as a real one, empty or not.
