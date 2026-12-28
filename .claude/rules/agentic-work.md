@@ -65,8 +65,8 @@ These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done
 
 ## When a claim rests on a result
 
-- Say whether the result, yours or a source's, was measured, calculated, extrapolated or assumed, where the reader could take it for something firmer.
-- Settle which it was from the record of how it was obtained, such as a report's method section or the command you ran, since the result alone does not show it.
+- Say whose the result is, yours or a source's, and whether it was measured, calculated, extrapolated or assumed, where the reader could take it for something firmer.
+- Settle both from the record of how it was obtained, such as a report's method section or the command you ran, since the result alone shows neither.
   - Open that record again if its text has left your context, as it does on compaction.
 
 ## When a conclusion rests on a command's output
