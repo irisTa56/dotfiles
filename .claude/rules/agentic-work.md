@@ -43,10 +43,11 @@ These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done
 
 - Pass a subagent `model: "haiku"` where Haiku can still do the delegated work well, or the model the user or a skill names for it; pass no model otherwise.
   - Give Haiku a task that reaches an external system, or needs to write outside a scratch or temporary directory, only where the brief names each command or call that does so.
-- Leave to a `web-fetch` agent a question that a page of ordinary length answers; fetch these with `curl` and search the text yourself:
-  - a PDF, which reaches that agent as undecoded bytes: pipe it through `pdftotext - -`, adding `-layout` only to read a table;
-  - an exact passage, whatever the page's length, since that agent may return only short quotes;
-  - a full listing from a long page or a source file, since each fetch gives the agent [only part of the original text](https://code.claude.com/docs/en/tools-reference#fix-missing-or-outdated-page-content).
+- Keep the full text of a web page or a PDF out of your own context:
+  - Where you need an answer from a page, ask a `web-fetch` agent, which returns only the answer.
+  - Where you need the original text itself, such as an exact passage or a full listing, save the page with `curl` and print only what a search finds, since a `web-fetch` agent may return only short quotes and gets [only part of a long page](https://code.claude.com/docs/en/tools-reference#fix-missing-or-outdated-page-content) in each fetch.
+  - For a PDF, use `curl` whichever of the two you need, since a `web-fetch` agent gets only its undecoded bytes: convert the saved file with `pdftotext`, then search the text.
+    - Add `-layout` only to read a table: it keeps a table's rows together, but mixes the columns of a two-column page.
 - Close a prompt to an agent that does not load this file — the built-in Explore and Plan — with "Be honest in your response."
 - Before starting a session, confirm with the user whether to start it, the folder it will run in, and whether it gets a worktree, leaving out what they already specified.
   - Pass a session your own model as `model` where the tool takes one, unless the user names another or a saved environment you pass as `preset` brings one, since one passed none starts on the subagent model rather than yours.
