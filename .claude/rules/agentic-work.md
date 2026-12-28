@@ -45,7 +45,8 @@ These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done
   - Give Haiku a task that reaches an external system, or needs to write outside a scratch or temporary directory, only where the brief names each command or call that does so.
 - Leave to a `web-fetch` agent a question that a page of ordinary length answers; fetch these with `curl` and search the text yourself:
   - a PDF, which reaches that agent as undecoded bytes: pipe it through `pdftotext -layout - -`;
-  - an exact passage or a full listing from a long page or a source file, since the agent gets the original text only in part and a model's summary of the rest.
+  - an exact passage, whatever the page's length, since that agent may return only short quotes;
+  - a full listing from a long page or a source file, since the agent gets [the original text only in part](https://code.claude.com/docs/en/tools-reference#fix-missing-or-outdated-page-content) and a model's summary of the rest.
 - Close a prompt to an agent that does not load this file — the built-in Explore and Plan — with "Be honest in your response."
 - Before starting a session, confirm with the user whether to start it, the folder it will run in, and whether it gets a worktree, leaving out what they already specified.
   - Pass a session your own model as `model` where the tool takes one, unless the user names another or a saved environment you pass as `preset` brings one, since one passed none starts on the subagent model rather than yours.
