@@ -63,11 +63,11 @@ These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done
 - A search finds candidates rather than counts. Read each hit and answer from what you read, since the number of lines returned is wrong in both directions.
 - An absence you assert rests on the case you ran, or on reading everything that could hold it — a query bounds the candidates to its own words, so what you looked for may sit there under another name, or reach the mechanism without citing it.
 
-## When a claim rests on a result
+## When a claim names its grounds
 
-- Say whose the result is, yours or a source's, and whether it was measured, calculated, extrapolated or assumed, where the reader could take it for something firmer.
-- Settle both from the record of how it was obtained, such as a report's method section or the command you ran, since the result alone shows neither.
-  - Open that record again if its text has left your context, as it does on compaction.
+- Claim no more than the grounds say: check the claim against their text, opened again if it has left your context, as it does on compaction.
+- Say which part is yours, such as an inference or a calculation, rather than let it pass as theirs.
+- Say so where the grounds are weaker than the claim sounds, such as a figure that was estimated rather than measured.
 
 ## When a conclusion rests on a command's output
 
