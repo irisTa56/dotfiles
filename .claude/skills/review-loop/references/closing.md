@@ -5,8 +5,8 @@
   - what the last round did to the record, which no reviewer read;
   - the carry-over, which the selection below derives rather than the loop, and which the check after it narrows.
 - **What the close does not name.** A finding the loop itself rejected or floored: the round that decided it reported it then, so drop it from the selector's answer.
-- **Who selects the carry-over.** Spawn a fresh subagent and wait for it as the reviewer is, at the reviewer's effort.
-  - **Bar it from running anything or opening any file but one**, so everything it weighs is in that file and the prompt — which keeps the wait at seconds.
+- **Who selects the carry-over.** Spawn a fresh `review-loop-selector` subagent and wait for it as the reviewer is, at the reviewer's effort.
+  - Its definition leaves it the Read tool alone and has it open no file but the one its prompt names, so everything it weighs is in that file — which keeps the wait at seconds.
   - **What it gets**, and nothing else of yours: the file `~/.local/bin/dotfiles-local review-loop-record-selector-input` writes just before the spawn, which opens with its brief, [selector-brief.md](selector-brief.md), and holds both files of the record whole and `finding-bar` whole to weigh each item against, and no candidates — it derives the carry-over as well as selects it.
     - Send the path the command prints, for it to read with the Read tool before anything else, rather than pasting what the file holds: a pasted copy loses or condenses parts with nothing to show it.
 - **Check what it selected.** Settle, by reading or by running what writes nothing in the tree, each item of the selector's answer that this session can settle, since the selector was barred from doing so.
