@@ -30,6 +30,12 @@ These rules hold whatever tool the model runs in.
 - Before a docstring or comment states what the code prints, counts or leaves out, or why it does something, read the code path it describes or run it; having just written that code is not the check. Where a change alters what an existing comment describes, check that comment in the same edit.
 - An explanation of a change says what is different now, and why: what the thing as a whole now does, or asserts, that it did not. Which lines moved is not that, and neither is a list of the wording fixes.
 
+## When a claim names its grounds
+
+- Claim no more than the grounds say: check the claim against their text, opened again if it has left your context, as it does on compaction.
+- Say which part is yours, such as an inference or a calculation, rather than let it pass as theirs.
+- Say so where the grounds are weaker than the claim sounds, such as a figure that was estimated rather than measured.
+
 ## In conversation with the user
 
 ### Answer shape
