@@ -17,9 +17,9 @@ use crate::program::Program;
 /// A branch `gh poi lock` holds is left alone by both.
 ///
 /// gh-poi does delete a branch checked out in a linked worktree once a merged pull
-/// request holds it, and force-removes the worktree, ignored files included. It keeps
-/// both where the worktree is locked, has uncommitted changes or untracked files, or is
-/// the one this runs in.
+/// request holds it and none is open from it, and force-removes the worktree, ignored
+/// files included. It keeps both where the worktree is locked, has uncommitted changes
+/// or untracked files, or is the one this runs in.
 ///
 /// Before running gh-poi, it fetches origin with `--prune`, which drops the remote-tracking
 /// branches origin no longer has, and forgets the worktrees whose directories are gone.
