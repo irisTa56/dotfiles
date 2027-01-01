@@ -13,10 +13,15 @@ use crate::program::Program;
 ///
 /// gh-poi deletes a branch only once it finds a pull request holding the branch's
 /// commits, so a branch that never got one stays however long ago its tip reached the
-/// default branch. Here such a branch goes too. A branch `gh poi lock` holds is left
-/// alone by both, as is one checked out in a worktree.
+/// default branch. Here such a branch goes too, unless it is checked out in a worktree.
+/// A branch `gh poi lock` holds is left alone by both.
 ///
-/// Before either, it fetches origin with `--prune`, which drops the remote-tracking
+/// gh-poi does delete a branch checked out in a linked worktree once a merged pull
+/// request holds it and none is open from it, and force-removes the worktree, ignored
+/// files included. It keeps both where the worktree is locked, has uncommitted changes
+/// or untracked files, or is the one this runs in.
+///
+/// Before running gh-poi, it fetches origin with `--prune`, which drops the remote-tracking
 /// branches origin no longer has, and forgets the worktrees whose directories are gone.
 #[derive(Debug, Args)]
 pub(crate) struct Request {}
