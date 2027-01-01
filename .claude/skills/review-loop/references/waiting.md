@@ -15,6 +15,7 @@ What else the round waits on, or surfaces without waiting:
 - **A valid finding outside the floor that the loop cannot fix** is put as carve it out or leave it, and waits for the answer.
 - **A fix whose worth turns on whether its situation arises** is NEVER yours to settle: leave it, and surface it in the round's message so they can say otherwise.
   - Running the mechanism establishes that it works, never that anyone reaches it, and the deployment is theirs to know.
+  - What can bring the situation about is yours to find before you surface it, from the code, the docs or past runs: name each route you found, or say where you looked and found none, and leave to the user only whether their use takes one.
 - **What stays outside the change**, whatever left it there, MUST go into the background as what it does not cover.
 - **An objection to the pinned purpose** waits, the first time it is raised — only the user can re-pin it.
 - **A flawed spec, or a prescribing claim the fix contradicts**, waits on nothing: the loop is barred from fixing either whatever the answer. Surface each once.
