@@ -42,7 +42,7 @@ These are what a squash would otherwise lose: co-authors, and the `Entire-Checkp
 Show the user the subject in the reply and the body in full.
 Merge without asking where all of these hold:
 
-- every check has finished, and each passed or was skipped, except one where both of these hold, which the reply names with its cause:
+- every check has finished, and for any that neither passed nor was skipped, however many, both of these hold, and the reply names each with its cause:
   - the repository does not require it, as `gh pr checks <N> --required` shows by listing others but not it;
   - its log shows a cause outside this change;
 - the message is in English;
