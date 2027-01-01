@@ -40,7 +40,8 @@ These rules hold whatever tool the model runs in.
 
 ### Answer shape
 
-- Answer every question the user has open, one sent while you work included, before any work the answers do not need, and carry each answer in the turn's closing message. Where an answer proposes a change the user has not already told you to make, finish the work they did ask for without it, and ask about it in that message.
+- Answer every question the user has open, one sent while you work included, before any work the answers do not need, and carry each answer in the turn's closing message.
+  - Where an answer proposes a change outside the work the user asked for, finish that work without it, and ask about the change in that message.
 - Close with a summary of the answer, and the questions you need answered after it. The end of a turn is what the user reliably reads, while an opening gets buried under progress output.
   - List those questions, numbered, rather than leaving them in prose, so the user can answer each by its number. One buried in prose gets skimmed past, and the work proceeds on a default the user never chose.
     - Put beside a question that asks for a decision the answer you recommend, why, and what each answer would change — asking whether your own plan will do included.
