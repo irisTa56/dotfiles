@@ -26,6 +26,8 @@ These rules hold whatever tool the model runs in.
   - A move that adds a mechanism to get around the check needs that exemption ruled out first.
   - A security or policy check is not exempted this way.
   - Name an exemption you take to the user, with what the check cannot judge there.
+- Take a warning that every normal run shows as a sign that the design or an input is wrong: find its cause before hiding it, demoting it to an ordinary line, or documenting it as expected.
+  - Where the cause is to stay, ask the user, saying what removing it would take.
 - Leave out of a comment, and of the documentation beside the code, what stops telling its reader anything once time passes — a version floor every install will soon be past, a state that held only while the change was landing. Keep the reason that holds for as long as the code does.
 - Before a docstring or comment states what the code prints, counts or leaves out, or why it does something, read the code path it describes or run it; having just written that code is not the check. Where a change alters what an existing comment describes, check that comment in the same edit.
 - An explanation of a change says what is different now, and why: what the thing as a whole now does, or asserts, that it did not. Which lines moved is not that, and neither is a list of the wording fixes.
