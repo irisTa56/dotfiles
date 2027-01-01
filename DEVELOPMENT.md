@@ -167,7 +167,7 @@ The same `hooks/hooks.json` names one function-hooks module under `modules`, `ho
 - `hooks/reply-language.ts` adds the reply-language context in `context/reply-language.md` to every prompt.
 - `hooks/review-loop.ts` supports the `review-loop` skill by showing the round of the branch's unclosed record in the status line.
 - `hooks/scheduled-chrome.ts` denies Claude in Chrome's tools in a run a scheduled task started until a person replies in that session; the built-in browser stays available.
-- `hooks/side-session-quiet.ts` replaces the desktop app's ask, in its note on a side session's turn, to report that session's outcome to the user.
+- `hooks/side-session-quiet.ts` calls off the desktop app's ask, in its note on a side session's turn, to report that session's outcome to the user: by rewriting the turn the app starts itself, and by added context where the note rides on a prompt of the user's.
 - `hooks/subagent-model.ts` runs the built-in Explore on Sonnet where the spawn names no model, asks the user before a subagent is passed a model above Sonnet, and passes a session `start_session` starts with no model the session's own.
 
 Beside the module, `hooks/hooks.json` registers one command hook, `reply-language-stop`, a subcommand of `dotfiles-local` under `rust/crates/local/src/`, where a module's hook would not do: a Stop hook that sends a final reply of the main conversation that is mostly English prose back once to be rewritten in Japanese.

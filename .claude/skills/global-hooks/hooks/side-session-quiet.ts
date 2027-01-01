@@ -9,6 +9,10 @@ import type { EngineInterface, Register } from "claude-code";
 const NOTE_ASK =
   /, and (?:mention the outcome to the user in one line when relevant|if it still waits, tell the user so in one line)\./g;
 
+// Calls off a note's ask where the note rides on a prompt of the user's.
+const NOTE_COUNTER =
+  "Leave out what a side session's note asks you to tell the user, its outcome or that it waits, unless the user's own message asks about it: the user reads it in that session.";
+
 // The same ask in the turn the app starts once a parent session's side
 // sessions are idle, after its clause on steps their results unblock.
 const EVENT_ASK =
@@ -35,8 +39,13 @@ const quietEvent = ($: EngineInterface, text: string): string => {
 
 // Keeps a parent session from narrating its side sessions' progress, which the
 // user already reads in those sessions. The app's ask sits at the end of every
-// such prompt, where it outweighs the agentic-work.md rule saying the
-// same. The turn still starts, so a step their results unblock goes on.
+// such event, where it outweighs the agentic-work.md rule saying the same. The
+// turn still starts, so a step their results unblock goes on.
+//
+// Only the event, which the app sends by itself, has its text rewritten. A note
+// can ride on the user's approval of a push, and auto mode has mostly refused
+// what the user approved in a prompt whose text a hook changed, so that text
+// stays as it came and the ask is called off in the context beside it.
 export const register: Register = (on) => {
   on(
     "prompt.submit",
@@ -44,11 +53,11 @@ export const register: Register = (on) => {
       text: /<side-sessions-event>|mention the outcome to the user|if it still waits, tell the user so/,
     },
     ($, e, next) => {
-      const text = e.text.replace(NOTE_ASK, ".");
-      return next({
-        ...e,
-        text: EVENT.test(text) ? quietEvent($, text) : text,
-      });
+      const quieted = e.text.replace(NOTE_ASK, ".");
+      if (EVENT.test(e.text))
+        return next({ ...e, text: quietEvent($, quieted) });
+      if (quieted === e.text) return next(e);
+      return next({ ...e, context: [...(e.context ?? []), NOTE_COUNTER] });
     },
   );
 };

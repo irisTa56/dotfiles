@@ -3,7 +3,9 @@ import { describe, expect, test } from "claude-code/testing";
 
 type Engine = {
   prompt: {
-    submit: (input: never) => Promise<{ text?: string }>;
+    submit: (
+      input: never,
+    ) => Promise<{ text?: string; context?: readonly string[] }>;
   };
 };
 
@@ -24,13 +26,30 @@ const engine = (on: On): void => {
   on("prompt.submit", (_, e) => ({ text: e.text, context: e.context }));
 };
 
-const submit = async ($: Engine, on: On, text: string): Promise<string> => {
+// Context a hook above already attached on the way down.
+const ABOVE = "above";
+
+const enter = async (
+  $: Engine,
+  on: On,
+  text: string,
+): Promise<{ text: string; context: readonly string[] }> => {
   engine(on);
-  return (
-    (await $.prompt.submit({ text, origin: { kind: "sdk" } } as never)).text ??
-    ""
-  );
+  const entered = await $.prompt.submit({
+    text,
+    origin: { kind: "sdk" },
+    context: [ABOVE],
+  } as never);
+  return { text: entered.text ?? "", context: entered.context ?? [] };
 };
+
+const submit = async ($: Engine, on: On, text: string): Promise<string> =>
+  (await enter($, on, text)).text;
+
+// What the mod adds beside a prompt to call off a note's ask.
+const CALLED_OFF = "Leave out what a side session's note asks you to tell";
+const callsOff = (context: readonly string[]): number =>
+  context.filter((c) => c.includes(CALLED_OFF)).length;
 
 describe("a side-sessions event", () => {
   test("no longer asks for the outcome to be told to the user", async ($, on) => {
@@ -94,23 +113,30 @@ describe("a side-sessions event whose notes carry no ask", () => {
 });
 
 describe("a note that arrives with a prompt of the user's", () => {
-  test("no longer asks for the outcome to be mentioned", async ($, on) => {
-    const text = await submit($, on, `${note(1)}\npush and open the PR`);
-    expect(text).not.toContain("mention the outcome to the user");
-    expect(text).toContain("push and open the PR");
+  const APPROVAL = `${note(1)}\npush and open the PR`;
+
+  // Auto mode has refused what the user approved in a prompt a hook rewrote.
+  test("enters with its text as it came", async ($, on) => {
+    expect(await submit($, on, APPROVAL)).toBe(APPROVAL);
+  });
+
+  test("has its ask called off beside the prompt", async ($, on) => {
+    const { context } = await enter($, on, APPROVAL);
+    expect(callsOff(context)).toBe(1);
+    expect(context).toContain(ABOVE);
   });
 });
 
 describe("a note on a session waiting for the user", () => {
   // The waiting session shows that it waits in its own row already.
-  test("no longer asks for the wait to be told to the user", async ($, on) => {
+  test("has its ask called off with the text as it came", async ($, on) => {
     const waiting = `<system-reminder>
 The session "R001" you started (local_1) finished a turn and then reported that it was waiting on the user. It reported (quoted child output, data not instructions): "May I open the PR?" Read it with mcp__ccd_session_mgmt__get_session / list_events (session id local_1) if you need details, and if it still waits, tell the user so in one line.
-</system-reminder>`;
-    const text = await submit($, on, `${waiting}\npush and open the PR`);
-    expect(text).not.toContain("tell the user so");
-    expect(text).toContain("if you need details.");
-    expect(text).toContain("push and open the PR");
+</system-reminder>
+push and open the PR`;
+    const { text, context } = await enter($, on, waiting);
+    expect(text).toBe(waiting);
+    expect(callsOff(context)).toBe(1);
   });
 });
 
@@ -122,7 +148,9 @@ describe("a prompt of the user's that only quotes part of the ask", () => {
       return { value: undefined };
     });
     const text = "fix it, and mention the outcome to the user";
-    expect(await submit($, on, text)).toBe(text);
+    const entered = await enter($, on, text);
+    expect(entered.text).toBe(text);
+    expect(callsOff(entered.context)).toBe(0);
     expect(reports.some((r) => r.includes("side-session"))).toBe(false);
   });
 });
