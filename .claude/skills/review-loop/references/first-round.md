@@ -30,6 +30,9 @@
   - The record holds a title written from the purpose currently pinned and stated to the user; a resumed record's stands where that is the one it was written from.
   - Note it in the verdict section rather than the background: it is the loop's own bookkeeping, and nothing a reviewer does turns on it.
   - It names what the change does at the grain the purpose does, since one that would equally name a change the purpose does not reach never stops fitting.
+- **Hold a rule to its instances.** Where the change writes a rule that existing files must meet, or applies one across many places, settle before the first round which instances it covers, and read every candidate against each of its clauses: a reviewer samples them, so what was left unsettled comes back a few instances a round.
+  - Judge an instance that does not fit as a finding, with `address-finding`, whose fix may land on the instance or on the clause and is held to the pinned purpose either way.
+  - Enter in the background the criterion that decides what is covered, and the instances left out on purpose.
 - **Show the user what they will see.** Where the change makes or alters something the user reads or operates, such as a note's layout, a report or a notification, and they have not yet seen that form of it, in a sample or a mock-up, put a sample the code rendered to them before the first round, saying where its links lead, and wait for the answer: no reviewer can tell whether they would accept it, and a redesign after the rounds sends the change through them again.
 - **Do not wait for a reply**, except on a split or a sample put to the user. State the purpose and the title, with the background you composed, and carry on.
 - **Fill the background** before the first round.
