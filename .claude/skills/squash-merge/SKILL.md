@@ -64,9 +64,9 @@ Where that fails, report what git says and that the merge itself went through, r
 
 Then, where a linked worktree this session made itself, not one the app made for it, has the pull request's branch checked out, or had it until `git-sync-base` just switched it to the base, and the other two conditions below for deleting the branch hold, remove that worktree without asking, since no other checkout can take the branch it holds:
 
-1. Check that `git -C <path> status --porcelain --ignored` lists nothing but output a command regenerates, such as caches or installed dependencies, since `git worktree remove` deletes ignored files without a warning.
+1. Check that `git -C <path> status --porcelain --ignored` lists nothing but output a command regenerates, such as caches or installed dependencies, and a tool's own logs and temporary files, since `git worktree remove` deletes ignored files without a warning.
 2. Where the session is still in the worktree, call `ExitWorktree` with `action: keep`.
-3. Run `git worktree remove <path>` from the main checkout, without `--force`, and report the path.
+3. Run `git worktree remove <path>`, without `--force`, and report the path.
 
 Where the check finds anything else, or git refuses, as it does for a locked worktree, leave the worktree and say why.
 
