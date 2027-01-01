@@ -1,6 +1,6 @@
 ---
 name: squash-merge
-description: Squash-merge a pull request with a commit message drawn from the pull request's title and body for whoever reads the base branch's history rather than for the reviewer, keeping the trailers its commits carry, such as Co-Authored-By and Entire-Checkpoint, so the commit messages written along the way, which later commits can falsify, stay off the base branch. Once merged, it brings the local base up to date and deletes the pull request's local branch where that still points at the merged head.
+description: Squash-merge a pull request with a commit message drawn from the pull request's title and body for whoever reads the base branch's history rather than for the reviewer, keeping the trailers its commits carry, such as Co-Authored-By and Entire-Checkpoint, so the commit messages written along the way, which later commits can falsify, stay off the base branch. Once merged, it brings the local base up to date and deletes the pull request's local branch where that still points at the merged head, along with the worktree the session made for it.
 argument-hint: "[pull request number] — omit for the current branch's"
 allowed-tools: Bash(~/.local/bin/dotfiles-local git-sync-base *)
 disable-model-invocation: true
@@ -64,7 +64,15 @@ Once the merge succeeds, run `~/.local/bin/dotfiles-local git-sync-base <base>`,
 Where it rebased commits that only the local base had, report their hashes before and after as it prints them, since whoever made those commits may have cited the old ones.
 Where that fails, report what git says and that the merge itself went through, rather than working around it.
 
-Then delete the pull request's local branch with `git branch -D <headRefName>` without asking where all of these hold, and report the SHA it pointed at: the merge took that very commit, so deleting the branch loses nothing.
+Then, where a linked worktree this session made itself, not one the app made for it, has the pull request's branch checked out, or had it until `git-sync-base` just switched it to the base, and the other two conditions below for deleting the branch hold, remove that worktree without asking, since no other checkout can take the branch it holds:
+
+1. Check that `git -C <path> status --porcelain --ignored` lists nothing but output a command regenerates, such as caches or installed dependencies, and a tool's own logs and temporary files, since `git worktree remove` deletes ignored files without a warning.
+2. Where the session is still in the worktree, call `ExitWorktree` with `action: keep`.
+3. Run `git worktree remove <path>`, without `--force`, and report the path.
+
+Where the check finds anything else, or git refuses, as it does for a locked worktree, leave the worktree and say why.
+
+After that, delete the pull request's local branch with `git branch -D <headRefName>` without asking where all of these hold, and report the SHA it pointed at: the merge took that very commit, so deleting the branch loses nothing.
 
 - `git rev-parse --verify --quiet refs/heads/<headRefName>` prints `<headRefOid>`;
 - no worktree has it checked out, as `git worktree list --porcelain` shows;
