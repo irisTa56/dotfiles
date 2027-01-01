@@ -100,8 +100,7 @@ Re-read the draft and check:
 - Does every change bullet describe an actual change, with no non-changes, self-inflicted caveats, or internal details nobody would otherwise question?
 - Is each exception framed against the rule it breaks, so it does not look arbitrary?
 - Did I restate anything already obvious from the diff?
-- Is any summary claim broader than what is strictly true?
-- If I edited the body after it was last checked against the code, shortening included, did I check each claim I changed against the code again?
+- Before showing the title and body, or a critique of them, did I check each claim in them against what it describes, whether in the diff or outside it (a file the change leaves alone, a document, a run), so that none is broader than what is true, `only`, `every` and `none` above all, and check again each claim I edited after that, shortening included?
 - Does each section earn its place, or is it filled for form's sake?
 - Is the body free of records of the work: run results no claim of the body rests on, the cost or time the work took or is estimated to take, and progress history?
 - Does each measurement of the change's claimed effect either say how to rerun it, or come after what lets a reviewer who cannot rerun it follow the claim?
