@@ -32,7 +32,7 @@ Propose that correction for the pull request's body as well, shown in full apart
 Follow the commit message's body with a blank line and the trailers the commits carry, each once, oldest commit first, as GitHub's own squash message orders them:
 
 ```shell
-git log --reverse --format='%(trailers:only,unfold)' <headRefOid> --not origin/<base> | awk 'NF && !seen[\$0]++'
+git log --reverse --format='%(trailers:only,unfold)' <headRefOid> --not origin/<base> | awk 'NF && !seen[$(0)]++'
 ```
 
 These are what a squash would otherwise lose: co-authors, and the `Entire-Checkpoint` that `entire why` reads on the base branch.
