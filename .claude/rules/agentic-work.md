@@ -71,6 +71,7 @@ These rules add to the ones in [~/.claude/CLAUDE.md](../CLAUDE.md) for work done
 ## When a conclusion rests on a command's output
 
 - The Bash tool's shell is zsh, which [does not split an unquoted `$var` into words](https://zsh.sourceforge.io/FAQ/zshfaq03.html#l19) as `sh` and `bash` do. A command built from a variable holding several arguments receives them as one, and may error or may return a result that reads as a real one, empty or not.
+- `sed`, `stat` and `date` on PATH are GNU's, though this is macOS: write `sed -i 's/…/…/'`, `stat -c`, `date -d`.
 
 ## Writing prose
 
