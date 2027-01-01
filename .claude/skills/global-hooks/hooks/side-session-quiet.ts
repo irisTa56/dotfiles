@@ -7,7 +7,7 @@ import type { EngineInterface, Register } from "claude-code";
 // in more than one way, some with no ask at all, so a note left untouched is no
 // sign its wording changed.
 const NOTE_ASK =
-  /, and (?:mention the outcome to the user in one line when relevant|if it still waits, tell the user so in one line)\./g;
+  /, and (?:mention the outcome to the user in one line when relevant|if it still waits, tell the user so in one line)\.(?: They answer it in that session,[^\n]*)?/g;
 
 // Calls off a note's ask where the note rides on a prompt of the user's.
 const NOTE_COUNTER =
