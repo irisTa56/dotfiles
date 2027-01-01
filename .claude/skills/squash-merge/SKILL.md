@@ -62,7 +62,7 @@ Once the merge succeeds, run `~/.local/bin/dotfiles-local git-sync-base <base>`,
 Where it rebased commits that only the local base had, report their hashes before and after as it prints them, since whoever made those commits may have cited the old ones.
 Where that fails, report what git says and that the merge itself went through, rather than working around it.
 
-Then, where the pull request's branch is checked out in a linked worktree this session made itself, not one the app made for it, and the other two conditions below for deleting the branch hold, remove that worktree without asking, since it would otherwise keep the branch:
+Then, where a linked worktree this session made itself, not one the app made for it, has the pull request's branch checked out, or the base where `git-sync-base` just switched it there, and the other two conditions below for deleting the branch hold, remove that worktree without asking, since no other checkout can take the branch it holds:
 
 1. Check that `git -C <path> status --porcelain --ignored` lists nothing but output a command regenerates, such as caches or installed dependencies, since `git worktree remove` deletes ignored files without a warning.
 2. Where the session is still in the worktree, call `ExitWorktree` with `action: keep`.
