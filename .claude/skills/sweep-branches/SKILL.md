@@ -9,7 +9,7 @@ disable-model-invocation: true
 
 First lock each linked worktree in use, as [What is left](#what-is-left) defines it, with `git worktree lock --reason sweep-branches <path>`, since the sweep removes a merged branch's worktree even while another session works in it.
 One already locked needs nothing more; where a lock fails for any other reason, stop before the sweep.
-Once the sweep ends, even in failure, run `git worktree unlock <path>` for each worktree `git worktree list --porcelain` shows as `locked sweep-branches`, which also clears what an interrupted run left.
+Afterwards, whether the sweep succeeded, failed or never ran, run `git worktree unlock <path>` for each worktree `git worktree list --porcelain` shows as `locked sweep-branches`, which also clears what an interrupted run left.
 Report each worktree kept for being in use, with the session using it.
 
 Run `~/.local/bin/dotfiles-local git-sweep-branches` and report what it deleted: each branch `gh-poi` deleted with the pull request it lists for it, and each branch deleted after that with the SHA `git branch -D` prints, since nothing else brings one back.
