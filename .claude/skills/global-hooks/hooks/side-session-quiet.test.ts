@@ -91,6 +91,25 @@ describe("a side-sessions event where one sentence no longer matches", () => {
   });
 });
 
+describe("a side-sessions event with more text from the app after it", () => {
+  test("never keeps its ask without reporting it", async ($, on) => {
+    const reports: string[] = [];
+    on("ui.log", (_, e) => {
+      reports.push(e.text);
+      return { value: undefined };
+    });
+    const text = await submit(
+      $,
+      on,
+      `${EVENT}\n\n<system-reminder>\nMore from the app.\n</system-reminder>`,
+    );
+    expect({
+      askKept: text.includes("tell the user the outcome"),
+      reported: reports.some((r) => r.includes("side-session")),
+    }).not.toEqual({ askKept: true, reported: false });
+  });
+});
+
 describe("a side-sessions event whose notes carry no ask", () => {
   // The app ends a note in more than one way, with no ask at all among them,
   // so a note without the known ask is no sign the app's wording changed.
