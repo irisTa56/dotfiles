@@ -100,6 +100,7 @@ Apply the `address-finding` skill (invoke it via the Skill tool) to judge each f
 - **The floor.** A valid finding is not fixed for its own sake where the use the change is built for makes it excessive; that judgement is yours.
   - Name in the round's message every finding you floored and the use you weighed it against, so the user can say otherwise.
   - Weigh it against the use the background states, asking first whether the condition the finding names arises in that use; the change's own text describing the condition is not evidence that it does, and where nothing the user said or the background states shows it, that question is not yours, as [references/waiting.md](references/waiting.md) says.
+  - Where the ground is that something makes up for the condition — a later step restoring what is lost, or the reader seeing it — open what does so first, and floor only the cases it covers: the user and every later reviewer weigh the finding by that ground.
   - A finding you disagree with on its merits is answered on the bar and rejected, which leaves nothing to ride along.
   - Nothing floors a finding proposing a removal, or one against the background: judge and fix it for its own sake, whatever else the round lands.
   - Anything else a floored finding proposes is applied only where a fix the floor does not cover already edits what it names.
