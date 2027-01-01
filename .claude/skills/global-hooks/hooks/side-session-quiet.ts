@@ -23,7 +23,9 @@ const EVENT_ASK =
 const EVENT_REPLACEMENT =
   "Otherwise, unless a note asks this session for something, reply with exactly `子セッションの通知を受信。` and nothing else: the user reads each session's report in that session, and an empty reply is sent back with a request for output.";
 
-const EVENT = /<side-sessions-event>/;
+// The app's own turn, which ends with the event. The reminder the app puts on a
+// prompt in a session another session started names the tag too, unclosed.
+const EVENT = /<side-sessions-event>[\s\S]*<\/side-sessions-event>\s*$/;
 
 // Replaces the event's ask, and logs it when not found: every such event ends
 // with it, so a miss means the app's wording changed, and the relay is back

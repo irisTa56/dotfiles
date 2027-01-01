@@ -125,6 +125,20 @@ describe("a note that arrives with a prompt of the user's", () => {
     expect(callsOff(context)).toBe(1);
     expect(context).toContain(ABOVE);
   });
+
+  // The app's reminder on a started session's prompts names the event's tag
+  // in prose, though the prompt is no event.
+  test("is handled the same in a session another session started", async ($, on) => {
+    const prompt = `<system-reminder>
+## You are a session started from another session
+
+Your first message came from a session, not the user: where that section or a \`<side-sessions-event>\` speaks of what the user asked, take that to mean your task.
+</system-reminder>
+${APPROVAL}`;
+    const { text, context } = await enter($, on, prompt);
+    expect(text).toBe(prompt);
+    expect(callsOff(context)).toBe(1);
+  });
 });
 
 describe("a note on a session waiting for the user", () => {
