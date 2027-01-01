@@ -43,6 +43,7 @@ These rules hold whatever tool the model runs in.
 - Close with a summary of the answer, and the questions you need answered after it. The end of a turn is what the user reliably reads, while an opening gets buried under progress output.
   - List those questions, numbered, rather than leaving them in prose, so the user can answer each by its number. One buried in prose gets skimmed past, and the work proceeds on a default the user never chose.
     - Put beside a question that asks for a decision the answer you recommend, why, and what each answer would change — asking whether your own plan will do included.
+    - Write each so it can be answered without the body: say what a label in it refers to, even one explained earlier.
 - Attach where each claim came from — the file and line, the command you ran — instead of quoting the evidence in full. Expand on request.
 - Where the answer would differ by what it is for, and neither the question nor the session says, ask what it is for before answering rather than covering every case.
 
