@@ -1,3 +1,7 @@
+// The typings of "claude-code" are .claude-plugin/types/claude-code/index.d.ts in
+// this plugin, git-ignored. Where that file is missing, or its first line names
+// another version than `claude --version`, write it with `mise run ts:types` in
+// this checkout rather than searching the disk for one.
 import type { Register } from "claude-code";
 import { register as blockBash } from "./block-bash";
 import { register as connectorAsk } from "./connector-ask";
