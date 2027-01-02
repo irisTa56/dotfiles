@@ -353,14 +353,15 @@ description = "Update apm skill(s), holding back any changed or released upstrea
 run = "~/.local/bin/dotfiles-local skills-update"
 
 # Writes the installed CLI's type declarations, which global-hooks/tsconfig.json extends,
-# for an editor to type-check the function-hooks module; pre-commit does not need them,
-# since `claude plugin validate` type-checks the module itself. The engine writes them,
-# git-ignored, beside a plugin in a `--plugin-dir` folder the session watches for saves,
-# and not beside one it loads from the skills directory, so the task loads the module
-# that way. A `-p` run watches the folder only under `CLAUDE_CODE_PLUGIN_DIR_WATCH`, and
-# writes nothing without it. `/cost` is a command that runs without a model call, and
-# the rest keeps the run from connecting MCP servers and making startup requests, which
-# is most of its time, and from waiting on a stdin that is open and silent.
+# for an editor to type-check the function-hooks module and for an agent to look up the
+# API in; pre-commit does not need them, since `claude plugin validate` type-checks the
+# module itself. The engine writes them, git-ignored, beside a plugin in a `--plugin-dir`
+# folder the session watches for saves, and not beside one it loads from the skills
+# directory, so the task loads the module that way. A `-p` run watches the folder only
+# under `CLAUDE_CODE_PLUGIN_DIR_WATCH`, and writes nothing without it. `/cost` is a
+# command that runs without a model call, and the rest keeps the run from connecting MCP
+# servers and making startup requests, which is most of its time, and from waiting on a
+# stdin that is open and silent.
 # The run exits 0 whether or not it wrote anything, so the old declarations go first and
 # the last step fails on a run that wrote none instead of leaving stale ones in place.
 [tasks."ts:types"]

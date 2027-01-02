@@ -150,7 +150,7 @@ Most skills live under `.claude/skills/`, managed by [APM](https://github.com/mi
 - An edit to it takes effect after `/reload-plugins` or a restart.
 - The function-hooks API is early access and may change with a Claude Code update, so they are checked in these ways:
   - `mise run check` runs the modules' tests with `claude plugin test` and type-checks them with `claude plugin validate`.
-  - `mise run ts:types` writes the installed CLI's declarations for an editor to type-check them against.
+  - `mise run ts:types` writes the installed CLI's declarations, for an editor to type-check them against and for an agent to look up the API in.
   - Biome lints and formats them, in CI as well, and `mise run fmt:ts` applies its fixes.
 
 Each hook's leading comment says why it does what it does, so the lists below say only what each does.
